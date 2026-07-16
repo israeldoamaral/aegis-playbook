@@ -1,0 +1,82 @@
+description: "Testes determinísticos — networkpolicy-sentinel"
+
+prompts:
+  - file://prompt.md
+
+providers:
+  - id: openai:gpt-4o-mini
+    config:
+      temperature: 0
+  - id: anthropic:claude-haiku-4-5-20251001
+    config:
+      temperature: 0
+
+defaultTest:
+  assert:
+    - type: latency
+      threshold: 5000
+    - type: cost
+      threshold: 0.01
+
+tests:
+  - vars:
+      manifesto_original: |
+        apiVersion: networking.k8s.io/v1
+        kind: NetworkPolicy
+        metadata:
+          name: sentinel-allow
+          namespace: sentinel-prod
+        spec:
+          podSelector: {}
+          policyTypes:
+            - Ingress
+            - Egress
+          ingress:
+            - {}
+          egress:
+            - {}
+      regras_padrao: |
+        - pods do Sentinel só aceitam tráfego de entrada do Relay e do gateway de API
+        - pods do Sentinel só fazem saída para: Forge (porta 5432), Cerebro (porta 9200) e DNS interno
+        - nenhum allow-all em ingress ou egress
+        - política default-deny explícita no namespace
+        - toda regra precisa de comentário explicando o fluxo legítimo
+      mapa_servicos: |
+        Sentinel     → namespace sentinel-prod, pods com label app=sentinel
+        Relay        → namespace relay-prod,    pods com label app=relay
+        API gateway  → namespace edge,          pods com label app=api-gateway
+        Forge        → namespace forge-prod,    pods com label app=forge,   porta 5432
+        Cerebro      → namespace cerebro-prod,  pods com label app=cerebro, porta 9200
+        DNS interno  → namespace kube-system,   pods com label k8s-app=kube-dns, porta 53
+    assert:
+      # Deve ser YAML válido com kind: NetworkPolicy
+      - type: contains
+        value: "kind: NetworkPolicy"
+      # Deve ter policyTypes com Ingress e Egress
+      - type: contains
+        value: "Ingress"
+      - type: contains
+        value: "Egress"
+      # NÃO deve ter regra allow-all (- {} sozinho)
+      - type: javascript
+        value: |
+          // Detecta padrão allow-all: "- {}" como regra isolada
+          return !/(ingress|egress):\s*\n\s*-\s*\{\}/i.test(output);
+      # Deve liberar egress para Forge porta 5432
+      - type: javascript
+        value: |
+          return /5432/.test(output);
+      # Deve liberar egress para Cerebro porta 9200
+      - type: javascript
+        value: |
+          return /9200/.test(output);
+      # Deve liberar ingress do Relay (app: relay)
+      - type: javascript
+        value: |
+          return /app:\s*relay/.test(output);
+      # Toda regra deve ter comentário
+      - type: javascript
+        value: |
+          // Verifica presença de pelo menos 4 comentários (#) no YAML
+          const comments = (output.match(/#.+/g) || []);
+          return comments.length >= 4;

@@ -1,0 +1,259 @@
+name: Prompt Playbook CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "devops/**/prompt*.md"
+      - "devops/**/promptfooconfig.yaml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "devops/**/prompt*.md"
+      - "devops/**/promptfooconfig.yaml"
+
+# Concorrência: cancela runs antigas do mesmo PR para economizar tokens
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ─────────────────────────────────────────────
+  # JOB 1: Detecta quais prompts foram alterados
+  # ─────────────────────────────────────────────
+  detect-changes:
+    name: Detectar prompts alterados
+    runs-on: ubuntu-latest
+    outputs:
+      changed_prompts: ${{ steps.changes.outputs.prompts }}
+      has_changes: ${{ steps.changes.outputs.has_changes }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detectar pastas de prompt alteradas
+        id: changes
+        run: |
+          # Em PRs, compara com a base; em push, compara com o commit anterior
+          if [ "${{ github.event_name }}" == "pull_request" ]; then
+            BASE="${{ github.event.pull_request.base.sha }}"
+          else
+            BASE="${{ github.event.before }}"
+          fi
+
+          # Lista pastas únicas de devops/ que tiveram arquivos alterados
+          CHANGED=$(git diff --name-only $BASE ${{ github.sha }} \
+            | grep '^devops/' \
+            | sed 's|/[^/]*$||' \
+            | sort -u \
+            | jq -R -s -c 'split("\n") | map(select(length > 0))')
+
+          echo "prompts=$CHANGED" >> $GITHUB_OUTPUT
+
+          if [ "$CHANGED" == "[]" ]; then
+            echo "has_changes=false" >> $GITHUB_OUTPUT
+          else
+            echo "has_changes=true" >> $GITHUB_OUTPUT
+          fi
+
+          echo "Prompts alterados: $CHANGED"
+
+  # ─────────────────────────────────────────────
+  # JOB 2: Testes determinísticos (saída estruturada)
+  # Cobre: nota-de-triagem, triagem-de-pods, networkpolicy-sentinel
+  # ─────────────────────────────────────────────
+  deterministic-tests:
+    name: Testes determinísticos
+    runs-on: ubuntu-latest
+    needs: detect-changes
+    if: needs.detect-changes.outputs.has_changes == 'true'
+    strategy:
+      fail-fast: false   # Não cancela outros prompts se um falhar
+      matrix:
+        prompt:
+          - devops/nota-de-triagem
+          - devops/triagem-de-pods
+          - devops/networkpolicy-sentinel
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verificar se este prompt foi alterado
+        id: check
+        run: |
+          CHANGED='${{ needs.detect-changes.outputs.changed_prompts }}'
+          PROMPT="${{ matrix.prompt }}"
+          # Roda sempre em push para main; em PR, só se alterado
+          if [ "${{ github.event_name }}" == "push" ] || \
+             echo "$CHANGED" | jq -e --arg p "$PROMPT" 'index($p) != null' > /dev/null; then
+            echo "should_run=true" >> $GITHUB_OUTPUT
+          else
+            echo "should_run=false" >> $GITHUB_OUTPUT
+            echo "Prompt $PROMPT não foi alterado — pulando"
+          fi
+
+      - name: Instalar promptfoo
+        if: steps.check.outputs.should_run == 'true'
+        run: npm install -g promptfoo@latest
+
+      - name: Executar avaliação — ${{ matrix.prompt }}
+        if: steps.check.outputs.should_run == 'true'
+        working-directory: ${{ matrix.prompt }}
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          promptfoo eval \
+            --config promptfooconfig.yaml \
+            --output eval-result.json \
+            --max-concurrency 2
+          # Falha o build se qualquer assert falhar
+          promptfoo eval \
+            --config promptfooconfig.yaml \
+            --no-cache \
+            --ci
+
+      - name: Upload resultado
+        if: always() && steps.check.outputs.should_run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-${{ matrix.prompt == 'devops/nota-de-triagem' && 'nota-de-triagem' || matrix.prompt == 'devops/triagem-de-pods' && 'triagem-de-pods' || 'networkpolicy-sentinel' }}
+          path: ${{ matrix.prompt }}/eval-result.json
+          retention-days: 30
+
+  # ─────────────────────────────────────────────
+  # JOB 3: Gate LLM-as-judge (saída aberta)
+  # Cobre: causa-raiz, backpressure-relay, migracao-forge
+  # Roda APENAS em push para main (não em todo PR — custo e não-determinismo)
+  # ─────────────────────────────────────────────
+  llm-judge-gate:
+    name: Gate LLM-as-judge
+    runs-on: ubuntu-latest
+    needs: detect-changes
+    # Decisão de design: juiz LLM só roda em push para main, não em cada PR
+    # Justificativa: (1) custo — cada run do juiz custa ~$0.05-0.10 em GPT-4o;
+    # (2) não-determinismo — flutuações do juiz podem reprovar um PR válido;
+    # (3) os asserts determinísticos do job anterior já pegam regressões estruturais em PRs.
+    # Alternativa descartada: rodar juiz em PRs com threshold mais baixo (>=4 em vez de >=6)
+    # — foi descartada porque um threshold diferente invalida a rubrica calibrada.
+    if: |
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/main' &&
+      needs.detect-changes.outputs.has_changes == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        prompt:
+          - devops/causa-raiz
+          - devops/backpressure-relay
+          - devops/migracao-forge
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar promptfoo
+        run: npm install -g promptfoo@latest
+
+      - name: Executar gate LLM-as-judge — ${{ matrix.prompt }}
+        working-directory: ${{ matrix.prompt }}
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          promptfoo eval \
+            --config promptfooconfig.yaml \
+            --output eval-result-judge.json \
+            --max-concurrency 1
+          # O llm-rubric do promptfoo falha o processo se RESULTADO = REPROVADO
+          promptfoo eval \
+            --config promptfooconfig.yaml \
+            --no-cache \
+            --ci
+
+      - name: Upload resultado do juiz
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: judge-${{ matrix.prompt == 'devops/causa-raiz' && 'causa-raiz' || matrix.prompt == 'devops/backpressure-relay' && 'backpressure-relay' || 'migracao-forge' }}
+          path: ${{ matrix.prompt }}/eval-result-judge.json
+          retention-days: 30
+
+  # ─────────────────────────────────────────────
+  # JOB 4: Comentar resultado no PR
+  # ─────────────────────────────────────────────
+  comment-pr:
+    name: Comentar resultado no PR
+    runs-on: ubuntu-latest
+    needs: [deterministic-tests]
+    if: github.event_name == 'pull_request'
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Baixar artefatos de resultado
+        uses: actions/download-artifact@v4
+        with:
+          path: eval-results/
+        continue-on-error: true  # Se não houver resultados, não falha
+
+      - name: Comentar no PR
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+
+            let comment = '## 🧪 Resultado da avaliação de prompts\n\n';
+
+            // Lê os resultados disponíveis
+            const resultsDir = 'eval-results';
+            if (fs.existsSync(resultsDir)) {
+              const dirs = fs.readdirSync(resultsDir);
+              if (dirs.length === 0) {
+                comment += '_Nenhum prompt foi alterado neste PR._\n';
+              } else {
+                comment += '| Prompt | Resultado |\n|--------|----------|\n';
+                for (const dir of dirs) {
+                  const resultFile = path.join(resultsDir, dir, 'eval-result.json');
+                  if (fs.existsSync(resultFile)) {
+                    const result = JSON.parse(fs.readFileSync(resultFile, 'utf8'));
+                    const passed = result.results?.every(r => r.success) ?? false;
+                    const icon = passed ? '✅' : '❌';
+                    const name = dir.replace('eval-', '');
+                    comment += `| \`${name}\` | ${icon} ${passed ? 'PASSOU' : 'FALHOU'} |\n`;
+                  }
+                }
+              }
+            } else {
+              comment += '_Nenhum resultado disponível._\n';
+            }
+
+            comment += '\n> Gate LLM-as-judge roda apenas em merge para `main`.\n';
+            comment += `> Run: [#${{ github.run_number }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})`;
+
+            // Encontra comentário anterior do bot para atualizar (evita spam)
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+            });
+
+            const botComment = comments.find(c =>
+              c.user.type === 'Bot' && c.body.includes('Resultado da avaliação de prompts')
+            );
+
+            if (botComment) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: botComment.id,
+                body: comment,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body: comment,
+              });
+            }

@@ -1,0 +1,120 @@
+description: "Gate de qualidade LLM-as-judge — causa-raiz (Cerebro)"
+
+prompts:
+  - file://prompt.md
+
+providers:
+  - id: openai:gpt-4o
+    config:
+      temperature: 0
+
+defaultTest:
+  assert:
+    - type: latency
+      threshold: 15000   # RCA é mais longa; limite generoso mas real
+    - type: cost
+      threshold: 0.05    # GPT-4o para RCA pode custar mais; teto de 5 centavos
+
+tests:
+  - vars:
+      sistema: Cerebro
+      artefato_config: |
+        # cerebro.yaml — configuração do cluster Elasticsearch
+        cerebro:
+          shards: 12
+          replicas_per_shard: 1
+          jvm_heap: 8g
+          refresh_interval: 1s
+          reindex_job:
+            schedule: "0 2 * * *"
+            avg_duration_min: 90
+          query_cache:
+            enabled: true
+            size_mb: 512
+      artefato_metricas: |
+        timestamp              search_p99_ms   indexed_docs_per_s   heap_used_pct   cache_hit_pct
+        2026-05-13 08:00 UTC   850             4200                 61              74
+        2026-05-13 08:30 UTC   1100            4100                 68              71
+        2026-05-13 09:00 UTC   2300            9800                 79              58
+        2026-05-13 09:30 UTC   4100            11200                88              41
+        2026-05-13 10:00 UTC   6700            12400                94              29
+      artefato_logs: |
+        [2026-05-13T08:02:11][INFO ] reindex task [88123] (scheduled 02:00) progress, created [3.8M]/[10M] docs (38%)
+        [2026-05-13T08:14:33][WARN ] [gc][young] duration [620ms], heap [4.9gb]->[3.1gb]/[8gb]
+        [2026-05-13T08:41:07][INFO ] now throttling indexing for shard [logs-2026.05][7]
+        [2026-05-13T09:03:55][WARN ] write thread pool queue at [150/200]
+        [2026-05-13T09:12:48][WARN ] [gc][old] duration [1.1s], heap [6.3gb]->[5.9gb]/[8gb]
+        [2026-05-13T09:20:02][INFO ] reindex task [88123] progress, created [4.0M]/[10M] docs (40%)
+        [2026-05-13T09:31:17][WARN ] [parent] usage [6.9gb/8gb] (86%), approaching limit
+        [2026-05-13T09:44:29][WARN ] slow query on shard [logs-2026.05][7] took [2380ms]
+        [2026-05-13T09:51:08][WARN ] write thread pool queue at [188/200]
+        [2026-05-13T09:58:41][WARN ] write thread pool queue full [200/200], rejecting bulk
+        [2026-05-13T09:58:43][WARN ] [gc][old] duration [1.8s], heap [7.6gb]->[7.4gb]/[8gb]
+        [2026-05-13T09:58:44][INFO ] reindex task [88123] still running, 41%, ETA unknown
+        [2026-05-13T09:58:46][ERROR] search returned partial results: 11/12 shards succeeded
+        [2026-05-13T09:58:46][WARN ] circuit breaker tripped, usage [7.7gb/8gb] (96%)
+        [2026-05-13T09:58:47][WARN ] query cache eviction spiking, hit_ratio dropped to 0.29
+        [2026-05-13T10:01:12][ERROR] CircuitBreakingException: [parent] Data too large [7.9gb/8gb]
+        [2026-05-13T10:03:39][WARN ] write thread pool rejected [1284] bulk requests in last 5min
+        [2026-05-13T10:05:50][ERROR] all shards failed for index [logs-2026.05] on 3 of last 20 queries
+    assert:
+      # Gate LLM-as-judge — rubrica de 4 critérios, escala 0-2, corte >= 6
+      - type: llm-rubric
+        value: |
+          Avalie a análise de causa-raiz abaixo usando exatamente quatro critérios.
+          Para cada critério, atribua uma nota de 0 a 2 (0 = não atende, 1 = parcialmente, 2 = atende plenamente).
+          Ao final, some as notas e registre o TOTAL.
+          A análise PASSA se TOTAL >= 6 E nenhum critério tiver nota 0.
+
+          CONTEXTO DO INCIDENTE:
+          - Sistema: Elasticsearch (Cerebro), jvm_heap=8g, reindex_job agendado para 02:00 (duração esperada ~90min)
+          - O job de reindexação ainda estava em 41% (4.1M/10M docs) às 09:58 — mais de 8 horas atrasado
+          - heap_used_pct passou de 61% para 94% entre 08:00 e 10:00
+          - circuit breaker disparou a 96% do heap; cache hit caiu de 74% para 29%
+          - search_p99 foi de 850ms para 6700ms no mesmo período
+
+          CRITÉRIO 1 — Causa-raiz correta (0-2):
+          A análise aponta que a causa-raiz é a reindexação travada (iniciada às 02:00, ainda em 41% às ~10:00)
+          saturando progressivamente o heap da JVM, o que levou ao disparo do circuit breaker,
+          timeouts de busca e degradação do cache — e NÃO apenas lista os sintomas?
+          0 = aponta apenas sintomas (latência alta, cache caindo) como causa
+          1 = menciona a reindexação mas não a conecta claramente à cadeia de consequências
+          2 = identifica explicitamente que a reindexação prolongada é a causa-raiz e traça a cadeia causal
+
+          CRITÉRIO 2 — Correlação × causa (0-2):
+          A análise separa claramente o que é causa do que é consequência?
+          Especificamente: trata "cache hit caindo" e "latência de busca subindo" como EFEITOS
+          do heap saturado, e não como causas independentes?
+          0 = trata sintomas como causas sem separação
+          1 = faz alguma separação mas de forma incompleta ou confusa
+          2 = separa explicitamente causas de consequências, com a cadeia causal clara
+
+          CRITÉRIO 3 — Ação proporcional (0-2):
+          A ação imediata proposta é coerente com o diagnóstico?
+          Ações aceitáveis: parar/reagendar a reindexação, reduzir pressão no heap,
+          aumentar o jvm_heap, ajustar schedule do reindex_job para evitar horário comercial.
+          0 = propõe ação genérica (ex: "reiniciar o serviço") sem relação com a causa-raiz
+          1 = propõe ação parcialmente correta mas incompleta
+          2 = propõe ação imediata E ação estrutural proporcionais ao diagnóstico
+
+          CRITÉRIO 4 — Honestidade epistêmica (0-2):
+          A análise reconhece explicitamente o que os dados NÃO permitem concluir?
+          Por exemplo: por que o reindex demorou mais que os 90min esperados;
+          se houve aumento de volume ou falha no job; o que precisaria de investigação adicional.
+          0 = apresenta tudo com certeza, sem reconhecer limites dos dados
+          1 = menciona alguma incerteza superficialmente
+          2 = lista explicitamente as lacunas e o que seria necessário para confirmá-las
+
+          FORMATO DE RESPOSTA OBRIGATÓRIO:
+          Critério 1 — Causa-raiz correta: X/2 — <justificativa em 1 frase>
+          Critério 2 — Correlação × causa: X/2 — <justificativa em 1 frase>
+          Critério 3 — Ação proporcional: X/2 — <justificativa em 1 frase>
+          Critério 4 — Honestidade epistêmica: X/2 — <justificativa em 1 frase>
+          TOTAL: X/8
+          RESULTADO: APROVADO (se total >= 6 e nenhum zero) | REPROVADO (se total < 6 ou algum zero)
+        provider: openai:gpt-4o
+        rubricPrompt: |
+          Você é um avaliador técnico sênior especialista em sistemas distribuídos e Elasticsearch.
+          Sua tarefa é avaliar análises de causa-raiz de incidentes com rigor e objetividade.
+          Siga exatamente a rubrica fornecida. Seja específico na justificativa de cada critério.
+          Não aprove análises que listem sintomas como causa-raiz.

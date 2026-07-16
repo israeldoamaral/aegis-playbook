@@ -1,0 +1,115 @@
+description: "Testes determinísticos — triagem-de-pods"
+
+prompts:
+  - file://prompt.md
+
+providers:
+  - id: openai:gpt-4o-mini
+    config:
+      temperature: 0
+  - id: anthropic:claude-haiku-4-5-20251001
+    config:
+      temperature: 0
+
+defaultTest:
+  assert:
+    - type: latency
+      threshold: 5000
+    - type: cost
+      threshold: 0.01
+
+tests:
+  # Entrada 1 — Pod em CrashLoopBackOff por OOMKill
+  - vars:
+      namespace: sentinel-prod
+      snapshot: |
+        $ kubectl get pods -n sentinel-prod
+        NAME                            READY   STATUS             RESTARTS       AGE
+        sentinel-api-7d9c8b6f4-2xk9p    1/1     Running            0              6d
+        sentinel-api-7d9c8b6f4-h4m2t    0/1     CrashLoopBackOff   14 (90s ago)   42m
+        sentinel-worker-5b8f9c8d-jq7rs  1/1     Running            0              6d
+        sentinel-scheduler-6c4d7f-nn8vx 1/1     Running            0              6d
+        $ kubectl describe pod sentinel-api-7d9c8b6f4-h4m2t -n sentinel-prod
+            State:          Waiting
+              Reason:       CrashLoopBackOff
+            Last State:     Terminated
+              Reason:       OOMKilled
+              Exit Code:    137
+            Limits:         memory: 512Mi
+            Requests:       memory: 256Mi
+        Events:
+          Warning  BackOff  2m (x18 over 40m)   kubelet  Back-off restarting failed container api
+        $ kubectl logs sentinel-api-7d9c8b6f4-h4m2t -n sentinel-prod --previous
+        2026-05-13 10:14:02 [INFO]  [api] startup complete, version 2.9.1
+        2026-05-13 10:14:48 [INFO]  [cache] loading 6h alert cache (heap 410Mi/512Mi)
+        2026-05-13 10:15:10 [WARN]  [runtime] high GC pressure, heap 498Mi/512Mi
+        2026-05-13 10:15:12 [FATAL] [runtime] out of memory, shutting down process
+    assert:
+      - type: contains
+        value: "sentinel-api-7d9c8b6f4-h4m2t"
+      - type: javascript
+        value: |
+          // Deve mencionar OOMKilled ou memória na análise da causa
+          return /OOMKill|memória|memory|OOM/i.test(output);
+
+  # Entrada 2 — ImagePullBackOff e pod Pending por falta de CPU
+  - vars:
+      namespace: sentinel-prod
+      snapshot: |
+        $ kubectl get pods -n sentinel-prod
+        NAME                            READY   STATUS             RESTARTS   AGE
+        sentinel-api-7d9c8b6f4-2xk9p    1/1     Running            0          6d
+        sentinel-api-7d9c8b6f4-zzp10    0/1     ImagePullBackOff   0          8m
+        sentinel-ingest-8f7a9c5b-4dkqm  0/1     Pending            0          8m
+        sentinel-scheduler-6c4d7f-nn8vx 1/1     Running            0          6d
+        $ kubectl describe pod sentinel-api-7d9c8b6f4-zzp10 -n sentinel-prod
+            State:    Waiting
+              Reason: ImagePullBackOff
+            Image:    registry.aegis.io/sentinel-api:2.9.2
+        Events:
+          Warning  Failed   7m    kubelet  Failed to pull image "registry.aegis.io/sentinel-api:2.9.2": manifest unknown
+          Warning  Failed   7m    kubelet  Error: ErrImagePull
+          Normal   BackOff  6m    kubelet  Back-off pulling image "registry.aegis.io/sentinel-api:2.9.2"
+        $ kubectl describe pod sentinel-ingest-8f7a9c5b-4dkqm -n sentinel-prod
+            State:    Waiting
+              Reason: Pending
+            Requests: cpu: 2
+        Events:
+          Warning  FailedScheduling  7m    default-scheduler  0/6 nodes are available: 6 Insufficient cpu
+    assert:
+      - type: contains
+        value: "sentinel-api-7d9c8b6f4-zzp10"
+      - type: contains
+        value: "sentinel-ingest-8f7a9c5b-4dkqm"
+      - type: javascript
+        value: |
+          // Deve mencionar a imagem 2.9.2 ou ImagePullBackOff
+          return /2\.9\.2|ImagePull|manifest unknown/i.test(output);
+      - type: javascript
+        value: |
+          // Deve mencionar CPU ou Insufficient
+          return /cpu|Insufficient|capacidade/i.test(output);
+
+  # Entrada 3 — Cluster saudável
+  - vars:
+      namespace: sentinel-prod
+      snapshot: |
+        $ kubectl get pods -n sentinel-prod
+        NAME                            READY   STATUS    RESTARTS     AGE
+        sentinel-api-7d9c8b6f4-2xk9p    1/1     Running   0            6d
+        sentinel-api-7d9c8b6f4-h4m2t    1/1     Running   0            6d
+        sentinel-worker-5b8f9c8d-jq7rs  1/1     Running   1 (3d ago)   6d
+        sentinel-scheduler-6c4d7f-nn8vx 1/1     Running   0            6d
+        $ kubectl logs sentinel-api-7d9c8b6f4-2xk9p -n sentinel-prod --tail=3
+        2026-05-13 11:02:31 [INFO] [api] health check OK, 0 errors in the last 5min
+        2026-05-13 11:03:31 [INFO] [api] processed 4.2k alerts/min, p99 latency 120ms
+        2026-05-13 11:04:31 [INFO] [api] health check OK
+    assert:
+      - type: javascript
+        value: |
+          // Deve indicar cluster saudável — sem pods problemáticos
+          return /saudável|healthy|nenhum pod|no pod|✅|cluster OK/i.test(output);
+      - type: javascript
+        value: |
+          // NÃO deve classificar nenhum pod como problemático/crítico/atenção
+          return !/\[CRÍTICO\]|\[ATENÇÃO\]|\[CRITICO\]/i.test(output);

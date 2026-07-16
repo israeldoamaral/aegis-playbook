@@ -1,0 +1,91 @@
+description: "Testes determinísticos — nota-de-triagem"
+
+prompts:
+  - file://prompt.md
+
+providers:
+  - id: openai:gpt-4o-mini
+    config:
+      temperature: 0
+  - id: anthropic:claude-haiku-4-5-20251001
+    config:
+      temperature: 0
+
+defaultTest:
+  assert:
+    - type: latency
+      threshold: 5000  # máximo 5s por chamada
+    - type: cost
+      threshold: 0.01  # máximo US$ 0,01 por chamada
+
+tests:
+  # Caso 1 — Sentinel: autoscaler no limite, Relay crescendo
+  - vars:
+      alerta_cru: >
+        2026-05-12 14:02:09 UTC [Sentinel] autoscaler hit max replicas (60/60) on sentinel-api,
+        queue depth on Relay growing 2k/min, CPU avg 88%, tenant stark-industries
+        sending 4x baseline volume after onboarding new region
+    assert:
+      - type: contains
+        value: "ALERTA:"
+      - type: contains
+        value: "IMPACTO:"
+      - type: contains
+        value: "HIPÓTESE INICIAL:"
+      - type: contains
+        value: "AÇÃO IMEDIATA:"
+      - type: contains
+        value: "ESCALAR PARA:"
+      - type: regex
+        value: "ESCALAR PARA:.*@\\w+"
+      - type: javascript
+        value: |
+          // Verifica máximo de 8 linhas (excluindo linhas em branco)
+          const lines = output.split('\n').filter(l => l.trim().length > 0);
+          return lines.length <= 8;
+
+  # Caso 2 — Relay: rejeição de ingestão pós-deploy
+  - vars:
+      alerta_cru: >
+        2026-05-13 03:11:00 UTC [Relay] ingest reject rate 6% for 8min, tenant wakanda-systems,
+        buffer saturated after deploy 02:55
+    assert:
+      - type: contains
+        value: "ALERTA:"
+      - type: contains
+        value: "IMPACTO:"
+      - type: contains
+        value: "HIPÓTESE INICIAL:"
+      - type: contains
+        value: "AÇÃO IMEDIATA:"
+      - type: contains
+        value: "ESCALAR PARA:"
+      - type: regex
+        value: "ESCALAR PARA:.*@\\w+"
+      - type: javascript
+        value: |
+          const lines = output.split('\n').filter(l => l.trim().length > 0);
+          return lines.length <= 8;
+
+  # Caso 3 — Forge: consumer lag crescendo após falha de job anterior
+  - vars:
+      alerta_cru: >
+        2026-05-13 11:40:22 UTC [Forge] consumer lag 9min and climbing, batch forge-batch-ingest
+        delayed after previous job failure, downstream Sentinel starting to lag
+    assert:
+      - type: contains
+        value: "ALERTA:"
+      - type: contains
+        value: "IMPACTO:"
+      - type: contains
+        value: "HIPÓTESE INICIAL:"
+      - type: contains
+        value: "AÇÃO IMEDIATA:"
+      - type: contains
+        value: "ESCALAR PARA:"
+      - type: regex
+        value: "ESCALAR PARA:.*@\\w+"
+      - type: javascript
+        value: |
+          const lines = output.split('\n').filter(l => l.trim().length > 0);
+          return lines.length <= 8;

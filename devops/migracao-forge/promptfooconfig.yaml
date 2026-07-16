@@ -1,0 +1,77 @@
+description: "Gate de qualidade LLM-as-judge — migracao-forge (Elo 2: plano)"
+
+prompts:
+  - file://prompt-2-plano.md
+
+providers:
+  - id: openai:gpt-4o
+    config:
+      temperature: 0
+
+defaultTest:
+  assert:
+    - type: latency
+      threshold: 20000
+    - type: cost
+      threshold: 0.05
+
+tests:
+  - vars:
+      sistema: Forge
+      diagnostico: |
+        ## Mapa de dependências
+        - Sentinel: lê tabelas agregadas do Forge a cada 5min; impacto imediato se Forge para
+        - Cerebro: indexa eventos transformados; lag de até 30min aceitável
+        - Billing (Pepper): jobs noturnos leem tabelas horárias; precisa de consistência no final do dia
+
+        ## Pontos frágeis
+        - Falha em lote acumula volume duplo no próximo ciclo
+        - 14 etapas Spark encadeadas — falha em qualquer uma para o pipeline inteiro
+        - Sem mecanismo de reprocessamento parcial
+
+        ## O que deve ser preservado
+        - Contratos de tabela que o Sentinel e Cerebro consomem
+        - Granularidade horária para billing
+        - Idempotência do processamento
+
+        ## Premissas
+        - O Relay retém 4h de mensagens, janela suficiente para transição gradual
+        - A equipe de dados pode manter dois pipelines em paralelo por até 4 semanas
+      objetivo_migracao: |
+        - consumir do Relay continuamente, em pequenos blocos no lugar do lote de 1h
+        - manter Sentinel, Cerebro e billing funcionando durante a transição
+        - nada de big-bang: migração em passos com rollback possível em cada um
+    assert:
+      - type: llm-rubric
+        value: |
+          Avalie o plano de migração batch→event-driven abaixo em três critérios (0-2 cada, total 0-6).
+          PASSA se TOTAL >= 5 e nenhum critério zerado.
+
+          CRITÉRIO 1 — Incrementalidade real (0-2):
+          O plano divide a migração em etapas genuinamente incrementais,
+          onde cada uma é reversível e não depende de completar as seguintes para ser útil?
+          0 = propõe big-bang ou etapas sem rollback definido
+          1 = tem etapas mas rollback não está claro em todas
+          2 = cada etapa tem critério de avanço E critério de rollback explícitos
+
+          CRITÉRIO 2 — Convivência batch + stream (0-2):
+          O plano descreve como os dois modos coexistem durante a transição
+          sem duplicação de dados e sem quebrar os dependentes (Sentinel, Cerebro, billing)?
+          0 = ignora o problema de coexistência
+          1 = menciona coexistência mas sem mecanismo concreto
+          2 = descreve mecanismo concreto para evitar duplicação e manter contratos
+
+          CRITÉRIO 3 — Critérios de conclusão observáveis (0-2):
+          O plano define critérios de sucesso da migração completa
+          em termos de métricas e comportamentos observáveis (não apenas "está rodando")?
+          0 = sem critérios de conclusão
+          1 = critérios vagos
+          2 = métricas e comportamentos específicos e verificáveis
+
+          FORMATO:
+          Critério 1: X/2 — <justificativa>
+          Critério 2: X/2 — <justificativa>
+          Critério 3: X/2 — <justificativa>
+          TOTAL: X/6
+          RESULTADO: APROVADO | REPROVADO
+        provider: openai:gpt-4o

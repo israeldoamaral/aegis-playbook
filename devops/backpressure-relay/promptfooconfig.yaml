@@ -1,0 +1,72 @@
+description: "Gate de qualidade LLM-as-judge — backpressure-relay"
+
+prompts:
+  - file://prompt.md
+
+providers:
+  - id: openai:gpt-4o
+    config:
+      temperature: 0
+
+defaultTest:
+  assert:
+    - type: latency
+      threshold: 15000
+    - type: cost
+      threshold: 0.05
+
+tests:
+  - vars:
+      estado_atual: |
+        Relay (barramento de eventos):
+        - throughput sustentado: 180k msgs/s
+        - pico observado no incidente da semana passada: 320k msgs/s por 25min
+        - retenção atual: 4h
+        - consumidores: Forge (ingestão), Sentinel (alerting em tempo real)
+      restricoes: |
+        - alerting do Sentinel não pode atrasar mais que 60s (SLA com cliente)
+        - ingestão do Forge pode atrasar até 15min sem violar SLA
+        - orçamento de infra do trimestre já está 8% acima do previsto
+        - perda de telemetry é inaceitável (produto de observabilidade)
+      candidatos: |
+        - priorização do Sentinel sobre o Forge (consumer priority)
+        - dead-letter queue para reprocessamento de mensagens não consumidas
+        - particionamento por tenant (isolamento de carga por cliente)
+        - autoscaling de consumidores sob pico
+    assert:
+      - type: llm-rubric
+        value: |
+          Avalie a análise de estratégia de backpressure abaixo em três critérios (0-2 cada, total 0-6).
+          PASSA se TOTAL >= 5 e nenhum critério zerado.
+
+          CONTEXTO: Relay com 180k msgs/s sustentado, pico de 320k por 25min.
+          SLA Sentinel: 60s. SLA Forge: 15min. Orçamento apertado. Zero tolerância a perda.
+
+          CRITÉRIO 1 — Avaliação contra restrições reais (0-2):
+          A análise avalia cada candidato explicitamente contra as restrições fornecidas
+          (SLAs diferentes por consumidor, orçamento, não-perda)? Não usa prós/contras genéricos?
+          0 = genérico, sem conectar com as restrições específicas
+          1 = avalia algumas restrições mas ignora outras (ex: não menciona custo)
+          2 = avalia cada candidato contra todas as restrições relevantes com especificidade
+
+          CRITÉRIO 2 — Recomendação decisiva (0-2):
+          A análise faz uma recomendação clara (não um "depende" sem resolução)?
+          E justifica por que é superior às alternativas NESTE cenário?
+          0 = termina sem recomendar ou com "depende" genérico
+          1 = faz recomendação mas sem comparação com alternativas
+          2 = recomenda com justificativa comparativa explícita ao cenário
+
+          CRITÉRIO 3 — Condições de revisão (0-2):
+          A análise especifica em quais condições a recomendação mudaria?
+          (Ex: se orçamento mudar, se SLA do Forge mudar, etc.)
+          0 = não menciona condições de revisão
+          1 = menciona genericamente sem especificar os gatilhos
+          2 = especifica condições concretas que mudariam a decisão
+
+          FORMATO:
+          Critério 1: X/2 — <justificativa>
+          Critério 2: X/2 — <justificativa>
+          Critério 3: X/2 — <justificativa>
+          TOTAL: X/6
+          RESULTADO: APROVADO | REPROVADO
+        provider: openai:gpt-4o
