@@ -1,25 +1,38 @@
 # Evidência de execução real — promptfoo eval
 
 **Data:** 2026-07-27 / 2026-07-28
-**Executor:** promptfoo 0.121.19 (Node 20.20.0), providers `openai:gpt-4o`, `openai:gpt-4o-mini`, `anthropic:claude-haiku-4-5-20251001`, `--no-cache`.
+**Executor local:** promptfoo 0.121.19 (Node 20.20.0), providers `openai:gpt-4o`, `openai:gpt-4o-mini`, `anthropic:claude-haiku-4-5-20251001`, `--no-cache`.
+**Executor CI:** GitHub Actions, run real [`30322594402`](https://github.com/israeldoamaral/aegis-playbook/actions/runs/30322594402), commit `c9661e3`, workflow `Prompt Playbook CI`.
 **Por quê este arquivo existe:** antes desta execução, nenhum resultado real de `promptfoo eval` — nem a saída do juiz de causa-raiz — existia no repositório, e a única run do GitHub Actions terminou com os testes determinísticos e o gate LLM-as-judge em `skipped`.
 
-Este documento tem duas partes: (1) três bugs reais encontrados na primeira rodada, que foram corrigidos nos `promptfooconfig.yaml`/workflow; (2) o resultado final, pós-correção, rodado de ponta a ponta.
+Este documento tem três partes: (1) três bugs reais encontrados na primeira rodada local, corrigidos nos `promptfooconfig.yaml`/workflow; (2) descoberta de que os secrets `OPENAI_API_KEY`/`ANTHROPIC_API_KEY` não existiam no repositório GitHub (causa real da run anterior ter falhado 6/6 mesmo depois da correção); (3) o resultado final — os `.json` nesta pasta são os **artefatos baixados da run real do GitHub Actions** (`gh run download 30322594402`), não mais execuções locais.
 
 ---
 
-## Resultado final (pós-correção, `.json` nesta pasta = saída bruta do CLI)
+## Resultado final — run real do GitHub Actions (`30322594402`, todos os 6 jobs rodaram, nenhum skipped)
 
 | Suíte | Tipo | Resultado real | Falhas restantes |
 |---|---|---|---|
 | `nota-de-triagem` | determinístico | ✅ 6/6 (100%) | — |
-| `triagem-de-pods` | determinístico | ⚠️ 2/6 (33%) | 100% das falhas são `latency` (threshold 5000ms; real 5250–6581ms) |
-| `networkpolicy-sentinel` | determinístico | ⚠️ 0/2 (0%) | 100% das falhas são `latency` (threshold 5000ms; real 10454–12061ms) |
-| `causa-raiz` | LLM-as-judge | ✅ 1/1 APROVADO | — (rodou 2x antes disso e falhou por `latency` real de 20-23s > 15000ms; ver Achado 2) |
+| `triagem-de-pods` | determinístico | ⚠️ 2/6 (33%) | falhas de `latency` (threshold 5000ms) — mesmo padrão do Achado 4 |
+| `networkpolicy-sentinel` | determinístico | ⚠️ 0/2 (0%) | falhas de `latency` (threshold 5000ms) — mesmo padrão do Achado 4 |
+| `causa-raiz` | LLM-as-judge | ✅ 1/1 APROVADO | — |
 | `backpressure-relay` | LLM-as-judge | ✅ 1/1 APROVADO | — |
 | `migracao-forge` | LLM-as-judge | ✅ 1/1 APROVADO | — |
 
-**Nenhuma falha restante é bug de config.** Todas são o assert `latency` comparando contra thresholds que se mostraram apertados demais para a latência real dos providers em uso normal (sem cache, sem retry). Fica como decisão do time: afrouxar os thresholds ou investigar a latência.
+**Os 3 gates LLM-as-judge — o que a task original pedia — aprovaram de verdade, com o juiz avaliando o conteúdo real.** As duas falhas restantes (`triagem-de-pods`, `networkpolicy-sentinel`) são exclusivamente o assert `latency` comparando contra um threshold de 5s que se mostrou apertado demais para a latência real dos providers sem cache. Fica como decisão do time: afrouxar os thresholds ou investigar a latência — não alterado aqui.
+
+## Achado 0 — Secrets do repositório não existiam no GitHub (bloqueou a primeira run pós-correção)
+
+Depois de corrigir os Achados 1–3 abaixo e dar push (run `30322594402`, primeira tentativa), **todos os 6 jobs falharam de novo** — mas desta vez o log real (obtido após reautenticar `gh auth login`, que estava com token expirado) mostrou a causa exata:
+```
+env:
+  OPENAI_API_KEY:
+  ANTHROPIC_API_KEY:
+✗ Missing OPENAI_API_KEY (openai:gpt-4o-mini)
+✗ Missing ANTHROPIC_API_KEY (anthropic:claude-haiku-4-5-20251001)
+```
+Os secrets `OPENAI_API_KEY` e `ANTHROPIC_API_KEY` referenciados em `prompt-ci.yml` (`secrets.OPENAI_API_KEY`) simplesmente não estavam cadastrados em Settings → Secrets and variables → Actions do repositório. Configurados via `gh secret set` (autorizado explicitamente antes de rodar) e confirmados com `gh secret list`. A run foi re-disparada (`gh run rerun --failed`) e é a run `30322594402` cujo resultado final está na tabela acima.
 
 ---
 

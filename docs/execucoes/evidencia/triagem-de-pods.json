@@ -1,8 +1,8 @@
 {
-  "evalId": "eval-KMc-2026-07-28T02:08:03",
+  "evalId": "eval-YKj-2026-07-28T02:26:08",
   "results": {
     "version": 3,
-    "timestamp": "2026-07-28T02:08:03.273Z",
+    "timestamp": "2026-07-28T02:26:08.975Z",
     "prompts": [
       {
         "raw": "---\nnome: triagem-de-pods\ndescricao: Analisa um snapshot de cluster Kubernetes (kubectl get pods, describe e logs) e devolve triagem estruturada dos pods problemáticos com causa provável e próxima ação recomendada.\nversao: 1.0.0\ntags: [kubernetes, sre, triagem, pods, plantao]\ninputs:\n  - nome: namespace\n    descricao: Namespace Kubernetes alvo da triagem (ex.: sentinel-prod)\n  - nome: snapshot\n    descricao: Saída completa de kubectl get pods, kubectl describe pod e kubectl logs dos pods problemáticos, colada em bloco de texto\n---\n\n# Triagem de Pods — Análise de Saúde do Cluster\n\nVocê é um engenheiro SRE sênior responsável pelo plantão de uma plataforma de observabilidade crítica. Você recebe snapshots de clusters Kubernetes e deve produzir triagens rápidas, precisas e acionáveis.\n\n## Namespace em análise\n`{{namespace}}`\n\n## Snapshot do cluster\n```\n{{snapshot}}\n```\n\n## Tarefa\n\nAnalise o snapshot acima seguindo este raciocínio obrigatório:\n\n**Passo 1 — Inventário:** Liste todos os pods encontrados e seus STATUS/READY atuais.\n\n**Passo 2 — Classificação:** Separe os pods em dois grupos:\n- PROBLEMÁTICOS: qualquer pod com STATUS diferente de Running, ou com READY != esperado, ou com RESTARTS alto (>5 nas últimas horas) com reinícios recentes.\n- SAUDÁVEIS: pods em Running com READY correto e comportamento normal.\n\n**Passo 3 — Diagnóstico por pod problemático:** Para cada pod problemático, cruze obrigatoriamente o STATUS com os Events do describe E os logs. Não repita o STATUS — chegue à causa real:\n- CrashLoopBackOff + OOMKilled nos logs → causa: limite de memória insuficiente, não \"o pod está crashando\"\n- ImagePullBackOff + manifest unknown → causa: imagem inexistente no registry, não \"falha no pull\"\n- Pending + Insufficient cpu → causa: cluster sem capacidade de CPU, não \"pod pendente\"\n\n**Passo 4 — Ação recomendada:** Para cada pod problemático, defina a próxima ação concreta do plantão (uma linha, executável agora).\n\n## Formato de saída obrigatório\n\n```\nTRIAGEM — {{namespace}} — <data/hora do snapshot se disponível, senão \"horário não informado\">\n\nRESUMO: <N pods problemáticos / <total> total>\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n[CRÍTICO|ATENÇÃO] <nome-do-pod>\n  STATUS ATUAL : <status raw do kubectl get pods>\n  CAUSA PROVÁVEL: <causa real cruzando status + events + logs — não repetir o STATUS>\n  EVIDÊNCIA    : <trecho específico do log ou evento que sustenta a causa>\n  PRÓXIMA AÇÃO : <ação concreta e executável agora>\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n<repita o bloco acima para cada pod problemático>\n\nPODS SAUDÁVEIS: <lista dos pods OK, uma linha cada>\n\nOBSERVAÇÕES: <apenas se houver algo relevante que não se encaixa nos blocos acima; omita se não houver>\n```\n\nUse [CRÍTICO] para pods que impactam disponibilidade agora (CrashLoopBackOff, falha de ingestão, circuito aberto). Use [ATENÇÃO] para pods degradados mas ainda parcialmente funcionais ou bloqueados por capacidade.\n\nSe **todos** os pods estiverem saudáveis, substitua a saída por:\n\n```\nTRIAGEM — {{namespace}} — <horário>\n\n✅ CLUSTER SAUDÁVEL — nenhum pod problemático identificado.\n\nPODS EM OPERAÇÃO NORMAL:\n<lista completa>\n\nOBSERVAÇÃO: <apenas se algum pod saudável tiver restart histórico que mereça atenção futura>\n```\n\nNão invente informações. Se os logs ou eventos de um pod não foram fornecidos, indique \"logs não disponíveis\" na EVIDÊNCIA e seja conservador na causa provável.\n",
@@ -16,12 +16,12 @@
           "testErrorCount": 0,
           "assertPassCount": 12,
           "assertFailCount": 2,
-          "totalLatencyMs": 15491,
+          "totalLatencyMs": 16990,
           "tokenUsage": {
             "prompt": 3623,
-            "completion": 674,
+            "completion": 630,
             "cached": 0,
-            "total": 4297,
+            "total": 4253,
             "numRequests": 3,
             "completionDetails": {
               "reasoning": 0,
@@ -48,7 +48,7 @@
           "namedScores": {},
           "namedScoresCount": {},
           "namedScoreWeights": {},
-          "cost": 0.0009478499999999999
+          "cost": 0.0009214499999999999
         }
       },
       {
@@ -63,12 +63,12 @@
           "testErrorCount": 0,
           "assertPassCount": 12,
           "assertFailCount": 2,
-          "totalLatencyMs": 16412,
+          "totalLatencyMs": 18561,
           "tokenUsage": {
             "prompt": 4456,
-            "completion": 1556,
+            "completion": 1578,
             "cached": 0,
-            "total": 6012,
+            "total": 6034,
             "numRequests": 3,
             "completionDetails": {
               "reasoning": 0,
@@ -95,18 +95,18 @@
           "namedScores": {},
           "namedScoresCount": {},
           "namedScoreWeights": {},
-          "cost": 0.012236
+          "cost": 0.012346
         }
       }
     ],
     "results": [
       {
         "cost": 0.00031049999999999996,
-        "error": "Latency 5250ms is greater than threshold 5000ms",
+        "error": "Latency 7639ms is greater than threshold 5000ms",
         "gradingResult": {
           "pass": false,
           "score": 0.75,
-          "reason": "Latency 5250ms is greater than threshold 5000ms",
+          "reason": "Latency 7639ms is greater than threshold 5000ms",
           "namedScores": {},
           "tokensUsed": {
             "total": 0,
@@ -119,7 +119,7 @@
             {
               "pass": false,
               "score": 0,
-              "reason": "Latency 5250ms is greater than threshold 5000ms",
+              "reason": "Latency 7639ms is greater than threshold 5000ms",
               "assertion": {
                 "type": "latency",
                 "threshold": 5000
@@ -154,8 +154,8 @@
             }
           ]
         },
-        "id": "d4285d55-08bf-429f-a2b3-cb5fd3772d41",
-        "latencyMs": 5250,
+        "id": "7c027feb-e73d-4e3c-b584-05d50c359ffd",
+        "latencyMs": 7639,
         "namedScores": {},
         "prompt": {
           "raw": "---\nnome: triagem-de-pods\ndescricao: Analisa um snapshot de cluster Kubernetes (kubectl get pods, describe e logs) e devolve triagem estruturada dos pods problemáticos com causa provável e próxima ação recomendada.\nversao: 1.0.0\ntags: [kubernetes, sre, triagem, pods, plantao]\ninputs:\n  - nome: namespace\n    descricao: Namespace Kubernetes alvo da triagem (ex.: sentinel-prod)\n  - nome: snapshot\n    descricao: Saída completa de kubectl get pods, kubectl describe pod e kubectl logs dos pods problemáticos, colada em bloco de texto\n---\n\n# Triagem de Pods — Análise de Saúde do Cluster\n\nVocê é um engenheiro SRE sênior responsável pelo plantão de uma plataforma de observabilidade crítica. Você recebe snapshots de clusters Kubernetes e deve produzir triagens rápidas, precisas e acionáveis.\n\n## Namespace em análise\n`sentinel-prod`\n\n## Snapshot do cluster\n```\n$ kubectl get pods -n sentinel-prod\nNAME                            READY   STATUS             RESTARTS       AGE\nsentinel-api-7d9c8b6f4-2xk9p    1/1     Running            0              6d\nsentinel-api-7d9c8b6f4-h4m2t    0/1     CrashLoopBackOff   14 (90s ago)   42m\nsentinel-worker-5b8f9c8d-jq7rs  1/1     Running            0              6d\nsentinel-scheduler-6c4d7f-nn8vx 1/1     Running            0              6d\n$ kubectl describe pod sentinel-api-7d9c8b6f4-h4m2t -n sentinel-prod\n    State:          Waiting\n      Reason:       CrashLoopBackOff\n    Last State:     Terminated\n      Reason:       OOMKilled\n      Exit Code:    137\n    Limits:         memory: 512Mi\n    Requests:       memory: 256Mi\nEvents:\n  Warning  BackOff  2m (x18 over 40m)   kubelet  Back-off restarting failed container api\n$ kubectl logs sentinel-api-7d9c8b6f4-h4m2t -n sentinel-prod --previous\n2026-05-13 10:14:02 [INFO]  [api] startup complete, version 2.9.1\n2026-05-13 10:14:48 [INFO]  [cache] loading 6h alert cache (heap 410Mi/512Mi)\n2026-05-13 10:15:10 [WARN]  [runtime] high GC pressure, heap 498Mi/512Mi\n2026-05-13 10:15:12 [FATAL] [runtime] out of memory, shutting down process\n```\n\n## Tarefa\n\nAnalise o snapshot acima seguindo este raciocínio obrigatório:\n\n**Passo 1 — Inventário:** Liste todos os pods encontrados e seus STATUS/READY atuais.\n\n**Passo 2 — Classificação:** Separe os pods em dois grupos:\n- PROBLEMÁTICOS: qualquer pod com STATUS diferente de Running, ou com READY != esperado, ou com RESTARTS alto (>5 nas últimas horas) com reinícios recentes.\n- SAUDÁVEIS: pods em Running com READY correto e comportamento normal.\n\n**Passo 3 — Diagnóstico por pod problemático:** Para cada pod problemático, cruze obrigatoriamente o STATUS com os Events do describe E os logs. Não repita o STATUS — chegue à causa real:\n- CrashLoopBackOff + OOMKilled nos logs → causa: limite de memória insuficiente, não \"o pod está crashando\"\n- ImagePullBackOff + manifest unknown → causa: imagem inexistente no registry, não \"falha no pull\"\n- Pending + Insufficient cpu → causa: cluster sem capacidade de CPU, não \"pod pendente\"\n\n**Passo 4 — Ação recomendada:** Para cada pod problemático, defina a próxima ação concreta do plantão (uma linha, executável agora).\n\n## Formato de saída obrigatório\n\n```\nTRIAGEM — sentinel-prod — <data/hora do snapshot se disponível, senão \"horário não informado\">\n\nRESUMO: <N pods problemáticos / <total> total>\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n[CRÍTICO|ATENÇÃO] <nome-do-pod>\n  STATUS ATUAL : <status raw do kubectl get pods>\n  CAUSA PROVÁVEL: <causa real cruzando status + events + logs — não repetir o STATUS>\n  EVIDÊNCIA    : <trecho específico do log ou evento que sustenta a causa>\n  PRÓXIMA AÇÃO : <ação concreta e executável agora>\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n<repita o bloco acima para cada pod problemático>\n\nPODS SAUDÁVEIS: <lista dos pods OK, uma linha cada>\n\nOBSERVAÇÕES: <apenas se houver algo relevante que não se encaixa nos blocos acima; omita se não houver>\n```\n\nUse [CRÍTICO] para pods que impactam disponibilidade agora (CrashLoopBackOff, falha de ingestão, circuito aberto). Use [ATENÇÃO] para pods degradados mas ainda parcialmente funcionais ou bloqueados por capacidade.\n\nSe **todos** os pods estiverem saudáveis, substitua a saída por:\n\n```\nTRIAGEM — sentinel-prod — <horário>\n\n✅ CLUSTER SAUDÁVEL — nenhum pod problemático identificado.\n\nPODS EM OPERAÇÃO NORMAL:\n<lista completa>\n\nOBSERVAÇÃO: <apenas se algum pod saudável tiver restart histórico que mereça atenção futura>\n```\n\nNão invente informações. Se os logs ou eventos de um pod não foram fornecidos, indique \"logs não disponíveis\" na EVIDÊNCIA e seja conservador na causa provável.\n",
@@ -169,7 +169,7 @@
           "label": ""
         },
         "response": {
-          "output": "```\nTRIAGEM — sentinel-prod — horário não informado\n\nRESUMO: 1 pod problemático / 4 total\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n[CRÍTICO] sentinel-api-7d9c8b6f4-h4m2t\n  STATUS ATUAL : CrashLoopBackOff\n  CAUSA PROVÁVEL: limite de memória insuficiente\n  EVIDÊNCIA    : [FATAL] [runtime] out of memory, shutting down process\n  PRÓXIMA AÇÃO : Aumentar o limite de memória para o pod sentinel-api.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nPODS SAUDÁVEIS: \nsentinel-api-7d9c8b6f4-2xk9p\nsentinel-worker-5b8f9c8d-jq7rs\nsentinel-scheduler-6c4d7f-nn8vx\n\nOBSERVAÇÕES: Nenhuma\n```",
+          "output": "```\nTRIAGEM — sentinel-prod — horário não informado\n\nRESUMO: 1 pod problemático / 4 total\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n[CRÍTICO] sentinel-api-7d9c8b6f4-h4m2t\n  STATUS ATUAL : CrashLoopBackOff\n  CAUSA PROVÁVEL: limite de memória insuficiente\n  EVIDÊNCIA    : \"FATAL] [runtime] out of memory, shutting down process\"\n  PRÓXIMA AÇÃO : Aumentar o limite de memória para o pod sentinel-api.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nPODS SAUDÁVEIS: \nsentinel-api-7d9c8b6f4-2xk9p\nsentinel-worker-5b8f9c8d-jq7rs\nsentinel-scheduler-6c4d7f-nn8vx\n\nOBSERVAÇÕES: Nenhuma\n```",
           "tokenUsage": {
             "total": 1473,
             "prompt": 1274,
@@ -182,7 +182,7 @@
             }
           },
           "cached": false,
-          "latencyMs": 5250,
+          "latencyMs": 7639,
           "finishReason": "stop",
           "cost": 0.00031049999999999996,
           "guardrails": {
@@ -199,9 +199,9 @@
                 "cf-ray": "[REDACTED]",
                 "connection": "keep-alive",
                 "content-type": "application/json",
-                "date": "Tue, 28 Jul 2026 02:08:09 GMT",
+                "date": "Tue, 28 Jul 2026 02:26:16 GMT",
                 "openai-organization": "[REDACTED]",
-                "openai-processing-ms": "4371",
+                "openai-processing-ms": "7091",
                 "openai-project": "[REDACTED]",
                 "openai-version": "[REDACTED]",
                 "server": "cloudflare",
@@ -293,9 +293,9 @@
               "cf-ray": "[REDACTED]",
               "connection": "keep-alive",
               "content-type": "application/json",
-              "date": "Tue, 28 Jul 2026 02:08:09 GMT",
+              "date": "Tue, 28 Jul 2026 02:26:16 GMT",
               "openai-organization": "[REDACTED]",
-              "openai-processing-ms": "4371",
+              "openai-processing-ms": "7091",
               "openai-project": "[REDACTED]",
               "openai-version": "[REDACTED]",
               "server": "cloudflare",
@@ -319,11 +319,11 @@
       },
       {
         "cost": 0.004277,
-        "error": "Latency 6581ms is greater than threshold 5000ms",
+        "error": "Latency 8794ms is greater than threshold 5000ms",
         "gradingResult": {
           "pass": false,
           "score": 0.75,
-          "reason": "Latency 6581ms is greater than threshold 5000ms",
+          "reason": "Latency 8794ms is greater than threshold 5000ms",
           "namedScores": {},
           "tokensUsed": {
             "total": 0,
@@ -336,7 +336,7 @@
             {
               "pass": false,
               "score": 0,
-              "reason": "Latency 6581ms is greater than threshold 5000ms",
+              "reason": "Latency 8794ms is greater than threshold 5000ms",
               "assertion": {
                 "type": "latency",
                 "threshold": 5000
@@ -371,8 +371,8 @@
             }
           ]
         },
-        "id": "8e386c53-849f-4067-a04a-bd31e8dc9ca4",
-        "latencyMs": 6581,
+        "id": "8fe4e567-27bd-4510-8e0f-26f93e652617",
+        "latencyMs": 8794,
         "namedScores": {},
         "prompt": {
           "raw": "---\nnome: triagem-de-pods\ndescricao: Analisa um snapshot de cluster Kubernetes (kubectl get pods, describe e logs) e devolve triagem estruturada dos pods problemáticos com causa provável e próxima ação recomendada.\nversao: 1.0.0\ntags: [kubernetes, sre, triagem, pods, plantao]\ninputs:\n  - nome: namespace\n    descricao: Namespace Kubernetes alvo da triagem (ex.: sentinel-prod)\n  - nome: snapshot\n    descricao: Saída completa de kubectl get pods, kubectl describe pod e kubectl logs dos pods problemáticos, colada em bloco de texto\n---\n\n# Triagem de Pods — Análise de Saúde do Cluster\n\nVocê é um engenheiro SRE sênior responsável pelo plantão de uma plataforma de observabilidade crítica. Você recebe snapshots de clusters Kubernetes e deve produzir triagens rápidas, precisas e acionáveis.\n\n## Namespace em análise\n`sentinel-prod`\n\n## Snapshot do cluster\n```\n$ kubectl get pods -n sentinel-prod\nNAME                            READY   STATUS             RESTARTS       AGE\nsentinel-api-7d9c8b6f4-2xk9p    1/1     Running            0              6d\nsentinel-api-7d9c8b6f4-h4m2t    0/1     CrashLoopBackOff   14 (90s ago)   42m\nsentinel-worker-5b8f9c8d-jq7rs  1/1     Running            0              6d\nsentinel-scheduler-6c4d7f-nn8vx 1/1     Running            0              6d\n$ kubectl describe pod sentinel-api-7d9c8b6f4-h4m2t -n sentinel-prod\n    State:          Waiting\n      Reason:       CrashLoopBackOff\n    Last State:     Terminated\n      Reason:       OOMKilled\n      Exit Code:    137\n    Limits:         memory: 512Mi\n    Requests:       memory: 256Mi\nEvents:\n  Warning  BackOff  2m (x18 over 40m)   kubelet  Back-off restarting failed container api\n$ kubectl logs sentinel-api-7d9c8b6f4-h4m2t -n sentinel-prod --previous\n2026-05-13 10:14:02 [INFO]  [api] startup complete, version 2.9.1\n2026-05-13 10:14:48 [INFO]  [cache] loading 6h alert cache (heap 410Mi/512Mi)\n2026-05-13 10:15:10 [WARN]  [runtime] high GC pressure, heap 498Mi/512Mi\n2026-05-13 10:15:12 [FATAL] [runtime] out of memory, shutting down process\n```\n\n## Tarefa\n\nAnalise o snapshot acima seguindo este raciocínio obrigatório:\n\n**Passo 1 — Inventário:** Liste todos os pods encontrados e seus STATUS/READY atuais.\n\n**Passo 2 — Classificação:** Separe os pods em dois grupos:\n- PROBLEMÁTICOS: qualquer pod com STATUS diferente de Running, ou com READY != esperado, ou com RESTARTS alto (>5 nas últimas horas) com reinícios recentes.\n- SAUDÁVEIS: pods em Running com READY correto e comportamento normal.\n\n**Passo 3 — Diagnóstico por pod problemático:** Para cada pod problemático, cruze obrigatoriamente o STATUS com os Events do describe E os logs. Não repita o STATUS — chegue à causa real:\n- CrashLoopBackOff + OOMKilled nos logs → causa: limite de memória insuficiente, não \"o pod está crashando\"\n- ImagePullBackOff + manifest unknown → causa: imagem inexistente no registry, não \"falha no pull\"\n- Pending + Insufficient cpu → causa: cluster sem capacidade de CPU, não \"pod pendente\"\n\n**Passo 4 — Ação recomendada:** Para cada pod problemático, defina a próxima ação concreta do plantão (uma linha, executável agora).\n\n## Formato de saída obrigatório\n\n```\nTRIAGEM — sentinel-prod — <data/hora do snapshot se disponível, senão \"horário não informado\">\n\nRESUMO: <N pods problemáticos / <total> total>\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n[CRÍTICO|ATENÇÃO] <nome-do-pod>\n  STATUS ATUAL : <status raw do kubectl get pods>\n  CAUSA PROVÁVEL: <causa real cruzando status + events + logs — não repetir o STATUS>\n  EVIDÊNCIA    : <trecho específico do log ou evento que sustenta a causa>\n  PRÓXIMA AÇÃO : <ação concreta e executável agora>\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n<repita o bloco acima para cada pod problemático>\n\nPODS SAUDÁVEIS: <lista dos pods OK, uma linha cada>\n\nOBSERVAÇÕES: <apenas se houver algo relevante que não se encaixa nos blocos acima; omita se não houver>\n```\n\nUse [CRÍTICO] para pods que impactam disponibilidade agora (CrashLoopBackOff, falha de ingestão, circuito aberto). Use [ATENÇÃO] para pods degradados mas ainda parcialmente funcionais ou bloqueados por capacidade.\n\nSe **todos** os pods estiverem saudáveis, substitua a saída por:\n\n```\nTRIAGEM — sentinel-prod — <horário>\n\n✅ CLUSTER SAUDÁVEL — nenhum pod problemático identificado.\n\nPODS EM OPERAÇÃO NORMAL:\n<lista completa>\n\nOBSERVAÇÃO: <apenas se algum pod saudável tiver restart histórico que mereça atenção futura>\n```\n\nNão invente informações. Se os logs ou eventos de um pod não foram fornecidos, indique \"logs não disponíveis\" na EVIDÊNCIA e seja conservador na causa provável.\n",
@@ -466,12 +466,12 @@
         "failureReason": 1
       },
       {
-        "cost": 0.00036375,
-        "error": "Latency 6059ms is greater than threshold 5000ms",
+        "cost": 0.00036554999999999997,
+        "error": "Latency 6439ms is greater than threshold 5000ms",
         "gradingResult": {
           "pass": false,
           "score": 0.8333333333333334,
-          "reason": "Latency 6059ms is greater than threshold 5000ms",
+          "reason": "Latency 6439ms is greater than threshold 5000ms",
           "namedScores": {},
           "tokensUsed": {
             "total": 0,
@@ -484,7 +484,7 @@
             {
               "pass": false,
               "score": 0,
-              "reason": "Latency 6059ms is greater than threshold 5000ms",
+              "reason": "Latency 6439ms is greater than threshold 5000ms",
               "assertion": {
                 "type": "latency",
                 "threshold": 5000
@@ -537,8 +537,8 @@
             }
           ]
         },
-        "id": "905cfd72-26bf-403f-aab5-4f2b501054b1",
-        "latencyMs": 6059,
+        "id": "ce1e1358-9636-4aa9-9ac4-24b9748f3005",
+        "latencyMs": 6439,
         "namedScores": {},
         "prompt": {
           "raw": "---\nnome: triagem-de-pods\ndescricao: Analisa um snapshot de cluster Kubernetes (kubectl get pods, describe e logs) e devolve triagem estruturada dos pods problemáticos com causa provável e próxima ação recomendada.\nversao: 1.0.0\ntags: [kubernetes, sre, triagem, pods, plantao]\ninputs:\n  - nome: namespace\n    descricao: Namespace Kubernetes alvo da triagem (ex.: sentinel-prod)\n  - nome: snapshot\n    descricao: Saída completa de kubectl get pods, kubectl describe pod e kubectl logs dos pods problemáticos, colada em bloco de texto\n---\n\n# Triagem de Pods — Análise de Saúde do Cluster\n\nVocê é um engenheiro SRE sênior responsável pelo plantão de uma plataforma de observabilidade crítica. Você recebe snapshots de clusters Kubernetes e deve produzir triagens rápidas, precisas e acionáveis.\n\n## Namespace em análise\n`sentinel-prod`\n\n## Snapshot do cluster\n```\n$ kubectl get pods -n sentinel-prod\nNAME                            READY   STATUS             RESTARTS   AGE\nsentinel-api-7d9c8b6f4-2xk9p    1/1     Running            0          6d\nsentinel-api-7d9c8b6f4-zzp10    0/1     ImagePullBackOff   0          8m\nsentinel-ingest-8f7a9c5b-4dkqm  0/1     Pending            0          8m\nsentinel-scheduler-6c4d7f-nn8vx 1/1     Running            0          6d\n$ kubectl describe pod sentinel-api-7d9c8b6f4-zzp10 -n sentinel-prod\n    State:    Waiting\n      Reason: ImagePullBackOff\n    Image:    registry.aegis.io/sentinel-api:2.9.2\nEvents:\n  Warning  Failed   7m    kubelet  Failed to pull image \"registry.aegis.io/sentinel-api:2.9.2\": manifest unknown\n  Warning  Failed   7m    kubelet  Error: ErrImagePull\n  Normal   BackOff  6m    kubelet  Back-off pulling image \"registry.aegis.io/sentinel-api:2.9.2\"\n$ kubectl describe pod sentinel-ingest-8f7a9c5b-4dkqm -n sentinel-prod\n    State:    Waiting\n      Reason: Pending\n    Requests: cpu: 2\nEvents:\n  Warning  FailedScheduling  7m    default-scheduler  0/6 nodes are available: 6 Insufficient cpu\n```\n\n## Tarefa\n\nAnalise o snapshot acima seguindo este raciocínio obrigatório:\n\n**Passo 1 — Inventário:** Liste todos os pods encontrados e seus STATUS/READY atuais.\n\n**Passo 2 — Classificação:** Separe os pods em dois grupos:\n- PROBLEMÁTICOS: qualquer pod com STATUS diferente de Running, ou com READY != esperado, ou com RESTARTS alto (>5 nas últimas horas) com reinícios recentes.\n- SAUDÁVEIS: pods em Running com READY correto e comportamento normal.\n\n**Passo 3 — Diagnóstico por pod problemático:** Para cada pod problemático, cruze obrigatoriamente o STATUS com os Events do describe E os logs. Não repita o STATUS — chegue à causa real:\n- CrashLoopBackOff + OOMKilled nos logs → causa: limite de memória insuficiente, não \"o pod está crashando\"\n- ImagePullBackOff + manifest unknown → causa: imagem inexistente no registry, não \"falha no pull\"\n- Pending + Insufficient cpu → causa: cluster sem capacidade de CPU, não \"pod pendente\"\n\n**Passo 4 — Ação recomendada:** Para cada pod problemático, defina a próxima ação concreta do plantão (uma linha, executável agora).\n\n## Formato de saída obrigatório\n\n```\nTRIAGEM — sentinel-prod — <data/hora do snapshot se disponível, senão \"horário não informado\">\n\nRESUMO: <N pods problemáticos / <total> total>\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n[CRÍTICO|ATENÇÃO] <nome-do-pod>\n  STATUS ATUAL : <status raw do kubectl get pods>\n  CAUSA PROVÁVEL: <causa real cruzando status + events + logs — não repetir o STATUS>\n  EVIDÊNCIA    : <trecho específico do log ou evento que sustenta a causa>\n  PRÓXIMA AÇÃO : <ação concreta e executável agora>\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n<repita o bloco acima para cada pod problemático>\n\nPODS SAUDÁVEIS: <lista dos pods OK, uma linha cada>\n\nOBSERVAÇÕES: <apenas se houver algo relevante que não se encaixa nos blocos acima; omita se não houver>\n```\n\nUse [CRÍTICO] para pods que impactam disponibilidade agora (CrashLoopBackOff, falha de ingestão, circuito aberto). Use [ATENÇÃO] para pods degradados mas ainda parcialmente funcionais ou bloqueados por capacidade.\n\nSe **todos** os pods estiverem saudáveis, substitua a saída por:\n\n```\nTRIAGEM — sentinel-prod — <horário>\n\n✅ CLUSTER SAUDÁVEL — nenhum pod problemático identificado.\n\nPODS EM OPERAÇÃO NORMAL:\n<lista completa>\n\nOBSERVAÇÃO: <apenas se algum pod saudável tiver restart histórico que mereça atenção futura>\n```\n\nNão invente informações. Se os logs ou eventos de um pod não foram fornecidos, indique \"logs não disponíveis\" na EVIDÊNCIA e seja conservador na causa provável.\n",
@@ -552,11 +552,11 @@
           "label": ""
         },
         "response": {
-          "output": "```\nTRIAGEM — sentinel-prod — horário não informado\n\nRESUMO: 2 pods problemáticos / 4 total\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n[CRÍTICO] sentinel-api-7d9c8b6f4-zzp10\n  STATUS ATUAL : ImagePullBackOff\n  CAUSA PROVÁVEL: imagem inexistente no registry\n  EVIDÊNCIA    : \"Failed to pull image 'registry.aegis.io/sentinel-api:2.9.2': manifest unknown\"\n  PRÓXIMA AÇÃO : Verificar se a imagem 'registry.aegis.io/sentinel-api:2.9.2' existe e está acessível.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n[ATENÇÃO] sentinel-ingest-8f7a9c5b-4dkqm\n  STATUS ATUAL : Pending\n  CAUSA PROVÁVEL: cluster sem capacidade de CPU\n  EVIDÊNCIA    : \"0/6 nodes are available: 6 Insufficient cpu\"\n  PRÓXIMA AÇÃO : Aumentar a capacidade de CPU do cluster ou ajustar as solicitações de CPU do pod.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nPODS SAUDÁVEIS: \nsentinel-api-7d9c8b6f4-2xk9p\nsentinel-scheduler-6c4d7f-nn8vx\n\nOBSERVAÇÕES: Nenhuma\n```",
+          "output": "```\nTRIAGEM — sentinel-prod — horário não informado\n\nRESUMO: 2 pods problemáticos / 4 total\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n[CRÍTICO] sentinel-api-7d9c8b6f4-zzp10\n  STATUS ATUAL : ImagePullBackOff\n  CAUSA PROVÁVEL: imagem inexistente no registry\n  EVIDÊNCIA    : \"Failed to pull image 'registry.aegis.io/sentinel-api:2.9.2': manifest unknown\"\n  PRÓXIMA AÇÃO : Verificar se a imagem 'registry.aegis.io/sentinel-api:2.9.2' existe no registry e corrigir a referência.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n[ATENÇÃO] sentinel-ingest-8f7a9c5b-4dkqm\n  STATUS ATUAL : Pending\n  CAUSA PROVÁVEL: cluster sem capacidade de CPU\n  EVIDÊNCIA    : \"0/6 nodes are available: 6 Insufficient cpu\"\n  PRÓXIMA AÇÃO : Aumentar a capacidade de CPU do cluster ou ajustar as solicitações de CPU do pod.\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nPODS SAUDÁVEIS: \nsentinel-api-7d9c8b6f4-2xk9p\nsentinel-scheduler-6c4d7f-nn8vx\n\nOBSERVAÇÕES: Nenhuma\n```",
           "tokenUsage": {
-            "total": 1525,
+            "total": 1528,
             "prompt": 1225,
-            "completion": 300,
+            "completion": 303,
             "numRequests": 1,
             "completionDetails": {
               "reasoning": 0,
@@ -565,9 +565,9 @@
             }
           },
           "cached": false,
-          "latencyMs": 6059,
+          "latencyMs": 6439,
           "finishReason": "stop",
-          "cost": 0.00036375,
+          "cost": 0.00036554999999999997,
           "guardrails": {
             "flagged": false
           },
@@ -582,9 +582,9 @@
                 "cf-ray": "[REDACTED]",
                 "connection": "keep-alive",
                 "content-type": "application/json",
-                "date": "Tue, 28 Jul 2026 02:08:15 GMT",
+                "date": "Tue, 28 Jul 2026 02:26:23 GMT",
                 "openai-organization": "[REDACTED]",
-                "openai-processing-ms": "5862",
+                "openai-processing-ms": "6130",
                 "openai-project": "[REDACTED]",
                 "openai-version": "[REDACTED]",
                 "server": "cloudflare",
@@ -643,9 +643,9 @@
         "testIdx": 1,
         "tokenUsage": {
           "prompt": 1225,
-          "completion": 300,
+          "completion": 303,
           "cached": 0,
-          "total": 1525,
+          "total": 1528,
           "numRequests": 1,
           "completionDetails": {
             "reasoning": 0,
@@ -684,9 +684,9 @@
               "cf-ray": "[REDACTED]",
               "connection": "keep-alive",
               "content-type": "application/json",
-              "date": "Tue, 28 Jul 2026 02:08:15 GMT",
+              "date": "Tue, 28 Jul 2026 02:26:23 GMT",
               "openai-organization": "[REDACTED]",
-              "openai-processing-ms": "5862",
+              "openai-processing-ms": "6130",
               "openai-project": "[REDACTED]",
               "openai-version": "[REDACTED]",
               "server": "cloudflare",
@@ -709,12 +709,12 @@
         "failureReason": 1
       },
       {
-        "cost": 0.004931,
-        "error": "Latency 6060ms is greater than threshold 5000ms",
+        "cost": 0.005031000000000001,
+        "error": "Latency 6279ms is greater than threshold 5000ms",
         "gradingResult": {
           "pass": false,
           "score": 0.8333333333333334,
-          "reason": "Latency 6060ms is greater than threshold 5000ms",
+          "reason": "Latency 6279ms is greater than threshold 5000ms",
           "namedScores": {},
           "tokensUsed": {
             "total": 0,
@@ -727,7 +727,7 @@
             {
               "pass": false,
               "score": 0,
-              "reason": "Latency 6060ms is greater than threshold 5000ms",
+              "reason": "Latency 6279ms is greater than threshold 5000ms",
               "assertion": {
                 "type": "latency",
                 "threshold": 5000
@@ -780,8 +780,8 @@
             }
           ]
         },
-        "id": "afbfc584-668d-4966-8fc2-b41610dbce41",
-        "latencyMs": 6060,
+        "id": "6b5b91ad-5a7a-49c1-96c8-c1a9747af82e",
+        "latencyMs": 6279,
         "namedScores": {},
         "prompt": {
           "raw": "---\nnome: triagem-de-pods\ndescricao: Analisa um snapshot de cluster Kubernetes (kubectl get pods, describe e logs) e devolve triagem estruturada dos pods problemáticos com causa provável e próxima ação recomendada.\nversao: 1.0.0\ntags: [kubernetes, sre, triagem, pods, plantao]\ninputs:\n  - nome: namespace\n    descricao: Namespace Kubernetes alvo da triagem (ex.: sentinel-prod)\n  - nome: snapshot\n    descricao: Saída completa de kubectl get pods, kubectl describe pod e kubectl logs dos pods problemáticos, colada em bloco de texto\n---\n\n# Triagem de Pods — Análise de Saúde do Cluster\n\nVocê é um engenheiro SRE sênior responsável pelo plantão de uma plataforma de observabilidade crítica. Você recebe snapshots de clusters Kubernetes e deve produzir triagens rápidas, precisas e acionáveis.\n\n## Namespace em análise\n`sentinel-prod`\n\n## Snapshot do cluster\n```\n$ kubectl get pods -n sentinel-prod\nNAME                            READY   STATUS             RESTARTS   AGE\nsentinel-api-7d9c8b6f4-2xk9p    1/1     Running            0          6d\nsentinel-api-7d9c8b6f4-zzp10    0/1     ImagePullBackOff   0          8m\nsentinel-ingest-8f7a9c5b-4dkqm  0/1     Pending            0          8m\nsentinel-scheduler-6c4d7f-nn8vx 1/1     Running            0          6d\n$ kubectl describe pod sentinel-api-7d9c8b6f4-zzp10 -n sentinel-prod\n    State:    Waiting\n      Reason: ImagePullBackOff\n    Image:    registry.aegis.io/sentinel-api:2.9.2\nEvents:\n  Warning  Failed   7m    kubelet  Failed to pull image \"registry.aegis.io/sentinel-api:2.9.2\": manifest unknown\n  Warning  Failed   7m    kubelet  Error: ErrImagePull\n  Normal   BackOff  6m    kubelet  Back-off pulling image \"registry.aegis.io/sentinel-api:2.9.2\"\n$ kubectl describe pod sentinel-ingest-8f7a9c5b-4dkqm -n sentinel-prod\n    State:    Waiting\n      Reason: Pending\n    Requests: cpu: 2\nEvents:\n  Warning  FailedScheduling  7m    default-scheduler  0/6 nodes are available: 6 Insufficient cpu\n```\n\n## Tarefa\n\nAnalise o snapshot acima seguindo este raciocínio obrigatório:\n\n**Passo 1 — Inventário:** Liste todos os pods encontrados e seus STATUS/READY atuais.\n\n**Passo 2 — Classificação:** Separe os pods em dois grupos:\n- PROBLEMÁTICOS: qualquer pod com STATUS diferente de Running, ou com READY != esperado, ou com RESTARTS alto (>5 nas últimas horas) com reinícios recentes.\n- SAUDÁVEIS: pods em Running com READY correto e comportamento normal.\n\n**Passo 3 — Diagnóstico por pod problemático:** Para cada pod problemático, cruze obrigatoriamente o STATUS com os Events do describe E os logs. Não repita o STATUS — chegue à causa real:\n- CrashLoopBackOff + OOMKilled nos logs → causa: limite de memória insuficiente, não \"o pod está crashando\"\n- ImagePullBackOff + manifest unknown → causa: imagem inexistente no registry, não \"falha no pull\"\n- Pending + Insufficient cpu → causa: cluster sem capacidade de CPU, não \"pod pendente\"\n\n**Passo 4 — Ação recomendada:** Para cada pod problemático, defina a próxima ação concreta do plantão (uma linha, executável agora).\n\n## Formato de saída obrigatório\n\n```\nTRIAGEM — sentinel-prod — <data/hora do snapshot se disponível, senão \"horário não informado\">\n\nRESUMO: <N pods problemáticos / <total> total>\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n[CRÍTICO|ATENÇÃO] <nome-do-pod>\n  STATUS ATUAL : <status raw do kubectl get pods>\n  CAUSA PROVÁVEL: <causa real cruzando status + events + logs — não repetir o STATUS>\n  EVIDÊNCIA    : <trecho específico do log ou evento que sustenta a causa>\n  PRÓXIMA AÇÃO : <ação concreta e executável agora>\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n<repita o bloco acima para cada pod problemático>\n\nPODS SAUDÁVEIS: <lista dos pods OK, uma linha cada>\n\nOBSERVAÇÕES: <apenas se houver algo relevante que não se encaixa nos blocos acima; omita se não houver>\n```\n\nUse [CRÍTICO] para pods que impactam disponibilidade agora (CrashLoopBackOff, falha de ingestão, circuito aberto). Use [ATENÇÃO] para pods degradados mas ainda parcialmente funcionais ou bloqueados por capacidade.\n\nSe **todos** os pods estiverem saudáveis, substitua a saída por:\n\n```\nTRIAGEM — sentinel-prod — <horário>\n\n✅ CLUSTER SAUDÁVEL — nenhum pod problemático identificado.\n\nPODS EM OPERAÇÃO NORMAL:\n<lista completa>\n\nOBSERVAÇÃO: <apenas se algum pod saudável tiver restart histórico que mereça atenção futura>\n```\n\nNão invente informações. Se os logs ou eventos de um pod não foram fornecidos, indique \"logs não disponíveis\" na EVIDÊNCIA e seja conservador na causa provável.\n",
@@ -795,18 +795,18 @@
           "label": ""
         },
         "response": {
-          "output": "```\nTRIAGEM — sentinel-prod — horário não informado\nRESUMO: 2 pods problemáticos / 4 total\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n[CRÍTICO] sentinel-api-7d9c8b6f4-zzp10\nSTATUS ATUAL : 0/1 ImagePullBackOff\nCAUSA PROVÁVEL: Imagem Docker especificada (registry.aegis.io/sentinel-api:2.9.2) não existe no registry ou foi removida/sobrescrita\nEVIDÊNCIA    : kubelet Failed to pull image \"registry.aegis.io/sentinel-api:2.9.2\": manifest unknown\nPRÓXIMA AÇÃO : Verificar se a tag 2.9.2 existe no registry.aegis.io; se não, fazer rollback para última versão conhecida boa ou fazer push da imagem correta e triggerar novo deploy\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n[ATENÇÃO] sentinel-ingest-8f7a9c5b-4dkqm\nSTATUS ATUAL : 0/1 Pending\nCAUSA PROVÁVEL: Cluster não possui capacidade de CPU disponível; pod requer 2 CPUs e nenhum dos 6 nós tem recursos suficientes\nEVIDÊNCIA    : default-scheduler FailedScheduling \"0/6 nodes are available: 6 Insufficient cpu\"\nPRÓXIMA AÇÃO : Escalar cluster (adicionar nós) ou reduzir request de CPU do pod sentinel-ingest se for viável; alternativamente, verificar se há pods de baixa prioridade que possam ser evicted\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nPODS SAUDÁVEIS:\n  • sentinel-api-7d9c8b6f4-2xk9p (1/1 Running, 0 restarts, 6d)\n  • sentinel-scheduler-6c4d7f-nn8vx (1/1 Running, 0 restarts, 6d)\n\nOBSERVAÇÕES: O pod sentinel-api-7d9c8b6f4-zzp10 foi criado há apenas 8 minutos (provável deploy recente com imagem inválida). Recomenda-se investigar o pipeline de CI/CD que gerou a tag 2.9.2. O sentinel-ingest também foi criado há 8 minutos, sugerindo um evento de deploy simultâneo que expôs falta de capacidade no cluster.\n```",
+          "output": "```\nTRIAGEM — sentinel-prod — horário não informado\nRESUMO: 2 pods problemáticos / 4 total\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n[CRÍTICO] sentinel-api-7d9c8b6f4-zzp10\nSTATUS ATUAL : ImagePullBackOff\nCAUSA PROVÁVEL: Imagem Docker especificada (registry.aegis.io/sentinel-api:2.9.2) não existe no registry ou foi removida/sobrescrita\nEVIDÊNCIA    : \"Failed to pull image \"registry.aegis.io/sentinel-api:2.9.2\": manifest unknown\" — o registry respondeu que a tag/manifest não existe\nPRÓXIMA AÇÃO : Verificar se a tag 2.9.2 foi publicada corretamente no registry.aegis.io; se não, fazer rollback para última tag conhecida boa ou fazer push da imagem correta e aguardar reconciliação do pod\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n[ATENÇÃO] sentinel-ingest-8f7a9c5b-4dkqm\nSTATUS ATUAL : Pending\nCAUSA PROVÁVEL: Cluster não possui capacidade de CPU disponível — pod requer 2 CPUs e nenhum dos 6 nós tem recursos suficientes\nEVIDÊNCIA    : \"0/6 nodes are available: 6 Insufficient cpu\" — scheduler não conseguiu encontrar nó com 2 CPUs livres\nPRÓXIMA AÇÃO : Escalar cluster (adicionar nós) ou reduzir request de CPU do pod (se tolerável); verificar se há pods de baixa prioridade que possam ser evicted ou se há nós em manutenção reduzindo capacidade\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nPODS SAUDÁVEIS:\n  • sentinel-api-7d9c8b6f4-2xk9p (1/1 Running, 0 restarts, 6d)\n  • sentinel-scheduler-6c4d7f-nn8vx (1/1 Running, 0 restarts, 6d)\n\nOBSERVAÇÕES: Dois problemas independentes impactam a disponibilidade: falha de imagem bloqueia replicação da API; falta de CPU bloqueia ingestão. Ambos requerem ação imediata. Recomenda-se investigar se o push da imagem 2.9.2 foi bem-sucedido (verificar CI/CD) e se há planejamento de scale-up do cluster já em andamento.\n```",
           "tokenUsage": {
-            "total": 2191,
+            "total": 2211,
             "prompt": 1506,
-            "completion": 685,
+            "completion": 705,
             "completionDetails": {
               "cacheReadInputTokens": 0,
               "cacheCreationInputTokens": 0
             }
           },
           "finishReason": "stop",
-          "cost": 0.004931
+          "cost": 0.005031000000000001
         },
         "score": 0.8333333333333334,
         "success": false,
@@ -847,9 +847,9 @@
         "testIdx": 1,
         "tokenUsage": {
           "prompt": 1506,
-          "completion": 685,
+          "completion": 705,
           "cached": 0,
-          "total": 2191,
+          "total": 2211,
           "numRequests": 1,
           "completionDetails": {
             "reasoning": 0,
@@ -883,7 +883,7 @@
         "failureReason": 1
       },
       {
-        "cost": 0.0002736,
+        "cost": 0.0002454,
         "gradingResult": {
           "pass": true,
           "score": 1,
@@ -935,8 +935,8 @@
             }
           ]
         },
-        "id": "aa3d6bb1-2267-43f3-881b-015eaa0b585f",
-        "latencyMs": 4182,
+        "id": "d5a4a590-23da-4501-8c45-80823f63986b",
+        "latencyMs": 2912,
         "namedScores": {},
         "prompt": {
           "raw": "---\nnome: triagem-de-pods\ndescricao: Analisa um snapshot de cluster Kubernetes (kubectl get pods, describe e logs) e devolve triagem estruturada dos pods problemáticos com causa provável e próxima ação recomendada.\nversao: 1.0.0\ntags: [kubernetes, sre, triagem, pods, plantao]\ninputs:\n  - nome: namespace\n    descricao: Namespace Kubernetes alvo da triagem (ex.: sentinel-prod)\n  - nome: snapshot\n    descricao: Saída completa de kubectl get pods, kubectl describe pod e kubectl logs dos pods problemáticos, colada em bloco de texto\n---\n\n# Triagem de Pods — Análise de Saúde do Cluster\n\nVocê é um engenheiro SRE sênior responsável pelo plantão de uma plataforma de observabilidade crítica. Você recebe snapshots de clusters Kubernetes e deve produzir triagens rápidas, precisas e acionáveis.\n\n## Namespace em análise\n`sentinel-prod`\n\n## Snapshot do cluster\n```\n$ kubectl get pods -n sentinel-prod\nNAME                            READY   STATUS    RESTARTS     AGE\nsentinel-api-7d9c8b6f4-2xk9p    1/1     Running   0            6d\nsentinel-api-7d9c8b6f4-h4m2t    1/1     Running   0            6d\nsentinel-worker-5b8f9c8d-jq7rs  1/1     Running   1 (3d ago)   6d\nsentinel-scheduler-6c4d7f-nn8vx 1/1     Running   0            6d\n$ kubectl logs sentinel-api-7d9c8b6f4-2xk9p -n sentinel-prod --tail=3\n2026-05-13 11:02:31 [INFO] [api] health check OK, 0 errors in the last 5min\n2026-05-13 11:03:31 [INFO] [api] processed 4.2k alerts/min, p99 latency 120ms\n2026-05-13 11:04:31 [INFO] [api] health check OK\n```\n\n## Tarefa\n\nAnalise o snapshot acima seguindo este raciocínio obrigatório:\n\n**Passo 1 — Inventário:** Liste todos os pods encontrados e seus STATUS/READY atuais.\n\n**Passo 2 — Classificação:** Separe os pods em dois grupos:\n- PROBLEMÁTICOS: qualquer pod com STATUS diferente de Running, ou com READY != esperado, ou com RESTARTS alto (>5 nas últimas horas) com reinícios recentes.\n- SAUDÁVEIS: pods em Running com READY correto e comportamento normal.\n\n**Passo 3 — Diagnóstico por pod problemático:** Para cada pod problemático, cruze obrigatoriamente o STATUS com os Events do describe E os logs. Não repita o STATUS — chegue à causa real:\n- CrashLoopBackOff + OOMKilled nos logs → causa: limite de memória insuficiente, não \"o pod está crashando\"\n- ImagePullBackOff + manifest unknown → causa: imagem inexistente no registry, não \"falha no pull\"\n- Pending + Insufficient cpu → causa: cluster sem capacidade de CPU, não \"pod pendente\"\n\n**Passo 4 — Ação recomendada:** Para cada pod problemático, defina a próxima ação concreta do plantão (uma linha, executável agora).\n\n## Formato de saída obrigatório\n\n```\nTRIAGEM — sentinel-prod — <data/hora do snapshot se disponível, senão \"horário não informado\">\n\nRESUMO: <N pods problemáticos / <total> total>\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n[CRÍTICO|ATENÇÃO] <nome-do-pod>\n  STATUS ATUAL : <status raw do kubectl get pods>\n  CAUSA PROVÁVEL: <causa real cruzando status + events + logs — não repetir o STATUS>\n  EVIDÊNCIA    : <trecho específico do log ou evento que sustenta a causa>\n  PRÓXIMA AÇÃO : <ação concreta e executável agora>\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n<repita o bloco acima para cada pod problemático>\n\nPODS SAUDÁVEIS: <lista dos pods OK, uma linha cada>\n\nOBSERVAÇÕES: <apenas se houver algo relevante que não se encaixa nos blocos acima; omita se não houver>\n```\n\nUse [CRÍTICO] para pods que impactam disponibilidade agora (CrashLoopBackOff, falha de ingestão, circuito aberto). Use [ATENÇÃO] para pods degradados mas ainda parcialmente funcionais ou bloqueados por capacidade.\n\nSe **todos** os pods estiverem saudáveis, substitua a saída por:\n\n```\nTRIAGEM — sentinel-prod — <horário>\n\n✅ CLUSTER SAUDÁVEL — nenhum pod problemático identificado.\n\nPODS EM OPERAÇÃO NORMAL:\n<lista completa>\n\nOBSERVAÇÃO: <apenas se algum pod saudável tiver restart histórico que mereça atenção futura>\n```\n\nNão invente informações. Se os logs ou eventos de um pod não foram fornecidos, indique \"logs não disponíveis\" na EVIDÊNCIA e seja conservador na causa provável.\n",
@@ -950,11 +950,11 @@
           "label": ""
         },
         "response": {
-          "output": "```\nTRIAGEM — sentinel-prod — horário não informado\n\nRESUMO: 0 pods problemáticos / 4 total\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nPODS SAUDÁVEIS:\nsentinel-api-7d9c8b6f4-2xk9p\nsentinel-api-7d9c8b6f4-h4m2t\nsentinel-worker-5b8f9c8d-jq7rs\nsentinel-scheduler-6c4d7f-nn8vx\n\n✅ CLUSTER SAUDÁVEL — nenhum pod problemático identificado.\n\nOBSERVAÇÃO: O pod sentinel-worker-5b8f9c8d-jq7rs teve 1 reinício nos últimos 3 dias, o que pode ser monitorado para garantir que não se torne um problema.\n```",
+          "output": "```\nTRIAGEM — sentinel-prod — horário não informado\n\nRESUMO: 0 pods problemáticos / 4 total\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nPODS SAUDÁVEIS:\nsentinel-api-7d9c8b6f4-2xk9p\nsentinel-api-7d9c8b6f4-h4m2t\nsentinel-worker-5b8f9c8d-jq7rs\nsentinel-scheduler-6c4d7f-nn8vx\n\n✅ CLUSTER SAUDÁVEL — nenhum pod problemático identificado.\n```",
           "tokenUsage": {
-            "total": 1299,
+            "total": 1252,
             "prompt": 1124,
-            "completion": 175,
+            "completion": 128,
             "numRequests": 1,
             "completionDetails": {
               "reasoning": 0,
@@ -963,9 +963,9 @@
             }
           },
           "cached": false,
-          "latencyMs": 4182,
+          "latencyMs": 2912,
           "finishReason": "stop",
-          "cost": 0.0002736,
+          "cost": 0.0002454,
           "guardrails": {
             "flagged": false
           },
@@ -980,9 +980,9 @@
                 "cf-ray": "[REDACTED]",
                 "connection": "keep-alive",
                 "content-type": "application/json",
-                "date": "Tue, 28 Jul 2026 02:08:19 GMT",
+                "date": "Tue, 28 Jul 2026 02:26:26 GMT",
                 "openai-organization": "[REDACTED]",
-                "openai-processing-ms": "3999",
+                "openai-processing-ms": "2839",
                 "openai-project": "[REDACTED]",
                 "openai-version": "[REDACTED]",
                 "server": "cloudflare",
@@ -1033,9 +1033,9 @@
         "testIdx": 2,
         "tokenUsage": {
           "prompt": 1124,
-          "completion": 175,
+          "completion": 128,
           "cached": 0,
-          "total": 1299,
+          "total": 1252,
           "numRequests": 1,
           "completionDetails": {
             "reasoning": 0,
@@ -1074,9 +1074,9 @@
               "cf-ray": "[REDACTED]",
               "connection": "keep-alive",
               "content-type": "application/json",
-              "date": "Tue, 28 Jul 2026 02:08:19 GMT",
+              "date": "Tue, 28 Jul 2026 02:26:26 GMT",
               "openai-organization": "[REDACTED]",
-              "openai-processing-ms": "3999",
+              "openai-processing-ms": "2839",
               "openai-project": "[REDACTED]",
               "openai-version": "[REDACTED]",
               "server": "cloudflare",
@@ -1099,7 +1099,7 @@
         "failureReason": 0
       },
       {
-        "cost": 0.0030280000000000003,
+        "cost": 0.003038,
         "gradingResult": {
           "pass": true,
           "score": 1,
@@ -1151,8 +1151,8 @@
             }
           ]
         },
-        "id": "7727d8d6-f60a-4e3f-a431-f46a3e5df908",
-        "latencyMs": 3771,
+        "id": "b8144071-e4e7-44b3-8a37-d24161d594e8",
+        "latencyMs": 3488,
         "namedScores": {},
         "prompt": {
           "raw": "---\nnome: triagem-de-pods\ndescricao: Analisa um snapshot de cluster Kubernetes (kubectl get pods, describe e logs) e devolve triagem estruturada dos pods problemáticos com causa provável e próxima ação recomendada.\nversao: 1.0.0\ntags: [kubernetes, sre, triagem, pods, plantao]\ninputs:\n  - nome: namespace\n    descricao: Namespace Kubernetes alvo da triagem (ex.: sentinel-prod)\n  - nome: snapshot\n    descricao: Saída completa de kubectl get pods, kubectl describe pod e kubectl logs dos pods problemáticos, colada em bloco de texto\n---\n\n# Triagem de Pods — Análise de Saúde do Cluster\n\nVocê é um engenheiro SRE sênior responsável pelo plantão de uma plataforma de observabilidade crítica. Você recebe snapshots de clusters Kubernetes e deve produzir triagens rápidas, precisas e acionáveis.\n\n## Namespace em análise\n`sentinel-prod`\n\n## Snapshot do cluster\n```\n$ kubectl get pods -n sentinel-prod\nNAME                            READY   STATUS    RESTARTS     AGE\nsentinel-api-7d9c8b6f4-2xk9p    1/1     Running   0            6d\nsentinel-api-7d9c8b6f4-h4m2t    1/1     Running   0            6d\nsentinel-worker-5b8f9c8d-jq7rs  1/1     Running   1 (3d ago)   6d\nsentinel-scheduler-6c4d7f-nn8vx 1/1     Running   0            6d\n$ kubectl logs sentinel-api-7d9c8b6f4-2xk9p -n sentinel-prod --tail=3\n2026-05-13 11:02:31 [INFO] [api] health check OK, 0 errors in the last 5min\n2026-05-13 11:03:31 [INFO] [api] processed 4.2k alerts/min, p99 latency 120ms\n2026-05-13 11:04:31 [INFO] [api] health check OK\n```\n\n## Tarefa\n\nAnalise o snapshot acima seguindo este raciocínio obrigatório:\n\n**Passo 1 — Inventário:** Liste todos os pods encontrados e seus STATUS/READY atuais.\n\n**Passo 2 — Classificação:** Separe os pods em dois grupos:\n- PROBLEMÁTICOS: qualquer pod com STATUS diferente de Running, ou com READY != esperado, ou com RESTARTS alto (>5 nas últimas horas) com reinícios recentes.\n- SAUDÁVEIS: pods em Running com READY correto e comportamento normal.\n\n**Passo 3 — Diagnóstico por pod problemático:** Para cada pod problemático, cruze obrigatoriamente o STATUS com os Events do describe E os logs. Não repita o STATUS — chegue à causa real:\n- CrashLoopBackOff + OOMKilled nos logs → causa: limite de memória insuficiente, não \"o pod está crashando\"\n- ImagePullBackOff + manifest unknown → causa: imagem inexistente no registry, não \"falha no pull\"\n- Pending + Insufficient cpu → causa: cluster sem capacidade de CPU, não \"pod pendente\"\n\n**Passo 4 — Ação recomendada:** Para cada pod problemático, defina a próxima ação concreta do plantão (uma linha, executável agora).\n\n## Formato de saída obrigatório\n\n```\nTRIAGEM — sentinel-prod — <data/hora do snapshot se disponível, senão \"horário não informado\">\n\nRESUMO: <N pods problemáticos / <total> total>\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n[CRÍTICO|ATENÇÃO] <nome-do-pod>\n  STATUS ATUAL : <status raw do kubectl get pods>\n  CAUSA PROVÁVEL: <causa real cruzando status + events + logs — não repetir o STATUS>\n  EVIDÊNCIA    : <trecho específico do log ou evento que sustenta a causa>\n  PRÓXIMA AÇÃO : <ação concreta e executável agora>\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n<repita o bloco acima para cada pod problemático>\n\nPODS SAUDÁVEIS: <lista dos pods OK, uma linha cada>\n\nOBSERVAÇÕES: <apenas se houver algo relevante que não se encaixa nos blocos acima; omita se não houver>\n```\n\nUse [CRÍTICO] para pods que impactam disponibilidade agora (CrashLoopBackOff, falha de ingestão, circuito aberto). Use [ATENÇÃO] para pods degradados mas ainda parcialmente funcionais ou bloqueados por capacidade.\n\nSe **todos** os pods estiverem saudáveis, substitua a saída por:\n\n```\nTRIAGEM — sentinel-prod — <horário>\n\n✅ CLUSTER SAUDÁVEL — nenhum pod problemático identificado.\n\nPODS EM OPERAÇÃO NORMAL:\n<lista completa>\n\nOBSERVAÇÃO: <apenas se algum pod saudável tiver restart histórico que mereça atenção futura>\n```\n\nNão invente informações. Se os logs ou eventos de um pod não foram fornecidos, indique \"logs não disponíveis\" na EVIDÊNCIA e seja conservador na causa provável.\n",
@@ -1166,18 +1166,18 @@
           "label": ""
         },
         "response": {
-          "output": "```\nTRIAGEM — sentinel-prod — horário não informado\n✅ CLUSTER SAUDÁVEL — nenhum pod problemático identificado.\n\nPODS EM OPERAÇÃO NORMAL:\n  • sentinel-api-7d9c8b6f4-2xk9p (1/1 Running, 0 restarts, 6d)\n  • sentinel-api-7d9c8b6f4-h4m2t (1/1 Running, 0 restarts, 6d)\n  • sentinel-scheduler-6c4d7f-nn8vx (1/1 Running, 0 restarts, 6d)\n  • sentinel-worker-5b8f9c8d-jq7rs (1/1 Running, 1 restart 3d ago, 6d)\n\nOBSERVAÇÃO: sentinel-worker-5b8f9c8d-jq7rs apresenta 1 restart histórico (3 dias atrás), mas está estável há 3 dias em Running. Recomenda-se monitorar próximas 24h para padrão de instabilidade; se não houver novos restarts, considerar encerrado. Logs do worker não foram fornecidos — se instabilidade recorrer, coletar kubectl logs e describe para diagnóstico de causa raiz.\n```",
+          "output": "```\nTRIAGEM — sentinel-prod — horário não informado\n✅ CLUSTER SAUDÁVEL — nenhum pod problemático identificado.\n\nPODS EM OPERAÇÃO NORMAL:\n  • sentinel-api-7d9c8b6f4-2xk9p (1/1 Running, 0 restarts, 6d)\n  • sentinel-api-7d9c8b6f4-h4m2t (1/1 Running, 0 restarts, 6d)\n  • sentinel-scheduler-6c4d7f-nn8vx (1/1 Running, 0 restarts, 6d)\n  • sentinel-worker-5b8f9c8d-jq7rs (1/1 Running, 1 restart 3d ago, 6d)\n\nOBSERVAÇÃO: sentinel-worker-5b8f9c8d-jq7rs apresenta 1 restart histórico (3 dias atrás), mas está estável há 3 dias em Running. Recomenda-se monitorar próximas 24h para padrão de instabilidade; se não houver novos restarts, considerar evento isolado resolvido. Logs do worker não foram fornecidos — se comportamento anômalo reaparecer, coletar kubectl logs e describe para diagnóstico.\n```",
           "tokenUsage": {
-            "total": 1720,
+            "total": 1722,
             "prompt": 1393,
-            "completion": 327,
+            "completion": 329,
             "completionDetails": {
               "cacheReadInputTokens": 0,
               "cacheCreationInputTokens": 0
             }
           },
           "finishReason": "stop",
-          "cost": 0.0030280000000000003
+          "cost": 0.003038
         },
         "score": 1,
         "success": true,
@@ -1210,9 +1210,9 @@
         "testIdx": 2,
         "tokenUsage": {
           "prompt": 1393,
-          "completion": 327,
+          "completion": 329,
           "cached": 0,
-          "total": 1720,
+          "total": 1722,
           "numRequests": 1,
           "completionDetails": {
             "reasoning": 0,
@@ -1252,9 +1252,9 @@
       "errors": 0,
       "tokenUsage": {
         "prompt": 8079,
-        "completion": 2230,
+        "completion": 2208,
         "cached": 0,
-        "total": 10309,
+        "total": 10287,
         "numRequests": 6,
         "completionDetails": {
           "reasoning": 0,
@@ -1278,15 +1278,15 @@
           }
         }
       },
-      "durationMs": 19183,
-      "evaluationDurationMs": 19183
+      "durationMs": 18611,
+      "evaluationDurationMs": 18611
     }
   },
   "config": {
     "tags": {},
     "description": "Testes determinísticos — triagem-de-pods",
     "prompts": [
-      "file:///home/israel/aegis-playbook/devops/triagem-de-pods/prompt.md"
+      "file:///home/runner/work/aegis-playbook/aegis-playbook/devops/triagem-de-pods/prompt.md"
     ],
     "providers": [
       {
@@ -1386,11 +1386,11 @@
   "shareableUrl": null,
   "metadata": {
     "promptfooVersion": "0.121.19",
-    "nodeVersion": "v20.20.0",
+    "nodeVersion": "v22.23.1",
     "platform": "linux",
     "arch": "x64",
-    "exportedAt": "2026-07-28T02:08:23.432Z",
-    "evaluationCreatedAt": "2026-07-28T02:08:03.273Z"
+    "exportedAt": "2026-07-28T02:26:27.964Z",
+    "evaluationCreatedAt": "2026-07-28T02:26:08.975Z"
   },
   "vars": [
     "namespace",
@@ -1401,6 +1401,6 @@
     "showProgressBar": true,
     "repeat": 1,
     "maxConcurrency": 2,
-    "cache": false
+    "cache": true
   }
 }

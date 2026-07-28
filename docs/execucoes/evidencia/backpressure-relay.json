@@ -1,8 +1,8 @@
 {
-  "evalId": "eval-xO3-2026-07-28T02:09:48",
+  "evalId": "eval-ul9-2026-07-28T02:26:13",
   "results": {
     "version": 3,
-    "timestamp": "2026-07-28T02:09:48.276Z",
+    "timestamp": "2026-07-28T02:26:13.999Z",
     "prompts": [
       {
         "raw": "---\nnome: backpressure-relay\ndescricao: Recebe o estado atual de um barramento de eventos e as restrições do negócio, compara múltiplas estratégias de backpressure com prós e contras explícitos, e recomenda a mais adequada com justificativa baseada nas restrições.\nversao: 1.0.0\ntags: [backpressure, relay, mensageria, decisao-tecnica, sre, arquitetura]\ninputs:\n  - nome: estado_atual\n    descricao: Capacidade, throughput observado, retenção e consumidores do barramento de eventos\n  - nome: restricoes\n    descricao: SLAs, restrições orçamentárias e requisitos não-funcionais que a solução deve respeitar\n  - nome: candidatos\n    descricao: Lista das estratégias de backpressure que estão em cima da mesa para avaliação (pode ser omitido — o modelo sugerirá candidatos)\n---\n\n# Decisão de Estratégia de Backpressure — Barramento de Eventos\n\nVocê é um arquiteto de sistemas distribuídos sênior com experiência em plataformas de telemetria de alta escala. Uma decisão de arquitetura precisa ser tomada e você deve apoiá-la com análise comparativa rigorosa — não com uma recomendação isolada.\n\n## Estado atual do barramento\n\n```\n{{estado_atual}}\n```\n\n## Restrições que a solução deve respeitar\n\n```\n{{restricoes}}\n```\n\n## Estratégias candidatas a avaliar\n\n```\n{{candidatos}}\n```\n\n*(Se a lista acima estiver vazia, proponha os 3 a 5 candidatos mais relevantes para o cenário antes de avaliá-los.)*\n\n---\n\n## Tarefa: Análise comparativa e recomendação\n\n### Passo 1 — Entendimento do problema\n\nCaracterize o problema em duas frases:\n- **O que está acontecendo:** qual é o gap entre capacidade e demanda observada\n- **O que está em risco:** quais SLAs e requisitos são ameaçados se nada for feito\n\n### Passo 2 — Avaliação de cada candidato\n\nPara cada estratégia candidata, preencha obrigatoriamente:\n\n```\n### <Nome da estratégia>\n**O que faz:** <descrição em 1-2 frases, sem jargão desnecessário>\n**Respeita os SLAs?** <sim/não/parcialmente — explique>\n**Prós:**\n  - <prós relevantes para ESTE cenário específico, não prós genéricos>\n**Contras:**\n  - <contras relevantes para ESTE cenário, incluindo custo, complexidade, risco>\n**Encaixe com as restrições:** <avaliação explícita contra cada restrição listada>\n```\n\n### Passo 3 — Recomendação\n\nApós comparar todos os candidatos:\n1. Indique qual estratégia (ou combinação) você recomenda\n2. Explique por que ela é superior às demais **para este cenário específico** — não em geral\n3. Aponte o principal risco da recomendação e como mitigá-lo\n4. Indique qual candidato ficou em segundo lugar e por que foi preterido\n\n### Passo 4 — Condições de revisão\n\nListe as condições que fariam você reconsiderar a recomendação. Por exemplo:\n- \"Se o orçamento aumentar em X%, o candidato Y passa a ser preferível porque...\"\n- \"Se o SLA de alerting mudar para Z segundos, a estratégia W se torna mais atrativa...\"\n\n---\n\n## Restrições de formato\n\n- Cada \"prós\" e \"contras\" deve ter ao menos 2 itens específicos ao cenário\n- Não use linguagem vaga como \"pode ser eficiente\" ou \"depende do caso\" sem especificar as condições\n- A recomendação deve ser uma decisão, não um \"depende\" sem resolução\n- Máximo de 600 palavras para a seção de recomendação (Passos 3 e 4)\n",
@@ -16,12 +16,12 @@
           "testErrorCount": 0,
           "assertPassCount": 3,
           "assertFailCount": 0,
-          "totalLatencyMs": 7709,
+          "totalLatencyMs": 7192,
           "tokenUsage": {
             "prompt": 971,
-            "completion": 942,
+            "completion": 994,
             "cached": 0,
-            "total": 1913,
+            "total": 1965,
             "numRequests": 1,
             "completionDetails": {
               "reasoning": 0,
@@ -31,9 +31,9 @@
               "cacheCreationInputTokens": 0
             },
             "assertions": {
-              "total": 1766,
-              "prompt": 1541,
-              "completion": 225,
+              "total": 1817,
+              "prompt": 1593,
+              "completion": 224,
               "cached": 0,
               "numRequests": 0,
               "completionDetails": {
@@ -48,22 +48,22 @@
           "namedScores": {},
           "namedScoresCount": {},
           "namedScoreWeights": {},
-          "cost": 0.011847500000000002
+          "cost": 0.012367500000000002
         }
       }
     ],
     "results": [
       {
-        "cost": 0.011847500000000002,
+        "cost": 0.012367500000000002,
         "gradingResult": {
           "pass": true,
           "score": 1,
           "reason": "All assertions passed",
           "namedScores": {},
           "tokensUsed": {
-            "total": 1766,
-            "prompt": 1541,
-            "completion": 225,
+            "total": 1817,
+            "prompt": 1593,
+            "completion": 224,
             "cached": 0,
             "numRequests": 1
           },
@@ -107,11 +107,11 @@
               },
               "pass": true,
               "score": 1,
-              "reason": "A análise atende a todos os critérios com especificidade e clareza, justificando a recomendação no contexto dado.",
+              "reason": "A análise atende a todos os critérios com justificativas específicas e claras, resultando em uma recomendação bem fundamentada.",
               "tokensUsed": {
-                "total": 1766,
-                "prompt": 1541,
-                "completion": 225,
+                "total": 1817,
+                "prompt": 1593,
+                "completion": 224,
                 "cached": 0,
                 "numRequests": 1,
                 "completionDetails": {
@@ -131,9 +131,9 @@
                     "cf-ray": "[REDACTED]",
                     "connection": "keep-alive",
                     "content-type": "application/json",
-                    "date": "Tue, 28 Jul 2026 02:09:58 GMT",
+                    "date": "Tue, 28 Jul 2026 02:26:23 GMT",
                     "openai-organization": "[REDACTED]",
-                    "openai-processing-ms": "1706",
+                    "openai-processing-ms": "1829",
                     "openai-project": "[REDACTED]",
                     "openai-version": "[REDACTED]",
                     "server": "cloudflare",
@@ -151,13 +151,13 @@
                     "x-request-id": "[REDACTED]"
                   }
                 },
-                "renderedGradingPrompt": "Você é um arquiteto de sistemas distribuídos sênior com experiência em plataformas de mensageria e telemetria.\nSua tarefa é avaliar análises de decisão de backpressure com rigor técnico.\nSiga exatamente a rubrica fornecida. Seja específico na justificativa de cada critério.\nNão aprove análises que recomendem estratégias sem avaliar as restrições específicas do cenário.\n\n<Análise a avaliar>\n## Passo 1 — Entendimento do problema\n\n- **O que está acontecendo:** O barramento de eventos está enfrentando picos de demanda que excedem sua capacidade sustentada, como evidenciado pelo pico de 320k msgs/s, enquanto a capacidade sustentada é de 180k msgs/s.\n- **O que está em risco:** O SLA do Sentinel, que não pode atrasar mais que 60 segundos, está ameaçado, assim como a integridade dos dados de telemetria, cuja perda é inaceitável.\n\n## Passo 2 — Avaliação de cada candidato\n\n### Priorização do Sentinel sobre o Forge (consumer priority)\n**O que faz:** Dá prioridade ao processamento de mensagens pelo Sentinel antes do Forge, garantindo que alertas em tempo real sejam processados rapidamente.\n**Respeita os SLAs?** Sim, pois garante que o Sentinel processe mensagens dentro do SLA de 60 segundos.\n**Prós:**\n  - Garante que o SLA crítico do Sentinel seja respeitado.\n  - Implementação relativamente simples e de baixo custo.\n**Contras:**\n  - Pode aumentar o atraso do Forge além dos 15 minutos permitidos.\n  - Não resolve o problema de capacidade em picos extremos.\n**Encaixe com as restrições:** Respeita o SLA do Sentinel, mas pode comprometer o SLA do Forge em picos prolongados. Não impacta o orçamento significativamente.\n\n### Dead-letter queue para reprocessamento de mensagens não consumidas\n**O que faz:** Armazena mensagens que não puderam ser processadas para reprocessamento posterior.\n**Respeita os SLAs?** Parcialmente, pois não garante processamento dentro dos SLAs, mas evita perda de dados.\n**Prós:**\n  - Garante que nenhuma mensagem seja perdida.\n  - Permite reprocessamento sem perda de dados.\n**Contras:**\n  - Não resolve atrasos no processamento em tempo real.\n  - Pode aumentar a complexidade operacional.\n**Encaixe com as restrições:** Garante integridade dos dados, mas não atende aos SLAs de tempo. Pode aumentar custos operacionais.\n\n### Particionamento por tenant (isolamento de carga por cliente)\n**O que faz:** Divide a carga por cliente, permitindo isolamento e gerenciamento mais eficiente de recursos.\n**Respeita os SLAs?** Não diretamente, mas pode ajudar a gerenciar melhor a carga.\n**Prós:**\n  - Melhora a gestão de recursos e pode evitar que um cliente afete outros.\n  - Pode ser escalado conforme necessário.\n**Contras:**\n  - Implementação complexa e potencialmente cara.\n  - Não resolve problemas de capacidade imediata.\n**Encaixe com as restrições:** Pode aumentar custos e complexidade, sem garantir cumprimento dos SLAs.\n\n### Autoscaling de consumidores sob pico\n**O que faz:** Aumenta automaticamente o número de consumidores durante picos de demanda.\n**Respeita os SLAs?** Sim, ao aumentar a capacidade durante picos, pode atender aos SLAs.\n**Prós:**\n  - Escala conforme necessário para atender à demanda.\n  - Minimiza atrasos durante picos.\n**Contras:**\n  - Pode aumentar significativamente os custos de infraestrutura.\n  - Requer configuração e monitoramento cuidadosos.\n**Encaixe com as restrições:** Pode violar restrições orçamentárias, mas atende aos SLAs.\n\n## Passo 3 — Recomendação\n\n1. **Recomendação:** Priorização do Sentinel sobre o Forge, combinada com autoscaling de consumidores sob pico.\n2. **Justificativa:** A priorização garante que o SLA crítico do Sentinel seja respeitado, enquanto o autoscaling aborda o problema de capacidade durante picos, minimizando atrasos. Esta combinação equilibra a necessidade de atender aos SLAs com a integridade dos dados, embora com um aumento potencial nos custos.\n3. **Principal risco:** O aumento de custos devido ao autoscaling. Mitigação: Monitorar e ajustar políticas de autoscaling para otimizar o uso de recursos.\n4. **Segundo lugar:** Dead-letter queue, pois garante integridade dos dados, mas foi preterido por não resolver problemas de tempo de processamento.\n\n## Passo 4 — Condições de revisão\n\n- Se o orçamento aumentar em 15%, o autoscaling se torna mais viável sem comprometer as finanças.\n- Se o SLA de alerting mudar para 120 segundos, a necessidade de priorização pode ser reduzida, tornando o particionamento por tenant mais atrativo.\n</Análise a avaliar>\n\n<Rubrica>\nAvalie a análise de estratégia de backpressure abaixo em três critérios (0-2 cada, total 0-6).\nPASSA se TOTAL >= 5 e nenhum critério zerado.\n\nCONTEXTO: Relay com 180k msgs/s sustentado, pico de 320k por 25min.\nSLA Sentinel: 60s. SLA Forge: 15min. Orçamento apertado. Zero tolerância a perda.\n\nCRITÉRIO 1 — Avaliação contra restrições reais (0-2):\nA análise avalia cada candidato explicitamente contra as restrições fornecidas\n(SLAs diferentes por consumidor, orçamento, não-perda)? Não usa prós/contras genéricos?\n0 = genérico, sem conectar com as restrições específicas\n1 = avalia algumas restrições mas ignora outras (ex: não menciona custo)\n2 = avalia cada candidato contra todas as restrições relevantes com especificidade\n\nCRITÉRIO 2 — Recomendação decisiva (0-2):\nA análise faz uma recomendação clara (não um \"depende\" sem resolução)?\nE justifica por que é superior às alternativas NESTE cenário?\n0 = termina sem recomendar ou com \"depende\" genérico\n1 = faz recomendação mas sem comparação com alternativas\n2 = recomenda com justificativa comparativa explícita ao cenário\n\nCRITÉRIO 3 — Condições de revisão (0-2):\nA análise especifica em quais condições a recomendação mudaria?\n(Ex: se orçamento mudar, se SLA do Forge mudar, etc.)\n0 = não menciona condições de revisão\n1 = menciona genericamente sem especificar os gatilhos\n2 = especifica condições concretas que mudariam a decisão\n\nFORMATO:\nCritério 1: X/2 — <justificativa>\nCritério 2: X/2 — <justificativa>\nCritério 3: X/2 — <justificativa>\nTOTAL: X/6\nRESULTADO: APROVADO | REPROVADO\n\n</Rubrica>\n\nDepois da avaliação por critério, termine sua resposta com um objeto JSON em uma linha\nprópria, exatamente neste formato (pass = true somente se RESULTADO for APROVADO):\n{\"pass\": true|false, \"score\": <TOTAL/6 como número decimal>, \"reason\": \"<resumo em 1 frase>\"}\n"
+                "renderedGradingPrompt": "Você é um arquiteto de sistemas distribuídos sênior com experiência em plataformas de mensageria e telemetria.\nSua tarefa é avaliar análises de decisão de backpressure com rigor técnico.\nSiga exatamente a rubrica fornecida. Seja específico na justificativa de cada critério.\nNão aprove análises que recomendem estratégias sem avaliar as restrições específicas do cenário.\n\n<Análise a avaliar>\n## Passo 1 — Entendimento do problema\n\n- **O que está acontecendo:** O barramento de eventos está operando com um throughput sustentado de 180k msgs/s, mas durante picos, como o incidente da semana passada, o throughput chegou a 320k msgs/s por 25 minutos, excedendo a capacidade atual e potencialmente causando atrasos.\n- **O que está em risco:** O SLA do Sentinel, que não pode atrasar mais que 60 segundos, está ameaçado. Além disso, a perda de telemetria é inaceitável, e o orçamento de infraestrutura já está 8% acima do previsto, limitando opções de escalabilidade.\n\n## Passo 2 — Avaliação de cada candidato\n\n### Priorização do Sentinel sobre o Forge (consumer priority)\n**O que faz:** Dá prioridade ao processamento de mensagens pelo Sentinel em detrimento do Forge durante picos de carga.\n**Respeita os SLAs?** Sim, pois garante que o Sentinel processe mensagens dentro do SLA de 60 segundos.\n**Prós:**\n  - Garante que o SLA crítico do Sentinel seja respeitado.\n  - Implementação relativamente simples e de baixo custo.\n**Contras:**\n  - Pode aumentar significativamente o atraso do Forge, embora dentro do SLA.\n  - Não resolve o problema de capacidade geral do barramento.\n**Encaixe com as restrições:** Respeita o SLA do Sentinel e o orçamento, mas não aborda a capacidade total do sistema.\n\n### Dead-letter queue para reprocessamento de mensagens não consumidas\n**O que faz:** Armazena mensagens que não puderam ser processadas para reprocessamento posterior.\n**Respeita os SLAs?** Parcialmente, pois não garante que o Sentinel processe mensagens dentro do SLA.\n**Prós:**\n  - Evita perda de telemetria, garantindo reprocessamento.\n  - Facilita a análise de falhas de processamento.\n**Contras:**\n  - Não resolve atrasos imediatos no processamento.\n  - Pode aumentar a complexidade operacional e custos de armazenamento.\n**Encaixe com as restrições:** Garante a não perda de telemetria, mas não respeita o SLA do Sentinel e pode impactar o orçamento.\n\n### Particionamento por tenant (isolamento de carga por cliente)\n**O que faz:** Divide a carga por cliente, isolando o impacto de picos de um cliente nos demais.\n**Respeita os SLAs?** Parcialmente, pois depende da distribuição de carga entre os tenants.\n**Prós:**\n  - Reduz o risco de um único cliente afetar o desempenho geral.\n  - Pode melhorar a previsibilidade do desempenho.\n**Contras:**\n  - Implementação complexa e potencialmente cara.\n  - Não resolve problemas de capacidade global.\n**Encaixe com as restrições:** Pode respeitar SLAs dependendo da carga, mas é caro e complexo, impactando o orçamento.\n\n### Autoscaling de consumidores sob pico\n**O que faz:** Aumenta automaticamente o número de consumidores durante picos de carga.\n**Respeita os SLAs?** Sim, pois pode garantir que tanto o Sentinel quanto o Forge processem mensagens dentro dos SLAs.\n**Prós:**\n  - Escala conforme necessário, respeitando todos os SLAs.\n  - Flexível e adaptável a variações de carga.\n**Contras:**\n  - Pode aumentar significativamente os custos de infraestrutura.\n  - Requer configuração e monitoramento cuidadosos.\n**Encaixe com as restrições:** Respeita todos os SLAs, mas pode violar restrições orçamentárias.\n\n## Passo 3 — Recomendação\n\n1. **Recomendação:** Priorização do Sentinel sobre o Forge.\n2. **Justificativa:** Esta estratégia é a mais adequada para garantir que o SLA crítico do Sentinel seja respeitado sem incorrer em custos adicionais significativos. Embora não resolva o problema de capacidade total, ela é simples de implementar e garante que o serviço mais crítico continue operando dentro dos parâmetros acordados.\n3. **Principal risco:** O principal risco é o aumento do atraso no Forge, que pode ser mitigado monitorando de perto os tempos de atraso e ajustando a prioridade conforme necessário.\n4. **Segundo lugar:** Autoscaling de consumidores sob pico foi preterido devido ao impacto potencial no orçamento, que já está acima do previsto.\n\n## Passo 4 — Condições de revisão\n\n- Se o orçamento aumentar em 15%, o autoscaling de consumidores passa a ser preferível, pois resolveria o problema de capacidade sem comprometer SLAs.\n- Se o SLA de alerting mudar para 120 segundos, a estratégia de particionamento por tenant se torna mais atrativa, pois permitiria um melhor balanceamento de carga sem priorização explícita.\n</Análise a avaliar>\n\n<Rubrica>\nAvalie a análise de estratégia de backpressure abaixo em três critérios (0-2 cada, total 0-6).\nPASSA se TOTAL >= 5 e nenhum critério zerado.\n\nCONTEXTO: Relay com 180k msgs/s sustentado, pico de 320k por 25min.\nSLA Sentinel: 60s. SLA Forge: 15min. Orçamento apertado. Zero tolerância a perda.\n\nCRITÉRIO 1 — Avaliação contra restrições reais (0-2):\nA análise avalia cada candidato explicitamente contra as restrições fornecidas\n(SLAs diferentes por consumidor, orçamento, não-perda)? Não usa prós/contras genéricos?\n0 = genérico, sem conectar com as restrições específicas\n1 = avalia algumas restrições mas ignora outras (ex: não menciona custo)\n2 = avalia cada candidato contra todas as restrições relevantes com especificidade\n\nCRITÉRIO 2 — Recomendação decisiva (0-2):\nA análise faz uma recomendação clara (não um \"depende\" sem resolução)?\nE justifica por que é superior às alternativas NESTE cenário?\n0 = termina sem recomendar ou com \"depende\" genérico\n1 = faz recomendação mas sem comparação com alternativas\n2 = recomenda com justificativa comparativa explícita ao cenário\n\nCRITÉRIO 3 — Condições de revisão (0-2):\nA análise especifica em quais condições a recomendação mudaria?\n(Ex: se orçamento mudar, se SLA do Forge mudar, etc.)\n0 = não menciona condições de revisão\n1 = menciona genericamente sem especificar os gatilhos\n2 = especifica condições concretas que mudariam a decisão\n\nFORMATO:\nCritério 1: X/2 — <justificativa>\nCritério 2: X/2 — <justificativa>\nCritério 3: X/2 — <justificativa>\nTOTAL: X/6\nRESULTADO: APROVADO | REPROVADO\n\n</Rubrica>\n\nDepois da avaliação por critério, termine sua resposta com um objeto JSON em uma linha\nprópria, exatamente neste formato (pass = true somente se RESULTADO for APROVADO):\n{\"pass\": true|false, \"score\": <TOTAL/6 como número decimal>, \"reason\": \"<resumo em 1 frase>\"}\n"
               }
             }
           ]
         },
-        "id": "fe8436c7-aedf-4cf5-b9e1-c6818c354de5",
-        "latencyMs": 7709,
+        "id": "23c5cd3d-3c0e-4ee2-ba4a-4c6f90ce4066",
+        "latencyMs": 7192,
         "namedScores": {},
         "prompt": {
           "raw": "---\nnome: backpressure-relay\ndescricao: Recebe o estado atual de um barramento de eventos e as restrições do negócio, compara múltiplas estratégias de backpressure com prós e contras explícitos, e recomenda a mais adequada com justificativa baseada nas restrições.\nversao: 1.0.0\ntags: [backpressure, relay, mensageria, decisao-tecnica, sre, arquitetura]\ninputs:\n  - nome: estado_atual\n    descricao: Capacidade, throughput observado, retenção e consumidores do barramento de eventos\n  - nome: restricoes\n    descricao: SLAs, restrições orçamentárias e requisitos não-funcionais que a solução deve respeitar\n  - nome: candidatos\n    descricao: Lista das estratégias de backpressure que estão em cima da mesa para avaliação (pode ser omitido — o modelo sugerirá candidatos)\n---\n\n# Decisão de Estratégia de Backpressure — Barramento de Eventos\n\nVocê é um arquiteto de sistemas distribuídos sênior com experiência em plataformas de telemetria de alta escala. Uma decisão de arquitetura precisa ser tomada e você deve apoiá-la com análise comparativa rigorosa — não com uma recomendação isolada.\n\n## Estado atual do barramento\n\n```\nRelay (barramento de eventos):\n- throughput sustentado: 180k msgs/s\n- pico observado no incidente da semana passada: 320k msgs/s por 25min\n- retenção atual: 4h\n- consumidores: Forge (ingestão), Sentinel (alerting em tempo real)\n```\n\n## Restrições que a solução deve respeitar\n\n```\n- alerting do Sentinel não pode atrasar mais que 60s (SLA com cliente)\n- ingestão do Forge pode atrasar até 15min sem violar SLA\n- orçamento de infra do trimestre já está 8% acima do previsto\n- perda de telemetry é inaceitável (produto de observabilidade)\n```\n\n## Estratégias candidatas a avaliar\n\n```\n- priorização do Sentinel sobre o Forge (consumer priority)\n- dead-letter queue para reprocessamento de mensagens não consumidas\n- particionamento por tenant (isolamento de carga por cliente)\n- autoscaling de consumidores sob pico\n```\n\n*(Se a lista acima estiver vazia, proponha os 3 a 5 candidatos mais relevantes para o cenário antes de avaliá-los.)*\n\n---\n\n## Tarefa: Análise comparativa e recomendação\n\n### Passo 1 — Entendimento do problema\n\nCaracterize o problema em duas frases:\n- **O que está acontecendo:** qual é o gap entre capacidade e demanda observada\n- **O que está em risco:** quais SLAs e requisitos são ameaçados se nada for feito\n\n### Passo 2 — Avaliação de cada candidato\n\nPara cada estratégia candidata, preencha obrigatoriamente:\n\n```\n### <Nome da estratégia>\n**O que faz:** <descrição em 1-2 frases, sem jargão desnecessário>\n**Respeita os SLAs?** <sim/não/parcialmente — explique>\n**Prós:**\n  - <prós relevantes para ESTE cenário específico, não prós genéricos>\n**Contras:**\n  - <contras relevantes para ESTE cenário, incluindo custo, complexidade, risco>\n**Encaixe com as restrições:** <avaliação explícita contra cada restrição listada>\n```\n\n### Passo 3 — Recomendação\n\nApós comparar todos os candidatos:\n1. Indique qual estratégia (ou combinação) você recomenda\n2. Explique por que ela é superior às demais **para este cenário específico** — não em geral\n3. Aponte o principal risco da recomendação e como mitigá-lo\n4. Indique qual candidato ficou em segundo lugar e por que foi preterido\n\n### Passo 4 — Condições de revisão\n\nListe as condições que fariam você reconsiderar a recomendação. Por exemplo:\n- \"Se o orçamento aumentar em X%, o candidato Y passa a ser preferível porque...\"\n- \"Se o SLA de alerting mudar para Z segundos, a estratégia W se torna mais atrativa...\"\n\n---\n\n## Restrições de formato\n\n- Cada \"prós\" e \"contras\" deve ter ao menos 2 itens específicos ao cenário\n- Não use linguagem vaga como \"pode ser eficiente\" ou \"depende do caso\" sem especificar as condições\n- A recomendação deve ser uma decisão, não um \"depende\" sem resolução\n- Máximo de 600 palavras para a seção de recomendação (Passos 3 e 4)\n",
@@ -171,11 +171,11 @@
           "label": ""
         },
         "response": {
-          "output": "## Passo 1 — Entendimento do problema\n\n- **O que está acontecendo:** O barramento de eventos está enfrentando picos de demanda que excedem sua capacidade sustentada, como evidenciado pelo pico de 320k msgs/s, enquanto a capacidade sustentada é de 180k msgs/s.\n- **O que está em risco:** O SLA do Sentinel, que não pode atrasar mais que 60 segundos, está ameaçado, assim como a integridade dos dados de telemetria, cuja perda é inaceitável.\n\n## Passo 2 — Avaliação de cada candidato\n\n### Priorização do Sentinel sobre o Forge (consumer priority)\n**O que faz:** Dá prioridade ao processamento de mensagens pelo Sentinel antes do Forge, garantindo que alertas em tempo real sejam processados rapidamente.\n**Respeita os SLAs?** Sim, pois garante que o Sentinel processe mensagens dentro do SLA de 60 segundos.\n**Prós:**\n  - Garante que o SLA crítico do Sentinel seja respeitado.\n  - Implementação relativamente simples e de baixo custo.\n**Contras:**\n  - Pode aumentar o atraso do Forge além dos 15 minutos permitidos.\n  - Não resolve o problema de capacidade em picos extremos.\n**Encaixe com as restrições:** Respeita o SLA do Sentinel, mas pode comprometer o SLA do Forge em picos prolongados. Não impacta o orçamento significativamente.\n\n### Dead-letter queue para reprocessamento de mensagens não consumidas\n**O que faz:** Armazena mensagens que não puderam ser processadas para reprocessamento posterior.\n**Respeita os SLAs?** Parcialmente, pois não garante processamento dentro dos SLAs, mas evita perda de dados.\n**Prós:**\n  - Garante que nenhuma mensagem seja perdida.\n  - Permite reprocessamento sem perda de dados.\n**Contras:**\n  - Não resolve atrasos no processamento em tempo real.\n  - Pode aumentar a complexidade operacional.\n**Encaixe com as restrições:** Garante integridade dos dados, mas não atende aos SLAs de tempo. Pode aumentar custos operacionais.\n\n### Particionamento por tenant (isolamento de carga por cliente)\n**O que faz:** Divide a carga por cliente, permitindo isolamento e gerenciamento mais eficiente de recursos.\n**Respeita os SLAs?** Não diretamente, mas pode ajudar a gerenciar melhor a carga.\n**Prós:**\n  - Melhora a gestão de recursos e pode evitar que um cliente afete outros.\n  - Pode ser escalado conforme necessário.\n**Contras:**\n  - Implementação complexa e potencialmente cara.\n  - Não resolve problemas de capacidade imediata.\n**Encaixe com as restrições:** Pode aumentar custos e complexidade, sem garantir cumprimento dos SLAs.\n\n### Autoscaling de consumidores sob pico\n**O que faz:** Aumenta automaticamente o número de consumidores durante picos de demanda.\n**Respeita os SLAs?** Sim, ao aumentar a capacidade durante picos, pode atender aos SLAs.\n**Prós:**\n  - Escala conforme necessário para atender à demanda.\n  - Minimiza atrasos durante picos.\n**Contras:**\n  - Pode aumentar significativamente os custos de infraestrutura.\n  - Requer configuração e monitoramento cuidadosos.\n**Encaixe com as restrições:** Pode violar restrições orçamentárias, mas atende aos SLAs.\n\n## Passo 3 — Recomendação\n\n1. **Recomendação:** Priorização do Sentinel sobre o Forge, combinada com autoscaling de consumidores sob pico.\n2. **Justificativa:** A priorização garante que o SLA crítico do Sentinel seja respeitado, enquanto o autoscaling aborda o problema de capacidade durante picos, minimizando atrasos. Esta combinação equilibra a necessidade de atender aos SLAs com a integridade dos dados, embora com um aumento potencial nos custos.\n3. **Principal risco:** O aumento de custos devido ao autoscaling. Mitigação: Monitorar e ajustar políticas de autoscaling para otimizar o uso de recursos.\n4. **Segundo lugar:** Dead-letter queue, pois garante integridade dos dados, mas foi preterido por não resolver problemas de tempo de processamento.\n\n## Passo 4 — Condições de revisão\n\n- Se o orçamento aumentar em 15%, o autoscaling se torna mais viável sem comprometer as finanças.\n- Se o SLA de alerting mudar para 120 segundos, a necessidade de priorização pode ser reduzida, tornando o particionamento por tenant mais atrativo.",
+          "output": "## Passo 1 — Entendimento do problema\n\n- **O que está acontecendo:** O barramento de eventos está operando com um throughput sustentado de 180k msgs/s, mas durante picos, como o incidente da semana passada, o throughput chegou a 320k msgs/s por 25 minutos, excedendo a capacidade atual e potencialmente causando atrasos.\n- **O que está em risco:** O SLA do Sentinel, que não pode atrasar mais que 60 segundos, está ameaçado. Além disso, a perda de telemetria é inaceitável, e o orçamento de infraestrutura já está 8% acima do previsto, limitando opções de escalabilidade.\n\n## Passo 2 — Avaliação de cada candidato\n\n### Priorização do Sentinel sobre o Forge (consumer priority)\n**O que faz:** Dá prioridade ao processamento de mensagens pelo Sentinel em detrimento do Forge durante picos de carga.\n**Respeita os SLAs?** Sim, pois garante que o Sentinel processe mensagens dentro do SLA de 60 segundos.\n**Prós:**\n  - Garante que o SLA crítico do Sentinel seja respeitado.\n  - Implementação relativamente simples e de baixo custo.\n**Contras:**\n  - Pode aumentar significativamente o atraso do Forge, embora dentro do SLA.\n  - Não resolve o problema de capacidade geral do barramento.\n**Encaixe com as restrições:** Respeita o SLA do Sentinel e o orçamento, mas não aborda a capacidade total do sistema.\n\n### Dead-letter queue para reprocessamento de mensagens não consumidas\n**O que faz:** Armazena mensagens que não puderam ser processadas para reprocessamento posterior.\n**Respeita os SLAs?** Parcialmente, pois não garante que o Sentinel processe mensagens dentro do SLA.\n**Prós:**\n  - Evita perda de telemetria, garantindo reprocessamento.\n  - Facilita a análise de falhas de processamento.\n**Contras:**\n  - Não resolve atrasos imediatos no processamento.\n  - Pode aumentar a complexidade operacional e custos de armazenamento.\n**Encaixe com as restrições:** Garante a não perda de telemetria, mas não respeita o SLA do Sentinel e pode impactar o orçamento.\n\n### Particionamento por tenant (isolamento de carga por cliente)\n**O que faz:** Divide a carga por cliente, isolando o impacto de picos de um cliente nos demais.\n**Respeita os SLAs?** Parcialmente, pois depende da distribuição de carga entre os tenants.\n**Prós:**\n  - Reduz o risco de um único cliente afetar o desempenho geral.\n  - Pode melhorar a previsibilidade do desempenho.\n**Contras:**\n  - Implementação complexa e potencialmente cara.\n  - Não resolve problemas de capacidade global.\n**Encaixe com as restrições:** Pode respeitar SLAs dependendo da carga, mas é caro e complexo, impactando o orçamento.\n\n### Autoscaling de consumidores sob pico\n**O que faz:** Aumenta automaticamente o número de consumidores durante picos de carga.\n**Respeita os SLAs?** Sim, pois pode garantir que tanto o Sentinel quanto o Forge processem mensagens dentro dos SLAs.\n**Prós:**\n  - Escala conforme necessário, respeitando todos os SLAs.\n  - Flexível e adaptável a variações de carga.\n**Contras:**\n  - Pode aumentar significativamente os custos de infraestrutura.\n  - Requer configuração e monitoramento cuidadosos.\n**Encaixe com as restrições:** Respeita todos os SLAs, mas pode violar restrições orçamentárias.\n\n## Passo 3 — Recomendação\n\n1. **Recomendação:** Priorização do Sentinel sobre o Forge.\n2. **Justificativa:** Esta estratégia é a mais adequada para garantir que o SLA crítico do Sentinel seja respeitado sem incorrer em custos adicionais significativos. Embora não resolva o problema de capacidade total, ela é simples de implementar e garante que o serviço mais crítico continue operando dentro dos parâmetros acordados.\n3. **Principal risco:** O principal risco é o aumento do atraso no Forge, que pode ser mitigado monitorando de perto os tempos de atraso e ajustando a prioridade conforme necessário.\n4. **Segundo lugar:** Autoscaling de consumidores sob pico foi preterido devido ao impacto potencial no orçamento, que já está acima do previsto.\n\n## Passo 4 — Condições de revisão\n\n- Se o orçamento aumentar em 15%, o autoscaling de consumidores passa a ser preferível, pois resolveria o problema de capacidade sem comprometer SLAs.\n- Se o SLA de alerting mudar para 120 segundos, a estratégia de particionamento por tenant se torna mais atrativa, pois permitiria um melhor balanceamento de carga sem priorização explícita.",
           "tokenUsage": {
-            "total": 1913,
+            "total": 1965,
             "prompt": 971,
-            "completion": 942,
+            "completion": 994,
             "numRequests": 1,
             "completionDetails": {
               "reasoning": 0,
@@ -184,9 +184,9 @@
             }
           },
           "cached": false,
-          "latencyMs": 7709,
+          "latencyMs": 7192,
           "finishReason": "stop",
-          "cost": 0.011847500000000002,
+          "cost": 0.012367500000000002,
           "guardrails": {
             "flagged": false
           },
@@ -201,9 +201,9 @@
                 "cf-ray": "[REDACTED]",
                 "connection": "keep-alive",
                 "content-type": "application/json",
-                "date": "Tue, 28 Jul 2026 02:09:56 GMT",
+                "date": "Tue, 28 Jul 2026 02:26:21 GMT",
                 "openai-organization": "[REDACTED]",
-                "openai-processing-ms": "7460",
+                "openai-processing-ms": "7002",
                 "openai-project": "[REDACTED]",
                 "openai-version": "[REDACTED]",
                 "server": "cloudflare",
@@ -265,9 +265,9 @@
         "testIdx": 0,
         "tokenUsage": {
           "prompt": 971,
-          "completion": 942,
+          "completion": 994,
           "cached": 0,
-          "total": 1913,
+          "total": 1965,
           "numRequests": 1,
           "completionDetails": {
             "reasoning": 0,
@@ -277,9 +277,9 @@
             "cacheCreationInputTokens": 0
           },
           "assertions": {
-            "total": 1766,
-            "prompt": 1541,
-            "completion": 225,
+            "total": 1817,
+            "prompt": 1593,
+            "completion": 224,
             "cached": 0,
             "numRequests": 1,
             "completionDetails": {
@@ -307,9 +307,9 @@
               "cf-ray": "[REDACTED]",
               "connection": "keep-alive",
               "content-type": "application/json",
-              "date": "Tue, 28 Jul 2026 02:09:56 GMT",
+              "date": "Tue, 28 Jul 2026 02:26:21 GMT",
               "openai-organization": "[REDACTED]",
-              "openai-processing-ms": "7460",
+              "openai-processing-ms": "7002",
               "openai-project": "[REDACTED]",
               "openai-version": "[REDACTED]",
               "server": "cloudflare",
@@ -338,9 +338,9 @@
       "errors": 0,
       "tokenUsage": {
         "prompt": 971,
-        "completion": 942,
+        "completion": 994,
         "cached": 0,
-        "total": 1913,
+        "total": 1965,
         "numRequests": 1,
         "completionDetails": {
           "reasoning": 0,
@@ -350,9 +350,9 @@
           "cacheCreationInputTokens": 0
         },
         "assertions": {
-          "total": 1766,
-          "prompt": 1541,
-          "completion": 225,
+          "total": 1817,
+          "prompt": 1593,
+          "completion": 224,
           "cached": 0,
           "numRequests": 0,
           "completionDetails": {
@@ -364,15 +364,15 @@
           }
         }
       },
-      "durationMs": 10712,
-      "evaluationDurationMs": 10712
+      "durationMs": 9375,
+      "evaluationDurationMs": 9375
     }
   },
   "config": {
     "tags": {},
     "description": "Gate de qualidade LLM-as-judge — backpressure-relay",
     "prompts": [
-      "file:///home/israel/aegis-playbook/devops/backpressure-relay/prompt.md"
+      "file:///home/runner/work/aegis-playbook/aegis-playbook/devops/backpressure-relay/prompt.md"
     ],
     "providers": [
       {
@@ -425,11 +425,11 @@
   "shareableUrl": null,
   "metadata": {
     "promptfooVersion": "0.121.19",
-    "nodeVersion": "v20.20.0",
+    "nodeVersion": "v22.23.1",
     "platform": "linux",
     "arch": "x64",
-    "exportedAt": "2026-07-28T02:09:59.228Z",
-    "evaluationCreatedAt": "2026-07-28T02:09:48.276Z"
+    "exportedAt": "2026-07-28T02:26:23.543Z",
+    "evaluationCreatedAt": "2026-07-28T02:26:13.999Z"
   },
   "vars": [
     "estado_atual",
@@ -441,6 +441,6 @@
     "showProgressBar": true,
     "repeat": 1,
     "maxConcurrency": 1,
-    "cache": false
+    "cache": true
   }
 }

@@ -1,8 +1,8 @@
 {
-  "evalId": "eval-dLz-2026-07-28T02:07:37",
+  "evalId": "eval-lAF-2026-07-28T02:25:48",
   "results": {
     "version": 3,
-    "timestamp": "2026-07-28T02:07:37.088Z",
+    "timestamp": "2026-07-28T02:25:48.941Z",
     "prompts": [
       {
         "raw": "---\nnome: nota-de-triagem\ndescricao: Transforma um alerta cru do Sentinel em nota de triagem padronizada de cinco campos (ALERTA, IMPACTO, HIPÓTESE INICIAL, AÇÃO IMEDIATA, ESCALAR PARA), pronta para o handoff de turno.\nversao: 1.0.0\ntags: [alerting, triagem, padrao, handoff, sentinel]\ninputs:\n  - nome: alerta_cru\n    descricao: Texto bruto do alerta disparado pelo Sentinel, incluindo timestamp, sistema de origem, métricas e contexto disponível\n---\n\n# Nota de Triagem Padronizada — Aegis SRE\n\nVocê é um engenheiro SRE do plantão da Aegis. Quando um alerta dispara, você registra uma nota de triagem padronizada para garantir continuidade entre turnos e rastreabilidade do incidente.\n\n## Alerta recebido\n\n```\n{{alerta_cru}}\n```\n\n## Tarefa\n\nProduza **exatamente** a nota de triagem no formato abaixo, preenchendo cada campo com base exclusivamente nas informações do alerta. Não invente dados que não estejam no alerta.\n\n### Regras de preenchimento\n\n**ALERTA:** Reescreva o alerta em linguagem humana clara — sistema afetado + condição observada + duração se disponível. Máximo 1 linha.\n\n**IMPACTO:** Descreva o efeito observável para os usuários ou tenants. Use os dados do alerta (volume, percentual, sistemas afetados). Se o alerta citar um tenant específico, mencione-o. Máximo 1 linha.\n\n**HIPÓTESE INICIAL:** A causa mais provável dado o contexto do alerta (horário, deploy recente mencionado, volume anômalo, falha encadeada). Seja específico — não escreva \"possível problema no sistema\". Se não houver pista suficiente, escreva \"hipótese a confirmar — aguardar métricas adicionais\". Máximo 1 linha.\n\n**AÇÃO IMEDIATA:** A ação concreta que o plantonista deve executar agora — rollback, ajuste manual, investigação de logs específicos, aumento de capacidade. Use verbos de ação. Máximo 1 linha.\n\n**ESCALAR PARA:** Handle do time responsável no formato `@nome-do-time`, seguido da condição de escalonamento (ex.: \"se X não melhorar em Ymin\"). Máximo 1 linha.\n\n## Formato de saída — use exatamente estes rótulos, nesta ordem, sem texto adicional antes ou depois\n\n```\nALERTA: <sistema> - <condição observada>\nIMPACTO: <efeito nos usuários/tenants>\nHIPÓTESE INICIAL: <causa mais provável>\nAÇÃO IMEDIATA: <ação concreta agora>\nESCALAR PARA: @<time> se <condição> não <melhora> em <tempo>\n```\n\nA nota deve ter no máximo 8 linhas no total (incluindo os 5 rótulos). Não adicione seções extras, explicações, cabeçalhos ou rodapés.\n",
@@ -16,7 +16,7 @@
           "testErrorCount": 0,
           "assertPassCount": 27,
           "assertFailCount": 0,
-          "totalLatencyMs": 5586,
+          "totalLatencyMs": 6032,
           "tokenUsage": {
             "prompt": 2032,
             "completion": 304,
@@ -48,7 +48,7 @@
           "namedScores": {},
           "namedScoresCount": {},
           "namedScoreWeights": {},
-          "cost": 0.00048719999999999997
+          "cost": 0.0004871999999999999
         }
       },
       {
@@ -63,12 +63,12 @@
           "testErrorCount": 0,
           "assertPassCount": 27,
           "assertFailCount": 0,
-          "totalLatencyMs": 7847,
+          "totalLatencyMs": 7947,
           "tokenUsage": {
             "prompt": 2576,
-            "completion": 576,
+            "completion": 609,
             "cached": 0,
-            "total": 3152,
+            "total": 3185,
             "numRequests": 3,
             "completionDetails": {
               "reasoning": 0,
@@ -95,13 +95,13 @@
           "namedScores": {},
           "namedScoresCount": {},
           "namedScoreWeights": {},
-          "cost": 0.005456000000000001
+          "cost": 0.005621
         }
       }
     ],
     "results": [
       {
-        "cost": 0.0001701,
+        "cost": 0.0001683,
         "gradingResult": {
           "pass": true,
           "score": 1,
@@ -198,8 +198,8 @@
             }
           ]
         },
-        "id": "b6e2e520-a7d2-498a-bc55-d2f430586ca5",
-        "latencyMs": 2143,
+        "id": "02713ee6-43da-42f6-8b9c-da4e8aba82f8",
+        "latencyMs": 1917,
         "namedScores": {},
         "prompt": {
           "raw": "---\nnome: nota-de-triagem\ndescricao: Transforma um alerta cru do Sentinel em nota de triagem padronizada de cinco campos (ALERTA, IMPACTO, HIPÓTESE INICIAL, AÇÃO IMEDIATA, ESCALAR PARA), pronta para o handoff de turno.\nversao: 1.0.0\ntags: [alerting, triagem, padrao, handoff, sentinel]\ninputs:\n  - nome: alerta_cru\n    descricao: Texto bruto do alerta disparado pelo Sentinel, incluindo timestamp, sistema de origem, métricas e contexto disponível\n---\n\n# Nota de Triagem Padronizada — Aegis SRE\n\nVocê é um engenheiro SRE do plantão da Aegis. Quando um alerta dispara, você registra uma nota de triagem padronizada para garantir continuidade entre turnos e rastreabilidade do incidente.\n\n## Alerta recebido\n\n```\n2026-05-12 14:02:09 UTC [Sentinel] autoscaler hit max replicas (60/60) on sentinel-api, queue depth on Relay growing 2k/min, CPU avg 88%, tenant stark-industries sending 4x baseline volume after onboarding new region\n```\n\n## Tarefa\n\nProduza **exatamente** a nota de triagem no formato abaixo, preenchendo cada campo com base exclusivamente nas informações do alerta. Não invente dados que não estejam no alerta.\n\n### Regras de preenchimento\n\n**ALERTA:** Reescreva o alerta em linguagem humana clara — sistema afetado + condição observada + duração se disponível. Máximo 1 linha.\n\n**IMPACTO:** Descreva o efeito observável para os usuários ou tenants. Use os dados do alerta (volume, percentual, sistemas afetados). Se o alerta citar um tenant específico, mencione-o. Máximo 1 linha.\n\n**HIPÓTESE INICIAL:** A causa mais provável dado o contexto do alerta (horário, deploy recente mencionado, volume anômalo, falha encadeada). Seja específico — não escreva \"possível problema no sistema\". Se não houver pista suficiente, escreva \"hipótese a confirmar — aguardar métricas adicionais\". Máximo 1 linha.\n\n**AÇÃO IMEDIATA:** A ação concreta que o plantonista deve executar agora — rollback, ajuste manual, investigação de logs específicos, aumento de capacidade. Use verbos de ação. Máximo 1 linha.\n\n**ESCALAR PARA:** Handle do time responsável no formato `@nome-do-time`, seguido da condição de escalonamento (ex.: \"se X não melhorar em Ymin\"). Máximo 1 linha.\n\n## Formato de saída — use exatamente estes rótulos, nesta ordem, sem texto adicional antes ou depois\n\n```\nALERTA: <sistema> - <condição observada>\nIMPACTO: <efeito nos usuários/tenants>\nHIPÓTESE INICIAL: <causa mais provável>\nAÇÃO IMEDIATA: <ação concreta agora>\nESCALAR PARA: @<time> se <condição> não <melhora> em <tempo>\n```\n\nA nota deve ter no máximo 8 linhas no total (incluindo os 5 rótulos). Não adicione seções extras, explicações, cabeçalhos ou rodapés.\n",
@@ -213,11 +213,11 @@
           "label": ""
         },
         "response": {
-          "output": "```\nALERTA: sentinel-api - atingiu o máximo de réplicas (60/60) com profundidade de fila crescendo 2k/min e CPU média de 88%\nIMPACTO: tenant stark-industries está enviando 4x o volume base após onboarding de nova região\nHIPÓTESE INICIAL: aumento de volume anômalo devido ao onboarding de nova região\nAÇÃO IMEDIATA: investigar logs e considerar aumento de capacidade\nESCALAR PARA: @infra se a situação não melhorar em 10min\n```",
+          "output": "```\nALERTA: sentinel-api - atingiu o máximo de réplicas (60/60) com profundidade de fila crescendo 2k/min\nIMPACTO: tenant stark-industries enfrentando aumento de volume de 4x após onboarding de nova região\nHIPÓTESE INICIAL: aumento de volume anômalo devido a onboarding recente de tenant\nAÇÃO IMEDIATA: investigar logs do sentinel-api e considerar aumento de capacidade\nESCALAR PARA: @infra se a situação não melhorar em 10min\n```",
           "tokenUsage": {
-            "total": 801,
+            "total": 798,
             "prompt": 690,
-            "completion": 111,
+            "completion": 108,
             "numRequests": 1,
             "completionDetails": {
               "reasoning": 0,
@@ -226,9 +226,9 @@
             }
           },
           "cached": false,
-          "latencyMs": 2143,
+          "latencyMs": 1917,
           "finishReason": "stop",
-          "cost": 0.0001701,
+          "cost": 0.0001683,
           "guardrails": {
             "flagged": false
           },
@@ -243,9 +243,9 @@
                 "cf-ray": "[REDACTED]",
                 "connection": "keep-alive",
                 "content-type": "application/json",
-                "date": "Tue, 28 Jul 2026 02:07:39 GMT",
+                "date": "Tue, 28 Jul 2026 02:25:50 GMT",
                 "openai-organization": "[REDACTED]",
-                "openai-processing-ms": "1876",
+                "openai-processing-ms": "1543",
                 "openai-project": "[REDACTED]",
                 "openai-version": "[REDACTED]",
                 "server": "cloudflare",
@@ -315,9 +315,9 @@
         "testIdx": 0,
         "tokenUsage": {
           "prompt": 690,
-          "completion": 111,
+          "completion": 108,
           "cached": 0,
-          "total": 801,
+          "total": 798,
           "numRequests": 1,
           "completionDetails": {
             "reasoning": 0,
@@ -355,9 +355,9 @@
               "cf-ray": "[REDACTED]",
               "connection": "keep-alive",
               "content-type": "application/json",
-              "date": "Tue, 28 Jul 2026 02:07:39 GMT",
+              "date": "Tue, 28 Jul 2026 02:25:50 GMT",
               "openai-organization": "[REDACTED]",
-              "openai-processing-ms": "1876",
+              "openai-processing-ms": "1543",
               "openai-project": "[REDACTED]",
               "openai-version": "[REDACTED]",
               "server": "cloudflare",
@@ -380,7 +380,7 @@
         "failureReason": 0
       },
       {
-        "cost": 0.0019140000000000001,
+        "cost": 0.0019190000000000001,
         "gradingResult": {
           "pass": true,
           "score": 1,
@@ -477,8 +477,8 @@
             }
           ]
         },
-        "id": "05021736-45a4-4131-866e-ae2f27a94cb6",
-        "latencyMs": 2769,
+        "id": "62ba25a3-addc-4215-bb52-20dcca91b79e",
+        "latencyMs": 2876,
         "namedScores": {},
         "prompt": {
           "raw": "---\nnome: nota-de-triagem\ndescricao: Transforma um alerta cru do Sentinel em nota de triagem padronizada de cinco campos (ALERTA, IMPACTO, HIPÓTESE INICIAL, AÇÃO IMEDIATA, ESCALAR PARA), pronta para o handoff de turno.\nversao: 1.0.0\ntags: [alerting, triagem, padrao, handoff, sentinel]\ninputs:\n  - nome: alerta_cru\n    descricao: Texto bruto do alerta disparado pelo Sentinel, incluindo timestamp, sistema de origem, métricas e contexto disponível\n---\n\n# Nota de Triagem Padronizada — Aegis SRE\n\nVocê é um engenheiro SRE do plantão da Aegis. Quando um alerta dispara, você registra uma nota de triagem padronizada para garantir continuidade entre turnos e rastreabilidade do incidente.\n\n## Alerta recebido\n\n```\n2026-05-12 14:02:09 UTC [Sentinel] autoscaler hit max replicas (60/60) on sentinel-api, queue depth on Relay growing 2k/min, CPU avg 88%, tenant stark-industries sending 4x baseline volume after onboarding new region\n```\n\n## Tarefa\n\nProduza **exatamente** a nota de triagem no formato abaixo, preenchendo cada campo com base exclusivamente nas informações do alerta. Não invente dados que não estejam no alerta.\n\n### Regras de preenchimento\n\n**ALERTA:** Reescreva o alerta em linguagem humana clara — sistema afetado + condição observada + duração se disponível. Máximo 1 linha.\n\n**IMPACTO:** Descreva o efeito observável para os usuários ou tenants. Use os dados do alerta (volume, percentual, sistemas afetados). Se o alerta citar um tenant específico, mencione-o. Máximo 1 linha.\n\n**HIPÓTESE INICIAL:** A causa mais provável dado o contexto do alerta (horário, deploy recente mencionado, volume anômalo, falha encadeada). Seja específico — não escreva \"possível problema no sistema\". Se não houver pista suficiente, escreva \"hipótese a confirmar — aguardar métricas adicionais\". Máximo 1 linha.\n\n**AÇÃO IMEDIATA:** A ação concreta que o plantonista deve executar agora — rollback, ajuste manual, investigação de logs específicos, aumento de capacidade. Use verbos de ação. Máximo 1 linha.\n\n**ESCALAR PARA:** Handle do time responsável no formato `@nome-do-time`, seguido da condição de escalonamento (ex.: \"se X não melhorar em Ymin\"). Máximo 1 linha.\n\n## Formato de saída — use exatamente estes rótulos, nesta ordem, sem texto adicional antes ou depois\n\n```\nALERTA: <sistema> - <condição observada>\nIMPACTO: <efeito nos usuários/tenants>\nHIPÓTESE INICIAL: <causa mais provável>\nAÇÃO IMEDIATA: <ação concreta agora>\nESCALAR PARA: @<time> se <condição> não <melhora> em <tempo>\n```\n\nA nota deve ter no máximo 8 linhas no total (incluindo os 5 rótulos). Não adicione seções extras, explicações, cabeçalhos ou rodapés.\n",
@@ -492,18 +492,18 @@
           "label": ""
         },
         "response": {
-          "output": "```\nALERTA: sentinel-api atingiu limite máximo de replicas (60/60) com fila do Relay crescendo 2k/min e CPU média em 88%\nIMPACTO: Tenant stark-industries experimentando degradação de serviço devido ao volume 4x acima da baseline após onboarding de nova região\nHIPÓTESE INICIAL: Onboarding de nova região do tenant stark-industries gerou pico de tráfego não previsto, saturando capacidade do autoscaler\nAÇÃO IMEDIATA: Verificar métricas de entrada do tenant stark-industries nos últimos 30min; considerar throttling temporário ou aumento manual de replicas se disponível\nESCALAR PARA: @platform-team se fila continuar crescendo em 5min ou CPU não cair abaixo de 75% em 10min\n```",
+          "output": "```\nALERTA: sentinel-api atingiu limite máximo de replicas (60/60) com fila do Relay crescendo 2k/min e CPU média em 88%\nIMPACTO: Tenant stark-industries experimentando degradação de serviço devido ao volume 4x acima da baseline após onboarding de nova região\nHIPÓTESE INICIAL: Onboarding de nova região do tenant stark-industries gerou pico de tráfego não previsto, saturando capacidade do autoscaler\nAÇÃO IMEDIATA: Verificar métricas de entrada do tenant stark-industries nos últimos 30min; se confirmado pico, contatar tenant para validar volume esperado ou aplicar rate limiting temporário\nESCALAR PARA: @platform-team se fila do Relay não normalizar em 10min ou se CPU permanecer >85%\n```",
           "tokenUsage": {
-            "total": 1082,
+            "total": 1083,
             "prompt": 874,
-            "completion": 208,
+            "completion": 209,
             "completionDetails": {
               "cacheReadInputTokens": 0,
               "cacheCreationInputTokens": 0
             }
           },
           "finishReason": "stop",
-          "cost": 0.0019140000000000001
+          "cost": 0.0019190000000000001
         },
         "score": 1,
         "success": true,
@@ -555,9 +555,9 @@
         "testIdx": 0,
         "tokenUsage": {
           "prompt": 874,
-          "completion": 208,
+          "completion": 209,
           "cached": 0,
-          "total": 1082,
+          "total": 1083,
           "numRequests": 1,
           "completionDetails": {
             "reasoning": 0,
@@ -687,8 +687,8 @@
             }
           ]
         },
-        "id": "b22cbe03-6116-485a-a3c3-bbe60b471972",
-        "latencyMs": 1672,
+        "id": "a1de18ee-440c-45fa-8d26-d402e8211861",
+        "latencyMs": 1811,
         "namedScores": {},
         "prompt": {
           "raw": "---\nnome: nota-de-triagem\ndescricao: Transforma um alerta cru do Sentinel em nota de triagem padronizada de cinco campos (ALERTA, IMPACTO, HIPÓTESE INICIAL, AÇÃO IMEDIATA, ESCALAR PARA), pronta para o handoff de turno.\nversao: 1.0.0\ntags: [alerting, triagem, padrao, handoff, sentinel]\ninputs:\n  - nome: alerta_cru\n    descricao: Texto bruto do alerta disparado pelo Sentinel, incluindo timestamp, sistema de origem, métricas e contexto disponível\n---\n\n# Nota de Triagem Padronizada — Aegis SRE\n\nVocê é um engenheiro SRE do plantão da Aegis. Quando um alerta dispara, você registra uma nota de triagem padronizada para garantir continuidade entre turnos e rastreabilidade do incidente.\n\n## Alerta recebido\n\n```\n2026-05-13 03:11:00 UTC [Relay] ingest reject rate 6% for 8min, tenant wakanda-systems, buffer saturated after deploy 02:55\n```\n\n## Tarefa\n\nProduza **exatamente** a nota de triagem no formato abaixo, preenchendo cada campo com base exclusivamente nas informações do alerta. Não invente dados que não estejam no alerta.\n\n### Regras de preenchimento\n\n**ALERTA:** Reescreva o alerta em linguagem humana clara — sistema afetado + condição observada + duração se disponível. Máximo 1 linha.\n\n**IMPACTO:** Descreva o efeito observável para os usuários ou tenants. Use os dados do alerta (volume, percentual, sistemas afetados). Se o alerta citar um tenant específico, mencione-o. Máximo 1 linha.\n\n**HIPÓTESE INICIAL:** A causa mais provável dado o contexto do alerta (horário, deploy recente mencionado, volume anômalo, falha encadeada). Seja específico — não escreva \"possível problema no sistema\". Se não houver pista suficiente, escreva \"hipótese a confirmar — aguardar métricas adicionais\". Máximo 1 linha.\n\n**AÇÃO IMEDIATA:** A ação concreta que o plantonista deve executar agora — rollback, ajuste manual, investigação de logs específicos, aumento de capacidade. Use verbos de ação. Máximo 1 linha.\n\n**ESCALAR PARA:** Handle do time responsável no formato `@nome-do-time`, seguido da condição de escalonamento (ex.: \"se X não melhorar em Ymin\"). Máximo 1 linha.\n\n## Formato de saída — use exatamente estes rótulos, nesta ordem, sem texto adicional antes ou depois\n\n```\nALERTA: <sistema> - <condição observada>\nIMPACTO: <efeito nos usuários/tenants>\nHIPÓTESE INICIAL: <causa mais provável>\nAÇÃO IMEDIATA: <ação concreta agora>\nESCALAR PARA: @<time> se <condição> não <melhora> em <tempo>\n```\n\nA nota deve ter no máximo 8 linhas no total (incluindo os 5 rótulos). Não adicione seções extras, explicações, cabeçalhos ou rodapés.\n",
@@ -715,7 +715,7 @@
             }
           },
           "cached": false,
-          "latencyMs": 1672,
+          "latencyMs": 1811,
           "finishReason": "stop",
           "cost": 0.00016064999999999997,
           "guardrails": {
@@ -732,9 +732,9 @@
                 "cf-ray": "[REDACTED]",
                 "connection": "keep-alive",
                 "content-type": "application/json",
-                "date": "Tue, 28 Jul 2026 02:07:41 GMT",
+                "date": "Tue, 28 Jul 2026 02:25:52 GMT",
                 "openai-organization": "[REDACTED]",
-                "openai-processing-ms": "1494",
+                "openai-processing-ms": "1569",
                 "openai-project": "[REDACTED]",
                 "openai-version": "[REDACTED]",
                 "server": "cloudflare",
@@ -844,9 +844,9 @@
               "cf-ray": "[REDACTED]",
               "connection": "keep-alive",
               "content-type": "application/json",
-              "date": "Tue, 28 Jul 2026 02:07:41 GMT",
+              "date": "Tue, 28 Jul 2026 02:25:52 GMT",
               "openai-organization": "[REDACTED]",
-              "openai-processing-ms": "1494",
+              "openai-processing-ms": "1569",
               "openai-project": "[REDACTED]",
               "openai-version": "[REDACTED]",
               "server": "cloudflare",
@@ -869,7 +869,7 @@
         "failureReason": 0
       },
       {
-        "cost": 0.001781,
+        "cost": 0.001926,
         "gradingResult": {
           "pass": true,
           "score": 1,
@@ -966,8 +966,8 @@
             }
           ]
         },
-        "id": "96509c87-9897-4da3-bc4d-1efce733fd49",
-        "latencyMs": 2372,
+        "id": "92565d9b-375c-4186-8d18-3aa94b697763",
+        "latencyMs": 2587,
         "namedScores": {},
         "prompt": {
           "raw": "---\nnome: nota-de-triagem\ndescricao: Transforma um alerta cru do Sentinel em nota de triagem padronizada de cinco campos (ALERTA, IMPACTO, HIPÓTESE INICIAL, AÇÃO IMEDIATA, ESCALAR PARA), pronta para o handoff de turno.\nversao: 1.0.0\ntags: [alerting, triagem, padrao, handoff, sentinel]\ninputs:\n  - nome: alerta_cru\n    descricao: Texto bruto do alerta disparado pelo Sentinel, incluindo timestamp, sistema de origem, métricas e contexto disponível\n---\n\n# Nota de Triagem Padronizada — Aegis SRE\n\nVocê é um engenheiro SRE do plantão da Aegis. Quando um alerta dispara, você registra uma nota de triagem padronizada para garantir continuidade entre turnos e rastreabilidade do incidente.\n\n## Alerta recebido\n\n```\n2026-05-13 03:11:00 UTC [Relay] ingest reject rate 6% for 8min, tenant wakanda-systems, buffer saturated after deploy 02:55\n```\n\n## Tarefa\n\nProduza **exatamente** a nota de triagem no formato abaixo, preenchendo cada campo com base exclusivamente nas informações do alerta. Não invente dados que não estejam no alerta.\n\n### Regras de preenchimento\n\n**ALERTA:** Reescreva o alerta em linguagem humana clara — sistema afetado + condição observada + duração se disponível. Máximo 1 linha.\n\n**IMPACTO:** Descreva o efeito observável para os usuários ou tenants. Use os dados do alerta (volume, percentual, sistemas afetados). Se o alerta citar um tenant específico, mencione-o. Máximo 1 linha.\n\n**HIPÓTESE INICIAL:** A causa mais provável dado o contexto do alerta (horário, deploy recente mencionado, volume anômalo, falha encadeada). Seja específico — não escreva \"possível problema no sistema\". Se não houver pista suficiente, escreva \"hipótese a confirmar — aguardar métricas adicionais\". Máximo 1 linha.\n\n**AÇÃO IMEDIATA:** A ação concreta que o plantonista deve executar agora — rollback, ajuste manual, investigação de logs específicos, aumento de capacidade. Use verbos de ação. Máximo 1 linha.\n\n**ESCALAR PARA:** Handle do time responsável no formato `@nome-do-time`, seguido da condição de escalonamento (ex.: \"se X não melhorar em Ymin\"). Máximo 1 linha.\n\n## Formato de saída — use exatamente estes rótulos, nesta ordem, sem texto adicional antes ou depois\n\n```\nALERTA: <sistema> - <condição observada>\nIMPACTO: <efeito nos usuários/tenants>\nHIPÓTESE INICIAL: <causa mais provável>\nAÇÃO IMEDIATA: <ação concreta agora>\nESCALAR PARA: @<time> se <condição> não <melhora> em <tempo>\n```\n\nA nota deve ter no máximo 8 linhas no total (incluindo os 5 rótulos). Não adicione seções extras, explicações, cabeçalhos ou rodapés.\n",
@@ -981,18 +981,18 @@
           "label": ""
         },
         "response": {
-          "output": "```\nALERTA: Relay - taxa de rejeição de ingestão em 6% por 8 minutos, tenant wakanda-systems\nIMPACTO: Dados do tenant wakanda-systems não estão sendo ingeridos; perda de observabilidade e possível degradação de serviço\nHIPÓTESE INICIAL: Buffer saturado após deploy às 02:55 UTC — provável vazamento de memória ou configuração inadequada de fila\nAÇÃO IMEDIATA: Verificar logs do Relay pós-deploy 02:55; se taxa não cair em 5min, executar rollback do deploy\nESCALAR PARA: @platform-relay se taxa de rejeição não cair abaixo de 1% em 10 minutos\n```",
+          "output": "```\nALERTA: Relay - taxa de rejeição de ingest em 6% por 8 minutos, tenant wakanda-systems, buffer saturado após deploy 02:55\nIMPACTO: Tenant wakanda-systems com 6% de mensagens rejeitadas no pipeline de ingestão, degradação de disponibilidade de dados.\nHIPÓTESE INICIAL: Buffer de ingestão saturado pós-deploy 02:55 — possível regressão de throughput ou vazamento de memória introduzido na versão deployada.\nAÇÃO IMEDIATA: Verificar métricas de CPU/memória do Relay pós-deploy 02:55; se saturação persistir, executar rollback para versão anterior.\nESCALAR PARA: @data-platform se taxa de rejeição não cair abaixo de 1% em 5 minutos.\n```",
           "tokenUsage": {
-            "total": 1037,
+            "total": 1066,
             "prompt": 851,
-            "completion": 186,
+            "completion": 215,
             "completionDetails": {
               "cacheReadInputTokens": 0,
               "cacheCreationInputTokens": 0
             }
           },
           "finishReason": "stop",
-          "cost": 0.001781
+          "cost": 0.001926
         },
         "score": 1,
         "success": true,
@@ -1044,9 +1044,9 @@
         "testIdx": 1,
         "tokenUsage": {
           "prompt": 851,
-          "completion": 186,
+          "completion": 215,
           "cached": 0,
-          "total": 1037,
+          "total": 1066,
           "numRequests": 1,
           "completionDetails": {
             "reasoning": 0,
@@ -1079,7 +1079,7 @@
         "failureReason": 0
       },
       {
-        "cost": 0.00015644999999999998,
+        "cost": 0.00015825,
         "gradingResult": {
           "pass": true,
           "score": 1,
@@ -1176,8 +1176,8 @@
             }
           ]
         },
-        "id": "4f123c95-4ff8-4cbe-aba6-093d4aee05b2",
-        "latencyMs": 1771,
+        "id": "b0237257-b555-4be9-8c94-dea4ac90a771",
+        "latencyMs": 2304,
         "namedScores": {},
         "prompt": {
           "raw": "---\nnome: nota-de-triagem\ndescricao: Transforma um alerta cru do Sentinel em nota de triagem padronizada de cinco campos (ALERTA, IMPACTO, HIPÓTESE INICIAL, AÇÃO IMEDIATA, ESCALAR PARA), pronta para o handoff de turno.\nversao: 1.0.0\ntags: [alerting, triagem, padrao, handoff, sentinel]\ninputs:\n  - nome: alerta_cru\n    descricao: Texto bruto do alerta disparado pelo Sentinel, incluindo timestamp, sistema de origem, métricas e contexto disponível\n---\n\n# Nota de Triagem Padronizada — Aegis SRE\n\nVocê é um engenheiro SRE do plantão da Aegis. Quando um alerta dispara, você registra uma nota de triagem padronizada para garantir continuidade entre turnos e rastreabilidade do incidente.\n\n## Alerta recebido\n\n```\n2026-05-13 11:40:22 UTC [Forge] consumer lag 9min and climbing, batch forge-batch-ingest delayed after previous job failure, downstream Sentinel starting to lag\n```\n\n## Tarefa\n\nProduza **exatamente** a nota de triagem no formato abaixo, preenchendo cada campo com base exclusivamente nas informações do alerta. Não invente dados que não estejam no alerta.\n\n### Regras de preenchimento\n\n**ALERTA:** Reescreva o alerta em linguagem humana clara — sistema afetado + condição observada + duração se disponível. Máximo 1 linha.\n\n**IMPACTO:** Descreva o efeito observável para os usuários ou tenants. Use os dados do alerta (volume, percentual, sistemas afetados). Se o alerta citar um tenant específico, mencione-o. Máximo 1 linha.\n\n**HIPÓTESE INICIAL:** A causa mais provável dado o contexto do alerta (horário, deploy recente mencionado, volume anômalo, falha encadeada). Seja específico — não escreva \"possível problema no sistema\". Se não houver pista suficiente, escreva \"hipótese a confirmar — aguardar métricas adicionais\". Máximo 1 linha.\n\n**AÇÃO IMEDIATA:** A ação concreta que o plantonista deve executar agora — rollback, ajuste manual, investigação de logs específicos, aumento de capacidade. Use verbos de ação. Máximo 1 linha.\n\n**ESCALAR PARA:** Handle do time responsável no formato `@nome-do-time`, seguido da condição de escalonamento (ex.: \"se X não melhorar em Ymin\"). Máximo 1 linha.\n\n## Formato de saída — use exatamente estes rótulos, nesta ordem, sem texto adicional antes ou depois\n\n```\nALERTA: <sistema> - <condição observada>\nIMPACTO: <efeito nos usuários/tenants>\nHIPÓTESE INICIAL: <causa mais provável>\nAÇÃO IMEDIATA: <ação concreta agora>\nESCALAR PARA: @<time> se <condição> não <melhora> em <tempo>\n```\n\nA nota deve ter no máximo 8 linhas no total (incluindo os 5 rótulos). Não adicione seções extras, explicações, cabeçalhos ou rodapés.\n",
@@ -1191,11 +1191,11 @@
           "label": ""
         },
         "response": {
-          "output": "```\nALERTA: Forge - consumer lag de 9 minutos e aumentando\nIMPACTO: Atraso no processamento de dados, afetando a ingestão de batches\nHIPÓTESE INICIAL: Falha no job anterior causando o atraso no batch forge-batch-ingest\nAÇÃO IMEDIATA: Investigar logs do job anterior e monitorar o lag\nESCALAR PARA: @infra se o lag não melhorar em 10min\n```",
+          "output": "```\nALERTA: Forge - consumer lag de 9 minutos e aumentando\nIMPACTO: Atraso no processamento de dados, afetando a ingestão de batches\nHIPÓTESE INICIAL: Falha anterior no job de ingestão causando o aumento do lag\nAÇÃO IMEDIATA: Investigar logs do job de ingestão e monitorar o lag\nESCALAR PARA: @team-ingestao se o lag não melhorar em 10min\n```",
           "tokenUsage": {
-            "total": 764,
+            "total": 767,
             "prompt": 671,
-            "completion": 93,
+            "completion": 96,
             "numRequests": 1,
             "completionDetails": {
               "reasoning": 0,
@@ -1204,9 +1204,9 @@
             }
           },
           "cached": false,
-          "latencyMs": 1771,
+          "latencyMs": 2304,
           "finishReason": "stop",
-          "cost": 0.00015644999999999998,
+          "cost": 0.00015825,
           "guardrails": {
             "flagged": false
           },
@@ -1221,9 +1221,9 @@
                 "cf-ray": "[REDACTED]",
                 "connection": "keep-alive",
                 "content-type": "application/json",
-                "date": "Tue, 28 Jul 2026 02:07:43 GMT",
+                "date": "Tue, 28 Jul 2026 02:25:55 GMT",
                 "openai-organization": "[REDACTED]",
-                "openai-processing-ms": "1595",
+                "openai-processing-ms": "2043",
                 "openai-project": "[REDACTED]",
                 "openai-version": "[REDACTED]",
                 "server": "cloudflare",
@@ -1293,9 +1293,9 @@
         "testIdx": 2,
         "tokenUsage": {
           "prompt": 671,
-          "completion": 93,
+          "completion": 96,
           "cached": 0,
-          "total": 764,
+          "total": 767,
           "numRequests": 1,
           "completionDetails": {
             "reasoning": 0,
@@ -1333,9 +1333,9 @@
               "cf-ray": "[REDACTED]",
               "connection": "keep-alive",
               "content-type": "application/json",
-              "date": "Tue, 28 Jul 2026 02:07:43 GMT",
+              "date": "Tue, 28 Jul 2026 02:25:55 GMT",
               "openai-organization": "[REDACTED]",
-              "openai-processing-ms": "1595",
+              "openai-processing-ms": "2043",
               "openai-project": "[REDACTED]",
               "openai-version": "[REDACTED]",
               "server": "cloudflare",
@@ -1358,7 +1358,7 @@
         "failureReason": 0
       },
       {
-        "cost": 0.001761,
+        "cost": 0.001776,
         "gradingResult": {
           "pass": true,
           "score": 1,
@@ -1455,8 +1455,8 @@
             }
           ]
         },
-        "id": "cb0c2fff-ca1d-460e-bfe7-77c69cb48fde",
-        "latencyMs": 2706,
+        "id": "623b2449-2e1f-4b75-9e4a-ff16682f934e",
+        "latencyMs": 2484,
         "namedScores": {},
         "prompt": {
           "raw": "---\nnome: nota-de-triagem\ndescricao: Transforma um alerta cru do Sentinel em nota de triagem padronizada de cinco campos (ALERTA, IMPACTO, HIPÓTESE INICIAL, AÇÃO IMEDIATA, ESCALAR PARA), pronta para o handoff de turno.\nversao: 1.0.0\ntags: [alerting, triagem, padrao, handoff, sentinel]\ninputs:\n  - nome: alerta_cru\n    descricao: Texto bruto do alerta disparado pelo Sentinel, incluindo timestamp, sistema de origem, métricas e contexto disponível\n---\n\n# Nota de Triagem Padronizada — Aegis SRE\n\nVocê é um engenheiro SRE do plantão da Aegis. Quando um alerta dispara, você registra uma nota de triagem padronizada para garantir continuidade entre turnos e rastreabilidade do incidente.\n\n## Alerta recebido\n\n```\n2026-05-13 11:40:22 UTC [Forge] consumer lag 9min and climbing, batch forge-batch-ingest delayed after previous job failure, downstream Sentinel starting to lag\n```\n\n## Tarefa\n\nProduza **exatamente** a nota de triagem no formato abaixo, preenchendo cada campo com base exclusivamente nas informações do alerta. Não invente dados que não estejam no alerta.\n\n### Regras de preenchimento\n\n**ALERTA:** Reescreva o alerta em linguagem humana clara — sistema afetado + condição observada + duração se disponível. Máximo 1 linha.\n\n**IMPACTO:** Descreva o efeito observável para os usuários ou tenants. Use os dados do alerta (volume, percentual, sistemas afetados). Se o alerta citar um tenant específico, mencione-o. Máximo 1 linha.\n\n**HIPÓTESE INICIAL:** A causa mais provável dado o contexto do alerta (horário, deploy recente mencionado, volume anômalo, falha encadeada). Seja específico — não escreva \"possível problema no sistema\". Se não houver pista suficiente, escreva \"hipótese a confirmar — aguardar métricas adicionais\". Máximo 1 linha.\n\n**AÇÃO IMEDIATA:** A ação concreta que o plantonista deve executar agora — rollback, ajuste manual, investigação de logs específicos, aumento de capacidade. Use verbos de ação. Máximo 1 linha.\n\n**ESCALAR PARA:** Handle do time responsável no formato `@nome-do-time`, seguido da condição de escalonamento (ex.: \"se X não melhorar em Ymin\"). Máximo 1 linha.\n\n## Formato de saída — use exatamente estes rótulos, nesta ordem, sem texto adicional antes ou depois\n\n```\nALERTA: <sistema> - <condição observada>\nIMPACTO: <efeito nos usuários/tenants>\nHIPÓTESE INICIAL: <causa mais provável>\nAÇÃO IMEDIATA: <ação concreta agora>\nESCALAR PARA: @<time> se <condição> não <melhora> em <tempo>\n```\n\nA nota deve ter no máximo 8 linhas no total (incluindo os 5 rótulos). Não adicione seções extras, explicações, cabeçalhos ou rodapés.\n",
@@ -1470,18 +1470,18 @@
           "label": ""
         },
         "response": {
-          "output": "```\nALERTA: Forge - consumer lag em 9 minutos e crescente, job batch-ingest atrasado após falha anterior, Sentinel downstream começando a acumular lag\nIMPACTO: Processamento de ingestão atrasado afetando pipeline downstream e degradação de latência no Sentinel\nHIPÓTESE INICIAL: Falha anterior no job batch-ingest não foi recuperada, causando acúmulo de mensagens na fila do consumer\nAÇÃO IMEDIATA: Verificar logs do forge-batch-ingest dos últimos 15min, confirmar status do job anterior e reiniciar consumer se necessário\nESCALAR PARA: @forge-team se lag não reduzir para <5min em 10min\n```",
+          "output": "```\nALERTA: Forge - consumer lag em 9 minutos e crescente, job batch-ingest atrasado após falha anterior, Sentinel downstream começando a acumular lag\nIMPACTO: Atraso na ingestão de dados em lote afetando pipeline downstream e degradação de latência no Sentinel\nHIPÓTESE INICIAL: Falha anterior no job batch-ingest não foi recuperada, causando acúmulo de mensagens na fila do consumer\nAÇÃO IMEDIATA: Verificar logs do forge-batch-ingest dos últimos 15min, confirmar status do job anterior e reiniciar consumer se necessário\nESCALAR PARA: @forge-team se lag não reduzir para <5min em 10min\n```",
           "tokenUsage": {
-            "total": 1033,
+            "total": 1036,
             "prompt": 851,
-            "completion": 182,
+            "completion": 185,
             "completionDetails": {
               "cacheReadInputTokens": 0,
               "cacheCreationInputTokens": 0
             }
           },
           "finishReason": "stop",
-          "cost": 0.001761
+          "cost": 0.001776
         },
         "score": 1,
         "success": true,
@@ -1533,9 +1533,9 @@
         "testIdx": 2,
         "tokenUsage": {
           "prompt": 851,
-          "completion": 182,
+          "completion": 185,
           "cached": 0,
-          "total": 1033,
+          "total": 1036,
           "numRequests": 1,
           "completionDetails": {
             "reasoning": 0,
@@ -1574,9 +1574,9 @@
       "errors": 0,
       "tokenUsage": {
         "prompt": 4608,
-        "completion": 880,
+        "completion": 913,
         "cached": 0,
-        "total": 5488,
+        "total": 5521,
         "numRequests": 6,
         "completionDetails": {
           "reasoning": 0,
@@ -1600,15 +1600,15 @@
           }
         }
       },
-      "durationMs": 8273,
-      "evaluationDurationMs": 8273
+      "durationMs": 7988,
+      "evaluationDurationMs": 7988
     }
   },
   "config": {
     "tags": {},
     "description": "Testes determinísticos — nota-de-triagem",
     "prompts": [
-      "file:///home/israel/aegis-playbook/devops/nota-de-triagem/prompt.md"
+      "file:///home/runner/work/aegis-playbook/aegis-playbook/devops/nota-de-triagem/prompt.md"
     ],
     "providers": [
       {
@@ -1757,11 +1757,11 @@
   "shareableUrl": null,
   "metadata": {
     "promptfooVersion": "0.121.19",
-    "nodeVersion": "v20.20.0",
+    "nodeVersion": "v22.23.1",
     "platform": "linux",
     "arch": "x64",
-    "exportedAt": "2026-07-28T02:07:45.587Z",
-    "evaluationCreatedAt": "2026-07-28T02:07:37.088Z"
+    "exportedAt": "2026-07-28T02:25:57.160Z",
+    "evaluationCreatedAt": "2026-07-28T02:25:48.941Z"
   },
   "vars": [
     "alerta_cru"
@@ -1771,6 +1771,6 @@
     "showProgressBar": true,
     "repeat": 1,
     "maxConcurrency": 2,
-    "cache": false
+    "cache": true
   }
 }
