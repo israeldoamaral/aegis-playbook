@@ -1,0 +1,13 @@
+---
+extends: default
+
+rules:
+  # GitHub Actions e texto em block scalars excedem facilmente 80 chars
+  line-length: disable
+
+  # "on:" é sintaxe padrão do GitHub Actions, não valor booleano
+  truthy:
+    allowed-values: ["true", "false", "on"]
+
+  # Arquivos de config de ferramentas geralmente omitem o marcador "---"
+  document-start: disable

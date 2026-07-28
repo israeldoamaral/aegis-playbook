@@ -42,6 +42,11 @@ jobs:
             BASE="${{ github.event.before }}"
           fi
 
+          # Guard: primeiro push do repositório tem before=0000...0000 — nesse caso, compara com árvore vazia
+          if [ "$BASE" = "0000000000000000000000000000000000000000" ] || [ -z "$BASE" ]; then
+            BASE=$(git hash-object -t tree /dev/null)
+          fi
+
           # Lista pastas únicas de devops/ que tiveram arquivos alterados
           CHANGED=$(git diff --name-only $BASE ${{ github.sha }} \
             | grep '^devops/' \
@@ -103,14 +108,12 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
+          # --ci faz o processo sair com código não-zero se qualquer assert falhar
+          # --output grava o JSON para upload — tudo em uma única chamada (sem custo duplo)
           promptfoo eval \
             --config promptfooconfig.yaml \
             --output eval-result.json \
-            --max-concurrency 2
-          # Falha o build se qualquer assert falhar
-          promptfoo eval \
-            --config promptfooconfig.yaml \
-            --no-cache \
+            --max-concurrency 2 \
             --ci
 
       - name: Upload resultado
@@ -159,14 +162,12 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
+          # max-concurrency 1: o juiz deve processar sequencialmente para evitar flutuação por rate-limit
+          # --ci: falha o build se o llm-rubric retornar REPROVADO
           promptfoo eval \
             --config promptfooconfig.yaml \
             --output eval-result-judge.json \
-            --max-concurrency 1
-          # O llm-rubric do promptfoo falha o processo se RESULTADO = REPROVADO
-          promptfoo eval \
-            --config promptfooconfig.yaml \
-            --no-cache \
+            --max-concurrency 1 \
             --ci
 
       - name: Upload resultado do juiz

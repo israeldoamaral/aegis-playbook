@@ -75,3 +75,8 @@ tests:
           TOTAL: X/6
           RESULTADO: APROVADO | REPROVADO
         provider: openai:gpt-4o
+        rubricPrompt: |
+          Você é um arquiteto de dados sênior com experiência em migração de pipelines batch para streaming.
+          Sua tarefa é avaliar planos de migração com foco em incrementalidade e reversibilidade real.
+          Siga exatamente a rubrica fornecida. Seja específico na justificativa de cada critério.
+          Não aprove planos que não descrevam mecanismos concretos de coexistência batch/stream ou rollback.
