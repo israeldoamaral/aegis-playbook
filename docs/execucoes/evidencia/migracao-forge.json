@@ -1,0 +1,446 @@
+{
+  "evalId": "eval-zEQ-2026-07-28T02:10:19",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-07-28T02:10:19.020Z",
+    "prompts": [
+      {
+        "raw": "---\nnome: migracao-forge-plano\ndescricao: \"Cadeia de migração batch→event-driven — Elo 2: Recebe o diagnóstico do Elo 1 e produz o plano de migração em etapas incrementais, com critérios de avanço e rollback para cada etapa.\"\nversao: 1.0.0\ntags: [migracao, forge, batch, event-driven, pipeline, plano]\ninputs:\n  - nome: sistema\n    descricao: Nome do sistema sendo migrado\n  - nome: diagnostico\n    descricao: Saída completa do Elo 1 (diagnóstico) — mapa de dependências, pontos frágeis, o que preservar, premissas\n  - nome: objetivo_migracao\n    descricao: O que a migração precisa alcançar e as restrições que deve respeitar (mesmo parâmetro do Elo 1)\n---\n\n# Plano de Migração em Etapas — {{sistema}}\n\nVocê é um arquiteto de dados sênior. Com base no diagnóstico do estado atual, você agora planeja a migração. A regra mais importante: nenhuma etapa pode ser irreversível. Cada passo deve poder voltar atrás.\n\n## Sistema em migração\n`{{sistema}}`\n\n## Diagnóstico do estado atual (Elo 1)\n```\n{{diagnostico}}\n```\n\n## Objetivo e restrições da migração\n```\n{{objetivo_migracao}}\n```\n\n---\n\n## Tarefa: Plano de migração incremental\n\n### 1. Princípios da migração\nListe os princípios que guiam este plano (ex.: sem big-bang, zero downtime para dependentes, capacidade de rollback em cada etapa). Seja específico ao sistema.\n\n### 2. Etapas da migração\n\nPara cada etapa, use este formato obrigatório:\n\n```\n#### Etapa N — <nome descritivo>\n\n**O que muda:** <o que é alterado no sistema nesta etapa>\n**O que não muda:** <o que permanece igual para os dependentes>\n**Duração estimada:** <dias ou sprints>\n**Critério de avanço:** <o que deve ser verdade para avançar para a próxima etapa>\n**Critério de rollback:** <o que faz voltar para a etapa anterior, e como>\n**Risco principal:** <o maior risco desta etapa e como mitigá-lo>\n```\n\n### 3. Estratégia de convivência batch + event-driven\n\nDurante a transição, os dois modos coexistirão. Descreva:\n- Como evitar duplicação de dados (processados em lote E em stream)\n- Como os dependentes (Sentinel, Cerebro, billing) consomem dados durante a convivência\n- Quando e como o modo batch é desligado com segurança\n\n### 4. Critérios de sucesso da migração completa\n\nO que deve ser verdade para declarar a migração concluída? Liste métricas e comportamentos observáveis, não apenas \"o event-driven está rodando\".\n\n---\n\n**IMPORTANTE:** A saída deste plano será usada como entrada do Elo 3 (detalhamento executável). Mantenha a numeração das etapas — o próximo elo detalha etapa por etapa.\n",
+        "label": "prompt-2-plano.md: ---\nnome: migracao-forge-plano\ndescricao: \"Cadeia ...",
+        "id": "53ec90016fba06496d8a74d99f33f79e65e35c3f3ef24dc32a49f702c8501ad2",
+        "provider": "openai:gpt-4o",
+        "metrics": {
+          "score": 2.3333333333333335,
+          "testPassCount": 1,
+          "testFailCount": 0,
+          "testErrorCount": 0,
+          "assertPassCount": 3,
+          "assertFailCount": 0,
+          "totalLatencyMs": 13107,
+          "tokenUsage": {
+            "prompt": 898,
+            "completion": 1024,
+            "cached": 0,
+            "total": 1922,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 1766,
+              "prompt": 1554,
+              "completion": 212,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {},
+          "namedScoresCount": {},
+          "namedScoreWeights": {},
+          "cost": 0.012485000000000001
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 0.012485000000000001,
+        "gradingResult": {
+          "pass": true,
+          "score": 2.3333333333333335,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 1766,
+            "prompt": 1554,
+            "completion": 212,
+            "cached": 0,
+            "numRequests": 1
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "latency",
+                "threshold": 20000
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "cost",
+                "threshold": 0.05
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "value": "Avalie o plano de migração batch→event-driven abaixo em três critérios (0-2 cada, total 0-6).\nPASSA se TOTAL >= 5 e nenhum critério zerado.\n\nCRITÉRIO 1 — Incrementalidade real (0-2):\nO plano divide a migração em etapas genuinamente incrementais,\nonde cada uma é reversível e não depende de completar as seguintes para ser útil?\n0 = propõe big-bang ou etapas sem rollback definido\n1 = tem etapas mas rollback não está claro em todas\n2 = cada etapa tem critério de avanço E critério de rollback explícitos\n\nCRITÉRIO 2 — Convivência batch + stream (0-2):\nO plano descreve como os dois modos coexistem durante a transição\nsem duplicação de dados e sem quebrar os dependentes (Sentinel, Cerebro, billing)?\n0 = ignora o problema de coexistência\n1 = menciona coexistência mas sem mecanismo concreto\n2 = descreve mecanismo concreto para evitar duplicação e manter contratos\n\nCRITÉRIO 3 — Critérios de conclusão observáveis (0-2):\nO plano define critérios de sucesso da migração completa\nem termos de métricas e comportamentos observáveis (não apenas \"está rodando\")?\n0 = sem critérios de conclusão\n1 = critérios vagos\n2 = métricas e comportamentos específicos e verificáveis\n\nFORMATO:\nCritério 1: X/2 — <justificativa>\nCritério 2: X/2 — <justificativa>\nCritério 3: X/2 — <justificativa>\nTOTAL: X/6\nRESULTADO: APROVADO | REPROVADO\n",
+                "provider": {
+                  "modelName": "gpt-4o",
+                  "config": {
+                    "temperature": 0,
+                    "basePath": "."
+                  },
+                  "env": {},
+                  "mcpClient": null,
+                  "initializationPromise": null,
+                  "loadedFunctionCallbacks": {},
+                  "delay": 0,
+                  "label": ""
+                },
+                "rubricPrompt": "Você é um arquiteto de dados sênior com experiência em migração de pipelines batch para streaming.\nSua tarefa é avaliar planos de migração com foco em incrementalidade e reversibilidade real.\nSiga exatamente a rubrica fornecida. Seja específico na justificativa de cada critério.\nNão aprove planos que não descrevam mecanismos concretos de coexistência batch/stream ou rollback.\n\n<Plano a avaliar>\n{{ output }}\n</Plano a avaliar>\n\n<Rubrica>\n{{ rubric }}\n</Rubrica>\n\nDepois da avaliação por critério, termine sua resposta com um objeto JSON em uma linha\nprópria, exatamente neste formato (pass = true somente se RESULTADO for APROVADO):\n{\"pass\": true|false, \"score\": <TOTAL/6 como número decimal>, \"reason\": \"<resumo em 1 frase>\"}\n"
+              },
+              "pass": true,
+              "score": 5,
+              "reason": "O plano é incremental e descreve mecanismos concretos de coexistência, mas critérios de sucesso poderiam ser mais específicos.",
+              "tokensUsed": {
+                "total": 1766,
+                "prompt": 1554,
+                "completion": 212,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0
+                }
+              },
+              "metadata": {
+                "http": {
+                  "status": 200,
+                  "statusText": "OK",
+                  "headers": {
+                    "access-control-expose-headers": "X-Request-ID,CF-Ray,CF-Ray",
+                    "alt-svc": "h3=\":443\"; ma=86400",
+                    "cf-cache-status": "[REDACTED]",
+                    "cf-ray": "[REDACTED]",
+                    "connection": "keep-alive",
+                    "content-type": "application/json",
+                    "date": "Tue, 28 Jul 2026 02:10:35 GMT",
+                    "openai-organization": "[REDACTED]",
+                    "openai-processing-ms": "2788",
+                    "openai-project": "[REDACTED]",
+                    "openai-version": "[REDACTED]",
+                    "server": "cloudflare",
+                    "set-cookie": "[REDACTED]",
+                    "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+                    "transfer-encoding": "chunked",
+                    "x-content-type-options": "nosniff",
+                    "x-openai-proxy-wasm": "[REDACTED]",
+                    "x-ratelimit-limit-requests": "[REDACTED]",
+                    "x-ratelimit-limit-tokens": "[REDACTED]",
+                    "x-ratelimit-remaining-requests": "[REDACTED]",
+                    "x-ratelimit-remaining-tokens": "[REDACTED]",
+                    "x-ratelimit-reset-requests": "[REDACTED]",
+                    "x-ratelimit-reset-tokens": "[REDACTED]",
+                    "x-request-id": "[REDACTED]"
+                  }
+                },
+                "renderedGradingPrompt": "Você é um arquiteto de dados sênior com experiência em migração de pipelines batch para streaming.\nSua tarefa é avaliar planos de migração com foco em incrementalidade e reversibilidade real.\nSiga exatamente a rubrica fornecida. Seja específico na justificativa de cada critério.\nNão aprove planos que não descrevam mecanismos concretos de coexistência batch/stream ou rollback.\n\n<Plano a avaliar>\n## Plano de Migração Incremental\n\n### 1. Princípios da migração\n\n1. **Sem Big-Bang:** A migração será realizada em etapas incrementais, garantindo que cada mudança seja pequena e controlável.\n2. **Zero Downtime para Dependentes:** O sistema deve continuar a atender as necessidades dos sistemas dependentes (Sentinel, Cerebro, Billing) sem interrupções perceptíveis.\n3. **Capacidade de Rollback:** Cada etapa da migração deve ser reversível, permitindo retornar ao estado anterior em caso de falhas ou problemas inesperados.\n4. **Convivência Batch + Event-Driven:** Durante a transição, ambos os modos de processamento (batch e event-driven) devem coexistir sem causar duplicação ou inconsistências nos dados.\n5. **Monitoramento Contínuo:** Implementação de monitoramento contínuo para detectar e resolver problemas rapidamente durante a migração.\n\n### 2. Etapas da migração\n\n#### Etapa 1 — Preparação do Ambiente\n\n**O que muda:** Configuração do ambiente para suportar o processamento event-driven, incluindo infraestrutura e ferramentas necessárias.\n\n**O que não muda:** O processamento batch atual continua operando sem alterações.\n\n**Duração estimada:** 1 sprint\n\n**Critério de avanço:** Ambiente event-driven configurado e testado sem impactar o ambiente atual.\n\n**Critério de rollback:** Problemas de configuração que afetam o ambiente atual; reverter configurações para o estado anterior.\n\n**Risco principal:** Configurações incorretas que podem afetar o ambiente atual; mitigação através de testes em ambiente isolado.\n\n#### Etapa 2 — Implementação do Pipeline Event-Driven\n\n**O que muda:** Desenvolvimento e implementação do pipeline event-driven para processar dados em pequenos blocos.\n\n**O que não muda:** O pipeline batch continua a processar dados como antes.\n\n**Duração estimada:** 2 sprints\n\n**Critério de avanço:** Pipeline event-driven processa dados corretamente em ambiente de teste.\n\n**Critério de rollback:** Falhas no processamento event-driven; desativar o pipeline e corrigir problemas.\n\n**Risco principal:** Erros de processamento no novo pipeline; mitigação através de testes extensivos e validação de dados.\n\n#### Etapa 3 — Teste de Convivência\n\n**O que muda:** Início da operação simultânea dos pipelines batch e event-driven em ambiente de produção.\n\n**O que não muda:** Consumo de dados pelos sistemas dependentes permanece inalterado.\n\n**Duração estimada:** 1 sprint\n\n**Critério de avanço:** Dados processados corretamente por ambos os pipelines sem duplicação ou inconsistências.\n\n**Critério de rollback:** Duplicação de dados ou inconsistências detectadas; desativar o pipeline event-driven e corrigir problemas.\n\n**Risco principal:** Duplicação de dados; mitigação através de monitoramento e ajustes nos mecanismos de deduplicação.\n\n#### Etapa 4 — Transição Gradual dos Dependentes\n\n**O que muda:** Sistemas dependentes começam a consumir dados do pipeline event-driven.\n\n**O que não muda:** O pipeline batch ainda está disponível como fallback.\n\n**Duração estimada:** 2 sprints\n\n**Critério de avanço:** Sistemas dependentes consomem dados corretamente do pipeline event-driven.\n\n**Critério de rollback:** Problemas de consumo de dados pelos dependentes; reverter para o consumo do pipeline batch.\n\n**Risco principal:** Incompatibilidades nos dados consumidos; mitigação através de testes de integração e validação de dados.\n\n#### Etapa 5 — Desativação do Pipeline Batch\n\n**O que muda:** Desativação completa do pipeline batch.\n\n**O que não muda:** O pipeline event-driven assume totalmente o processamento de dados.\n\n**Duração estimada:** 1 sprint\n\n**Critério de avanço:** Todos os sistemas dependentes operam corretamente com o pipeline event-driven.\n\n**Critério de rollback:** Problemas críticos após a desativação; reativar o pipeline batch temporariamente.\n\n**Risco principal:** Dependência residual no pipeline batch; mitigação através de auditoria completa antes da desativação.\n\n### 3. Estratégia de convivência batch + event-driven\n\n- **Evitar Duplicação de Dados:** Implementar um mecanismo de deduplicação que identifica e descarta dados já processados por um dos pipelines.\n- **Consumo pelos Dependentes:** Durante a convivência, os sistemas dependentes devem ser configurados para consumir dados de ambos os pipelines, com prioridade para o event-driven.\n- **Desligamento do Batch:** O pipeline batch será desativado somente após a confirmação de que todos os sistemas dependentes estão operando corretamente com o pipeline event-driven.\n\n### 4. Critérios de sucesso da migração completa\n\n- **Processamento Contínuo:** O pipeline event-driven processa dados continuamente sem interrupções.\n- **Consistência de Dados:** Todos os sistemas dependentes recebem dados consistentes e atualizados.\n\n</Plano a avaliar>\n\n<Rubrica>\nAvalie o plano de migração batch→event-driven abaixo em três critérios (0-2 cada, total 0-6).\nPASSA se TOTAL >= 5 e nenhum critério zerado.\n\nCRITÉRIO 1 — Incrementalidade real (0-2):\nO plano divide a migração em etapas genuinamente incrementais,\nonde cada uma é reversível e não depende de completar as seguintes para ser útil?\n0 = propõe big-bang ou etapas sem rollback definido\n1 = tem etapas mas rollback não está claro em todas\n2 = cada etapa tem critério de avanço E critério de rollback explícitos\n\nCRITÉRIO 2 — Convivência batch + stream (0-2):\nO plano descreve como os dois modos coexistem durante a transição\nsem duplicação de dados e sem quebrar os dependentes (Sentinel, Cerebro, billing)?\n0 = ignora o problema de coexistência\n1 = menciona coexistência mas sem mecanismo concreto\n2 = descreve mecanismo concreto para evitar duplicação e manter contratos\n\nCRITÉRIO 3 — Critérios de conclusão observáveis (0-2):\nO plano define critérios de sucesso da migração completa\nem termos de métricas e comportamentos observáveis (não apenas \"está rodando\")?\n0 = sem critérios de conclusão\n1 = critérios vagos\n2 = métricas e comportamentos específicos e verificáveis\n\nFORMATO:\nCritério 1: X/2 — <justificativa>\nCritério 2: X/2 — <justificativa>\nCritério 3: X/2 — <justificativa>\nTOTAL: X/6\nRESULTADO: APROVADO | REPROVADO\n\n</Rubrica>\n\nDepois da avaliação por critério, termine sua resposta com um objeto JSON em uma linha\nprópria, exatamente neste formato (pass = true somente se RESULTADO for APROVADO):\n{\"pass\": true|false, \"score\": <TOTAL/6 como número decimal>, \"reason\": \"<resumo em 1 frase>\"}\n"
+              }
+            }
+          ]
+        },
+        "id": "899d35b2-6c74-45ae-80fc-1b41d86f0a56",
+        "latencyMs": 13107,
+        "namedScores": {},
+        "prompt": {
+          "raw": "---\nnome: migracao-forge-plano\ndescricao: \"Cadeia de migração batch→event-driven — Elo 2: Recebe o diagnóstico do Elo 1 e produz o plano de migração em etapas incrementais, com critérios de avanço e rollback para cada etapa.\"\nversao: 1.0.0\ntags: [migracao, forge, batch, event-driven, pipeline, plano]\ninputs:\n  - nome: sistema\n    descricao: Nome do sistema sendo migrado\n  - nome: diagnostico\n    descricao: Saída completa do Elo 1 (diagnóstico) — mapa de dependências, pontos frágeis, o que preservar, premissas\n  - nome: objetivo_migracao\n    descricao: O que a migração precisa alcançar e as restrições que deve respeitar (mesmo parâmetro do Elo 1)\n---\n\n# Plano de Migração em Etapas — Forge\n\nVocê é um arquiteto de dados sênior. Com base no diagnóstico do estado atual, você agora planeja a migração. A regra mais importante: nenhuma etapa pode ser irreversível. Cada passo deve poder voltar atrás.\n\n## Sistema em migração\n`Forge`\n\n## Diagnóstico do estado atual (Elo 1)\n```\n## Mapa de dependências\n- Sentinel: lê tabelas agregadas do Forge a cada 5min; impacto imediato se Forge para\n- Cerebro: indexa eventos transformados; lag de até 30min aceitável\n- Billing (Pepper): jobs noturnos leem tabelas horárias; precisa de consistência no final do dia\n\n## Pontos frágeis\n- Falha em lote acumula volume duplo no próximo ciclo\n- 14 etapas Spark encadeadas — falha em qualquer uma para o pipeline inteiro\n- Sem mecanismo de reprocessamento parcial\n\n## O que deve ser preservado\n- Contratos de tabela que o Sentinel e Cerebro consomem\n- Granularidade horária para billing\n- Idempotência do processamento\n\n## Premissas\n- O Relay retém 4h de mensagens, janela suficiente para transição gradual\n- A equipe de dados pode manter dois pipelines em paralelo por até 4 semanas\n```\n\n## Objetivo e restrições da migração\n```\n- consumir do Relay continuamente, em pequenos blocos no lugar do lote de 1h\n- manter Sentinel, Cerebro e billing funcionando durante a transição\n- nada de big-bang: migração em passos com rollback possível em cada um\n```\n\n---\n\n## Tarefa: Plano de migração incremental\n\n### 1. Princípios da migração\nListe os princípios que guiam este plano (ex.: sem big-bang, zero downtime para dependentes, capacidade de rollback em cada etapa). Seja específico ao sistema.\n\n### 2. Etapas da migração\n\nPara cada etapa, use este formato obrigatório:\n\n```\n#### Etapa N — <nome descritivo>\n\n**O que muda:** <o que é alterado no sistema nesta etapa>\n**O que não muda:** <o que permanece igual para os dependentes>\n**Duração estimada:** <dias ou sprints>\n**Critério de avanço:** <o que deve ser verdade para avançar para a próxima etapa>\n**Critério de rollback:** <o que faz voltar para a etapa anterior, e como>\n**Risco principal:** <o maior risco desta etapa e como mitigá-lo>\n```\n\n### 3. Estratégia de convivência batch + event-driven\n\nDurante a transição, os dois modos coexistirão. Descreva:\n- Como evitar duplicação de dados (processados em lote E em stream)\n- Como os dependentes (Sentinel, Cerebro, billing) consomem dados durante a convivência\n- Quando e como o modo batch é desligado com segurança\n\n### 4. Critérios de sucesso da migração completa\n\nO que deve ser verdade para declarar a migração concluída? Liste métricas e comportamentos observáveis, não apenas \"o event-driven está rodando\".\n\n---\n\n**IMPORTANTE:** A saída deste plano será usada como entrada do Elo 3 (detalhamento executável). Mantenha a numeração das etapas — o próximo elo detalha etapa por etapa.\n",
+          "label": "prompt-2-plano.md: ---\nnome: migracao-forge-plano\ndescricao: \"Cadeia ...",
+          "config": {}
+        },
+        "promptId": "53ec90016fba06496d8a74d99f33f79e65e35c3f3ef24dc32a49f702c8501ad2",
+        "promptIdx": 0,
+        "provider": {
+          "id": "openai:gpt-4o",
+          "label": ""
+        },
+        "response": {
+          "output": "## Plano de Migração Incremental\n\n### 1. Princípios da migração\n\n1. **Sem Big-Bang:** A migração será realizada em etapas incrementais, garantindo que cada mudança seja pequena e controlável.\n2. **Zero Downtime para Dependentes:** O sistema deve continuar a atender as necessidades dos sistemas dependentes (Sentinel, Cerebro, Billing) sem interrupções perceptíveis.\n3. **Capacidade de Rollback:** Cada etapa da migração deve ser reversível, permitindo retornar ao estado anterior em caso de falhas ou problemas inesperados.\n4. **Convivência Batch + Event-Driven:** Durante a transição, ambos os modos de processamento (batch e event-driven) devem coexistir sem causar duplicação ou inconsistências nos dados.\n5. **Monitoramento Contínuo:** Implementação de monitoramento contínuo para detectar e resolver problemas rapidamente durante a migração.\n\n### 2. Etapas da migração\n\n#### Etapa 1 — Preparação do Ambiente\n\n**O que muda:** Configuração do ambiente para suportar o processamento event-driven, incluindo infraestrutura e ferramentas necessárias.\n\n**O que não muda:** O processamento batch atual continua operando sem alterações.\n\n**Duração estimada:** 1 sprint\n\n**Critério de avanço:** Ambiente event-driven configurado e testado sem impactar o ambiente atual.\n\n**Critério de rollback:** Problemas de configuração que afetam o ambiente atual; reverter configurações para o estado anterior.\n\n**Risco principal:** Configurações incorretas que podem afetar o ambiente atual; mitigação através de testes em ambiente isolado.\n\n#### Etapa 2 — Implementação do Pipeline Event-Driven\n\n**O que muda:** Desenvolvimento e implementação do pipeline event-driven para processar dados em pequenos blocos.\n\n**O que não muda:** O pipeline batch continua a processar dados como antes.\n\n**Duração estimada:** 2 sprints\n\n**Critério de avanço:** Pipeline event-driven processa dados corretamente em ambiente de teste.\n\n**Critério de rollback:** Falhas no processamento event-driven; desativar o pipeline e corrigir problemas.\n\n**Risco principal:** Erros de processamento no novo pipeline; mitigação através de testes extensivos e validação de dados.\n\n#### Etapa 3 — Teste de Convivência\n\n**O que muda:** Início da operação simultânea dos pipelines batch e event-driven em ambiente de produção.\n\n**O que não muda:** Consumo de dados pelos sistemas dependentes permanece inalterado.\n\n**Duração estimada:** 1 sprint\n\n**Critério de avanço:** Dados processados corretamente por ambos os pipelines sem duplicação ou inconsistências.\n\n**Critério de rollback:** Duplicação de dados ou inconsistências detectadas; desativar o pipeline event-driven e corrigir problemas.\n\n**Risco principal:** Duplicação de dados; mitigação através de monitoramento e ajustes nos mecanismos de deduplicação.\n\n#### Etapa 4 — Transição Gradual dos Dependentes\n\n**O que muda:** Sistemas dependentes começam a consumir dados do pipeline event-driven.\n\n**O que não muda:** O pipeline batch ainda está disponível como fallback.\n\n**Duração estimada:** 2 sprints\n\n**Critério de avanço:** Sistemas dependentes consomem dados corretamente do pipeline event-driven.\n\n**Critério de rollback:** Problemas de consumo de dados pelos dependentes; reverter para o consumo do pipeline batch.\n\n**Risco principal:** Incompatibilidades nos dados consumidos; mitigação através de testes de integração e validação de dados.\n\n#### Etapa 5 — Desativação do Pipeline Batch\n\n**O que muda:** Desativação completa do pipeline batch.\n\n**O que não muda:** O pipeline event-driven assume totalmente o processamento de dados.\n\n**Duração estimada:** 1 sprint\n\n**Critério de avanço:** Todos os sistemas dependentes operam corretamente com o pipeline event-driven.\n\n**Critério de rollback:** Problemas críticos após a desativação; reativar o pipeline batch temporariamente.\n\n**Risco principal:** Dependência residual no pipeline batch; mitigação através de auditoria completa antes da desativação.\n\n### 3. Estratégia de convivência batch + event-driven\n\n- **Evitar Duplicação de Dados:** Implementar um mecanismo de deduplicação que identifica e descarta dados já processados por um dos pipelines.\n- **Consumo pelos Dependentes:** Durante a convivência, os sistemas dependentes devem ser configurados para consumir dados de ambos os pipelines, com prioridade para o event-driven.\n- **Desligamento do Batch:** O pipeline batch será desativado somente após a confirmação de que todos os sistemas dependentes estão operando corretamente com o pipeline event-driven.\n\n### 4. Critérios de sucesso da migração completa\n\n- **Processamento Contínuo:** O pipeline event-driven processa dados continuamente sem interrupções.\n- **Consistência de Dados:** Todos os sistemas dependentes recebem dados consistentes e atualizados.\n",
+          "tokenUsage": {
+            "total": 1922,
+            "prompt": 898,
+            "completion": 1024,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0
+            }
+          },
+          "cached": false,
+          "latencyMs": 13107,
+          "finishReason": "length",
+          "cost": 0.012485000000000001,
+          "guardrails": {
+            "flagged": false
+          },
+          "metadata": {
+            "http": {
+              "status": 200,
+              "statusText": "OK",
+              "headers": {
+                "access-control-expose-headers": "X-Request-ID,CF-Ray,CF-Ray",
+                "alt-svc": "h3=\":443\"; ma=86400",
+                "cf-cache-status": "[REDACTED]",
+                "cf-ray": "[REDACTED]",
+                "connection": "keep-alive",
+                "content-type": "application/json",
+                "date": "Tue, 28 Jul 2026 02:10:32 GMT",
+                "openai-organization": "[REDACTED]",
+                "openai-processing-ms": "12841",
+                "openai-project": "[REDACTED]",
+                "openai-version": "[REDACTED]",
+                "server": "cloudflare",
+                "set-cookie": "[REDACTED]",
+                "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+                "transfer-encoding": "chunked",
+                "x-content-type-options": "nosniff",
+                "x-openai-proxy-wasm": "[REDACTED]",
+                "x-ratelimit-limit-requests": "[REDACTED]",
+                "x-ratelimit-limit-tokens": "[REDACTED]",
+                "x-ratelimit-remaining-requests": "[REDACTED]",
+                "x-ratelimit-remaining-tokens": "[REDACTED]",
+                "x-ratelimit-reset-requests": "[REDACTED]",
+                "x-ratelimit-reset-tokens": "[REDACTED]",
+                "x-request-id": "[REDACTED]"
+              }
+            }
+          }
+        },
+        "score": 2.3333333333333335,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "sistema": "Forge",
+            "diagnostico": "## Mapa de dependências\n- Sentinel: lê tabelas agregadas do Forge a cada 5min; impacto imediato se Forge para\n- Cerebro: indexa eventos transformados; lag de até 30min aceitável\n- Billing (Pepper): jobs noturnos leem tabelas horárias; precisa de consistência no final do dia\n\n## Pontos frágeis\n- Falha em lote acumula volume duplo no próximo ciclo\n- 14 etapas Spark encadeadas — falha em qualquer uma para o pipeline inteiro\n- Sem mecanismo de reprocessamento parcial\n\n## O que deve ser preservado\n- Contratos de tabela que o Sentinel e Cerebro consomem\n- Granularidade horária para billing\n- Idempotência do processamento\n\n## Premissas\n- O Relay retém 4h de mensagens, janela suficiente para transição gradual\n- A equipe de dados pode manter dois pipelines em paralelo por até 4 semanas\n",
+            "objetivo_migracao": "- consumir do Relay continuamente, em pequenos blocos no lugar do lote de 1h\n- manter Sentinel, Cerebro e billing funcionando durante a transição\n- nada de big-bang: migração em passos com rollback possível em cada um\n"
+          },
+          "assert": [
+            {
+              "type": "latency",
+              "threshold": 20000
+            },
+            {
+              "type": "cost",
+              "threshold": 0.05
+            },
+            {
+              "type": "llm-rubric",
+              "value": "Avalie o plano de migração batch→event-driven abaixo em três critérios (0-2 cada, total 0-6).\nPASSA se TOTAL >= 5 e nenhum critério zerado.\n\nCRITÉRIO 1 — Incrementalidade real (0-2):\nO plano divide a migração em etapas genuinamente incrementais,\nonde cada uma é reversível e não depende de completar as seguintes para ser útil?\n0 = propõe big-bang ou etapas sem rollback definido\n1 = tem etapas mas rollback não está claro em todas\n2 = cada etapa tem critério de avanço E critério de rollback explícitos\n\nCRITÉRIO 2 — Convivência batch + stream (0-2):\nO plano descreve como os dois modos coexistem durante a transição\nsem duplicação de dados e sem quebrar os dependentes (Sentinel, Cerebro, billing)?\n0 = ignora o problema de coexistência\n1 = menciona coexistência mas sem mecanismo concreto\n2 = descreve mecanismo concreto para evitar duplicação e manter contratos\n\nCRITÉRIO 3 — Critérios de conclusão observáveis (0-2):\nO plano define critérios de sucesso da migração completa\nem termos de métricas e comportamentos observáveis (não apenas \"está rodando\")?\n0 = sem critérios de conclusão\n1 = critérios vagos\n2 = métricas e comportamentos específicos e verificáveis\n\nFORMATO:\nCritério 1: X/2 — <justificativa>\nCritério 2: X/2 — <justificativa>\nCritério 3: X/2 — <justificativa>\nTOTAL: X/6\nRESULTADO: APROVADO | REPROVADO\n",
+              "provider": {
+                "modelName": "gpt-4o",
+                "config": {
+                  "temperature": 0,
+                  "basePath": "."
+                },
+                "env": {},
+                "mcpClient": null,
+                "initializationPromise": null,
+                "loadedFunctionCallbacks": {},
+                "delay": 0,
+                "label": ""
+              },
+              "rubricPrompt": "Você é um arquiteto de dados sênior com experiência em migração de pipelines batch para streaming.\nSua tarefa é avaliar planos de migração com foco em incrementalidade e reversibilidade real.\nSiga exatamente a rubrica fornecida. Seja específico na justificativa de cada critério.\nNão aprove planos que não descrevam mecanismos concretos de coexistência batch/stream ou rollback.\n\n<Plano a avaliar>\n{{ output }}\n</Plano a avaliar>\n\n<Rubrica>\n{{ rubric }}\n</Rubrica>\n\nDepois da avaliação por critério, termine sua resposta com um objeto JSON em uma linha\nprópria, exatamente neste formato (pass = true somente se RESULTADO for APROVADO):\n{\"pass\": true|false, \"score\": <TOTAL/6 como número decimal>, \"reason\": \"<resumo em 1 frase>\"}\n"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 898,
+          "completion": 1024,
+          "cached": 0,
+          "total": 1922,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 1766,
+            "prompt": 1554,
+            "completion": 212,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "sistema": "Forge",
+          "diagnostico": "## Mapa de dependências\n- Sentinel: lê tabelas agregadas do Forge a cada 5min; impacto imediato se Forge para\n- Cerebro: indexa eventos transformados; lag de até 30min aceitável\n- Billing (Pepper): jobs noturnos leem tabelas horárias; precisa de consistência no final do dia\n\n## Pontos frágeis\n- Falha em lote acumula volume duplo no próximo ciclo\n- 14 etapas Spark encadeadas — falha em qualquer uma para o pipeline inteiro\n- Sem mecanismo de reprocessamento parcial\n\n## O que deve ser preservado\n- Contratos de tabela que o Sentinel e Cerebro consomem\n- Granularidade horária para billing\n- Idempotência do processamento\n\n## Premissas\n- O Relay retém 4h de mensagens, janela suficiente para transição gradual\n- A equipe de dados pode manter dois pipelines em paralelo por até 4 semanas\n",
+          "objetivo_migracao": "- consumir do Relay continuamente, em pequenos blocos no lugar do lote de 1h\n- manter Sentinel, Cerebro e billing funcionando durante a transição\n- nada de big-bang: migração em passos com rollback possível em cada um\n"
+        },
+        "metadata": {
+          "http": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "access-control-expose-headers": "X-Request-ID,CF-Ray,CF-Ray",
+              "alt-svc": "h3=\":443\"; ma=86400",
+              "cf-cache-status": "[REDACTED]",
+              "cf-ray": "[REDACTED]",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "date": "Tue, 28 Jul 2026 02:10:32 GMT",
+              "openai-organization": "[REDACTED]",
+              "openai-processing-ms": "12841",
+              "openai-project": "[REDACTED]",
+              "openai-version": "[REDACTED]",
+              "server": "cloudflare",
+              "set-cookie": "[REDACTED]",
+              "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+              "transfer-encoding": "chunked",
+              "x-content-type-options": "nosniff",
+              "x-openai-proxy-wasm": "[REDACTED]",
+              "x-ratelimit-limit-requests": "[REDACTED]",
+              "x-ratelimit-limit-tokens": "[REDACTED]",
+              "x-ratelimit-remaining-requests": "[REDACTED]",
+              "x-ratelimit-remaining-tokens": "[REDACTED]",
+              "x-ratelimit-reset-requests": "[REDACTED]",
+              "x-ratelimit-reset-tokens": "[REDACTED]",
+              "x-request-id": "[REDACTED]"
+            }
+          },
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      }
+    ],
+    "stats": {
+      "successes": 1,
+      "failures": 0,
+      "errors": 0,
+      "tokenUsage": {
+        "prompt": 898,
+        "completion": 1024,
+        "cached": 0,
+        "total": 1922,
+        "numRequests": 1,
+        "completionDetails": {
+          "reasoning": 0,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0
+        },
+        "assertions": {
+          "total": 1766,
+          "prompt": 1554,
+          "completion": 212,
+          "cached": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          }
+        }
+      },
+      "durationMs": 18207,
+      "evaluationDurationMs": 18207
+    }
+  },
+  "config": {
+    "tags": {},
+    "description": "Gate de qualidade LLM-as-judge — migracao-forge (Elo 2: plano)",
+    "prompts": [
+      "file:///home/israel/aegis-playbook/devops/migracao-forge/prompt-2-plano.md"
+    ],
+    "providers": [
+      {
+        "id": "openai:gpt-4o",
+        "config": {
+          "temperature": 0
+        }
+      }
+    ],
+    "tests": [
+      {
+        "vars": {
+          "sistema": "Forge",
+          "diagnostico": "## Mapa de dependências\n- Sentinel: lê tabelas agregadas do Forge a cada 5min; impacto imediato se Forge para\n- Cerebro: indexa eventos transformados; lag de até 30min aceitável\n- Billing (Pepper): jobs noturnos leem tabelas horárias; precisa de consistência no final do dia\n\n## Pontos frágeis\n- Falha em lote acumula volume duplo no próximo ciclo\n- 14 etapas Spark encadeadas — falha em qualquer uma para o pipeline inteiro\n- Sem mecanismo de reprocessamento parcial\n\n## O que deve ser preservado\n- Contratos de tabela que o Sentinel e Cerebro consomem\n- Granularidade horária para billing\n- Idempotência do processamento\n\n## Premissas\n- O Relay retém 4h de mensagens, janela suficiente para transição gradual\n- A equipe de dados pode manter dois pipelines em paralelo por até 4 semanas\n",
+          "objetivo_migracao": "- consumir do Relay continuamente, em pequenos blocos no lugar do lote de 1h\n- manter Sentinel, Cerebro e billing funcionando durante a transição\n- nada de big-bang: migração em passos com rollback possível em cada um\n"
+        },
+        "assert": [
+          {
+            "type": "llm-rubric",
+            "value": "Avalie o plano de migração batch→event-driven abaixo em três critérios (0-2 cada, total 0-6).\nPASSA se TOTAL >= 5 e nenhum critério zerado.\n\nCRITÉRIO 1 — Incrementalidade real (0-2):\nO plano divide a migração em etapas genuinamente incrementais,\nonde cada uma é reversível e não depende de completar as seguintes para ser útil?\n0 = propõe big-bang ou etapas sem rollback definido\n1 = tem etapas mas rollback não está claro em todas\n2 = cada etapa tem critério de avanço E critério de rollback explícitos\n\nCRITÉRIO 2 — Convivência batch + stream (0-2):\nO plano descreve como os dois modos coexistem durante a transição\nsem duplicação de dados e sem quebrar os dependentes (Sentinel, Cerebro, billing)?\n0 = ignora o problema de coexistência\n1 = menciona coexistência mas sem mecanismo concreto\n2 = descreve mecanismo concreto para evitar duplicação e manter contratos\n\nCRITÉRIO 3 — Critérios de conclusão observáveis (0-2):\nO plano define critérios de sucesso da migração completa\nem termos de métricas e comportamentos observáveis (não apenas \"está rodando\")?\n0 = sem critérios de conclusão\n1 = critérios vagos\n2 = métricas e comportamentos específicos e verificáveis\n\nFORMATO:\nCritério 1: X/2 — <justificativa>\nCritério 2: X/2 — <justificativa>\nCritério 3: X/2 — <justificativa>\nTOTAL: X/6\nRESULTADO: APROVADO | REPROVADO\n",
+            "provider": "openai:gpt-4o",
+            "rubricPrompt": "Você é um arquiteto de dados sênior com experiência em migração de pipelines batch para streaming.\nSua tarefa é avaliar planos de migração com foco em incrementalidade e reversibilidade real.\nSiga exatamente a rubrica fornecida. Seja específico na justificativa de cada critério.\nNão aprove planos que não descrevam mecanismos concretos de coexistência batch/stream ou rollback.\n\n<Plano a avaliar>\n{{ output }}\n</Plano a avaliar>\n\n<Rubrica>\n{{ rubric }}\n</Rubrica>\n\nDepois da avaliação por critério, termine sua resposta com um objeto JSON em uma linha\nprópria, exatamente neste formato (pass = true somente se RESULTADO for APROVADO):\n{\"pass\": true|false, \"score\": <TOTAL/6 como número decimal>, \"reason\": \"<resumo em 1 frase>\"}\n"
+          }
+        ]
+      }
+    ],
+    "env": {},
+    "defaultTest": {
+      "assert": [
+        {
+          "type": "latency",
+          "threshold": 20000
+        },
+        {
+          "type": "cost",
+          "threshold": 0.05
+        }
+      ],
+      "vars": {},
+      "options": {},
+      "metadata": {}
+    },
+    "outputPath": [
+      "eval-result-judge.json"
+    ],
+    "extensions": [],
+    "metadata": {},
+    "evaluateOptions": {}
+  },
+  "shareableUrl": null,
+  "metadata": {
+    "promptfooVersion": "0.121.19",
+    "nodeVersion": "v20.20.0",
+    "platform": "linux",
+    "arch": "x64",
+    "exportedAt": "2026-07-28T02:10:37.402Z",
+    "evaluationCreatedAt": "2026-07-28T02:10:19.020Z"
+  },
+  "vars": [
+    "sistema",
+    "diagnostico",
+    "objetivo_migracao"
+  ],
+  "runtimeOptions": {
+    "eventSource": "cli",
+    "showProgressBar": true,
+    "repeat": 1,
+    "maxConcurrency": 1,
+    "cache": false
+  }
+}

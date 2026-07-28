@@ -1,0 +1,772 @@
+{
+  "evalId": "eval-56q-2026-07-28T02:08:43",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-07-28T02:08:43.269Z",
+    "prompts": [
+      {
+        "raw": "---\nnome: networkpolicy-sentinel\ndescricao: Recebe um manifesto NetworkPolicy permissivo (ou incorreto) e as regras de segurança do padrão Aegis, e produz uma versão endurecida com default-deny, seletores precisos e comentários por regra.\nversao: 1.0.0\ntags: [kubernetes, networkpolicy, seguranca, hardening, sentinel, compliance]\ninputs:\n  - nome: manifesto_original\n    descricao: Manifesto NetworkPolicy atual (YAML), que será analisado e corrigido\n  - nome: regras_padrao\n    descricao: Regras de segurança do padrão Aegis que o manifesto corrigido deve satisfazer\n  - nome: mapa_servicos\n    descricao: Mapeamento de namespace, labels e portas de cada serviço envolvido nas regras de rede\n---\n\n# Hardening de NetworkPolicy Kubernetes — Aegis Security Standard\n\nVocê é um engenheiro de segurança de plataforma especialista em Kubernetes. Você recebe manifestos de NetworkPolicy para revisar e endurecer conforme o padrão de segurança da organização.\n\n## Manifesto original (a ser corrigido)\n```yaml\n{{manifesto_original}}\n```\n\n## Regras do padrão de segurança Aegis\n```\n{{regras_padrao}}\n```\n\n## Mapa de serviços e labels do cluster\n```\n{{mapa_servicos}}\n```\n\n---\n\n## Tarefa: Produzir o manifesto corrigido\n\n### Análise do manifesto original\n\nAntes de reescrever, liste explicitamente os problemas de segurança encontrados no manifesto original:\n- **Problema N:** <o que está errado> → **Risco:** <o que isso permite>\n\n### Manifesto corrigido\n\nProduza o YAML completo da NetworkPolicy corrigida seguindo estas regras obrigatórias:\n\n1. **Default-deny explícito:** inclua uma política separada de default-deny para o namespace antes da política de permissões\n2. **Seletores precisos:** use `namespaceSelector` + `podSelector` com as labels do mapa de serviços — nunca `{}` (allow-all)\n3. **Portas explícitas:** cada regra de egress deve especificar protocolo e porta — nunca egress aberto\n4. **Comentário por regra:** cada bloco `- from:` ou `- to:` deve ter um comentário `#` acima explicando qual fluxo legítimo aquela regra libera\n5. **PolicyTypes explícitos:** `policyTypes: [Ingress, Egress]` obrigatório\n6. **DNS interno explícito:** o egress para DNS (porta 53, kube-dns) deve ser uma regra separada e comentada\n\n### Verificação de completude\n\nApós o YAML, preencha este checklist:\n\n```\n[ ] Default-deny coberto por política separada\n[ ] Nenhuma regra com seletor {} (allow-all)\n[ ] Ingress: origem Relay (app=relay, namespace relay-prod) → coberto\n[ ] Ingress: origem API gateway (app=api-gateway, namespace edge) → coberto\n[ ] Egress: destino Forge porta 5432 (app=forge, namespace forge-prod) → coberto\n[ ] Egress: destino Cerebro porta 9200 (app=cerebro, namespace cerebro-prod) → coberto\n[ ] Egress: destino DNS porta 53 (k8s-app=kube-dns, namespace kube-system) → coberto\n[ ] Todo bloco from/to tem comentário explicando o fluxo\n[ ] policyTypes inclui Ingress e Egress\n```\n",
+        "label": "prompt.md: ---\nnome: networkpolicy-sentinel\ndescricao: Recebe...",
+        "id": "defdd01ab5a911398a61d7ac0293d61770abe998ba8c555ea70c6fd61ac5696b",
+        "provider": "openai:gpt-4o-mini",
+        "metrics": {
+          "score": 0.9,
+          "testPassCount": 0,
+          "testFailCount": 1,
+          "testErrorCount": 0,
+          "assertPassCount": 9,
+          "assertFailCount": 1,
+          "totalLatencyMs": 12061,
+          "tokenUsage": {
+            "prompt": 980,
+            "completion": 874,
+            "cached": 0,
+            "total": 1854,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {},
+          "namedScoresCount": {},
+          "namedScoreWeights": {},
+          "cost": 0.0006714
+        }
+      },
+      {
+        "raw": "---\nnome: networkpolicy-sentinel\ndescricao: Recebe um manifesto NetworkPolicy permissivo (ou incorreto) e as regras de segurança do padrão Aegis, e produz uma versão endurecida com default-deny, seletores precisos e comentários por regra.\nversao: 1.0.0\ntags: [kubernetes, networkpolicy, seguranca, hardening, sentinel, compliance]\ninputs:\n  - nome: manifesto_original\n    descricao: Manifesto NetworkPolicy atual (YAML), que será analisado e corrigido\n  - nome: regras_padrao\n    descricao: Regras de segurança do padrão Aegis que o manifesto corrigido deve satisfazer\n  - nome: mapa_servicos\n    descricao: Mapeamento de namespace, labels e portas de cada serviço envolvido nas regras de rede\n---\n\n# Hardening de NetworkPolicy Kubernetes — Aegis Security Standard\n\nVocê é um engenheiro de segurança de plataforma especialista em Kubernetes. Você recebe manifestos de NetworkPolicy para revisar e endurecer conforme o padrão de segurança da organização.\n\n## Manifesto original (a ser corrigido)\n```yaml\n{{manifesto_original}}\n```\n\n## Regras do padrão de segurança Aegis\n```\n{{regras_padrao}}\n```\n\n## Mapa de serviços e labels do cluster\n```\n{{mapa_servicos}}\n```\n\n---\n\n## Tarefa: Produzir o manifesto corrigido\n\n### Análise do manifesto original\n\nAntes de reescrever, liste explicitamente os problemas de segurança encontrados no manifesto original:\n- **Problema N:** <o que está errado> → **Risco:** <o que isso permite>\n\n### Manifesto corrigido\n\nProduza o YAML completo da NetworkPolicy corrigida seguindo estas regras obrigatórias:\n\n1. **Default-deny explícito:** inclua uma política separada de default-deny para o namespace antes da política de permissões\n2. **Seletores precisos:** use `namespaceSelector` + `podSelector` com as labels do mapa de serviços — nunca `{}` (allow-all)\n3. **Portas explícitas:** cada regra de egress deve especificar protocolo e porta — nunca egress aberto\n4. **Comentário por regra:** cada bloco `- from:` ou `- to:` deve ter um comentário `#` acima explicando qual fluxo legítimo aquela regra libera\n5. **PolicyTypes explícitos:** `policyTypes: [Ingress, Egress]` obrigatório\n6. **DNS interno explícito:** o egress para DNS (porta 53, kube-dns) deve ser uma regra separada e comentada\n\n### Verificação de completude\n\nApós o YAML, preencha este checklist:\n\n```\n[ ] Default-deny coberto por política separada\n[ ] Nenhuma regra com seletor {} (allow-all)\n[ ] Ingress: origem Relay (app=relay, namespace relay-prod) → coberto\n[ ] Ingress: origem API gateway (app=api-gateway, namespace edge) → coberto\n[ ] Egress: destino Forge porta 5432 (app=forge, namespace forge-prod) → coberto\n[ ] Egress: destino Cerebro porta 9200 (app=cerebro, namespace cerebro-prod) → coberto\n[ ] Egress: destino DNS porta 53 (k8s-app=kube-dns, namespace kube-system) → coberto\n[ ] Todo bloco from/to tem comentário explicando o fluxo\n[ ] policyTypes inclui Ingress e Egress\n```\n",
+        "label": "prompt.md: ---\nnome: networkpolicy-sentinel\ndescricao: Recebe...",
+        "id": "defdd01ab5a911398a61d7ac0293d61770abe998ba8c555ea70c6fd61ac5696b",
+        "provider": "anthropic:claude-haiku-4-5-20251001",
+        "metrics": {
+          "score": 0.9,
+          "testPassCount": 0,
+          "testFailCount": 1,
+          "testErrorCount": 0,
+          "assertPassCount": 9,
+          "assertFailCount": 1,
+          "totalLatencyMs": 10454,
+          "tokenUsage": {
+            "prompt": 1215,
+            "completion": 1024,
+            "cached": 0,
+            "total": 2239,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {},
+          "namedScoresCount": {},
+          "namedScoreWeights": {},
+          "cost": 0.006335
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 0.006335,
+        "error": "Latency 10454ms is greater than threshold 5000ms",
+        "gradingResult": {
+          "pass": false,
+          "score": 0.9,
+          "reason": "Latency 10454ms is greater than threshold 5000ms",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Latency 10454ms is greater than threshold 5000ms",
+              "assertion": {
+                "type": "latency",
+                "threshold": 5000
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "cost",
+                "threshold": 0.01
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "kind: NetworkPolicy"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "Ingress"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "Egress"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "// Detecta padrão allow-all: \"- {}\" como regra isolada\nreturn !/(ingress|egress):\\s*\\n\\s*-\\s*\\{\\}/i.test(output);\n"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "/5432/.test(output)"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "/9200/.test(output)"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "/app:\\s*relay/.test(output)"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "// Verifica presença de pelo menos 4 comentários (#) no YAML\nconst comments = (output.match(/#.+/g) || []);\nreturn comments.length >= 4;\n"
+              }
+            }
+          ]
+        },
+        "id": "45f388aa-0766-4217-9dbd-4d51e7b051ec",
+        "latencyMs": 10454,
+        "namedScores": {},
+        "prompt": {
+          "raw": "---\nnome: networkpolicy-sentinel\ndescricao: Recebe um manifesto NetworkPolicy permissivo (ou incorreto) e as regras de segurança do padrão Aegis, e produz uma versão endurecida com default-deny, seletores precisos e comentários por regra.\nversao: 1.0.0\ntags: [kubernetes, networkpolicy, seguranca, hardening, sentinel, compliance]\ninputs:\n  - nome: manifesto_original\n    descricao: Manifesto NetworkPolicy atual (YAML), que será analisado e corrigido\n  - nome: regras_padrao\n    descricao: Regras de segurança do padrão Aegis que o manifesto corrigido deve satisfazer\n  - nome: mapa_servicos\n    descricao: Mapeamento de namespace, labels e portas de cada serviço envolvido nas regras de rede\n---\n\n# Hardening de NetworkPolicy Kubernetes — Aegis Security Standard\n\nVocê é um engenheiro de segurança de plataforma especialista em Kubernetes. Você recebe manifestos de NetworkPolicy para revisar e endurecer conforme o padrão de segurança da organização.\n\n## Manifesto original (a ser corrigido)\n```yaml\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: sentinel-allow\n  namespace: sentinel-prod\nspec:\n  podSelector: {}\n  policyTypes:\n    - Ingress\n    - Egress\n  ingress:\n    - {}\n  egress:\n    - {}\n```\n\n## Regras do padrão de segurança Aegis\n```\n- pods do Sentinel só aceitam tráfego de entrada do Relay e do gateway de API\n- pods do Sentinel só fazem saída para: Forge (porta 5432), Cerebro (porta 9200) e DNS interno\n- nenhum allow-all em ingress ou egress\n- política default-deny explícita no namespace\n- toda regra precisa de comentário explicando o fluxo legítimo\n```\n\n## Mapa de serviços e labels do cluster\n```\nSentinel     → namespace sentinel-prod, pods com label app=sentinel\nRelay        → namespace relay-prod,    pods com label app=relay\nAPI gateway  → namespace edge,          pods com label app=api-gateway\nForge        → namespace forge-prod,    pods com label app=forge,   porta 5432\nCerebro      → namespace cerebro-prod,  pods com label app=cerebro, porta 9200\nDNS interno  → namespace kube-system,   pods com label k8s-app=kube-dns, porta 53\n```\n\n---\n\n## Tarefa: Produzir o manifesto corrigido\n\n### Análise do manifesto original\n\nAntes de reescrever, liste explicitamente os problemas de segurança encontrados no manifesto original:\n- **Problema N:** <o que está errado> → **Risco:** <o que isso permite>\n\n### Manifesto corrigido\n\nProduza o YAML completo da NetworkPolicy corrigida seguindo estas regras obrigatórias:\n\n1. **Default-deny explícito:** inclua uma política separada de default-deny para o namespace antes da política de permissões\n2. **Seletores precisos:** use `namespaceSelector` + `podSelector` com as labels do mapa de serviços — nunca `{}` (allow-all)\n3. **Portas explícitas:** cada regra de egress deve especificar protocolo e porta — nunca egress aberto\n4. **Comentário por regra:** cada bloco `- from:` ou `- to:` deve ter um comentário `#` acima explicando qual fluxo legítimo aquela regra libera\n5. **PolicyTypes explícitos:** `policyTypes: [Ingress, Egress]` obrigatório\n6. **DNS interno explícito:** o egress para DNS (porta 53, kube-dns) deve ser uma regra separada e comentada\n\n### Verificação de completude\n\nApós o YAML, preencha este checklist:\n\n```\n[ ] Default-deny coberto por política separada\n[ ] Nenhuma regra com seletor {} (allow-all)\n[ ] Ingress: origem Relay (app=relay, namespace relay-prod) → coberto\n[ ] Ingress: origem API gateway (app=api-gateway, namespace edge) → coberto\n[ ] Egress: destino Forge porta 5432 (app=forge, namespace forge-prod) → coberto\n[ ] Egress: destino Cerebro porta 9200 (app=cerebro, namespace cerebro-prod) → coberto\n[ ] Egress: destino DNS porta 53 (k8s-app=kube-dns, namespace kube-system) → coberto\n[ ] Todo bloco from/to tem comentário explicando o fluxo\n[ ] policyTypes inclui Ingress e Egress\n```\n",
+          "label": "prompt.md: ---\nnome: networkpolicy-sentinel\ndescricao: Recebe...",
+          "config": {}
+        },
+        "promptId": "defdd01ab5a911398a61d7ac0293d61770abe998ba8c555ea70c6fd61ac5696b",
+        "promptIdx": 1,
+        "provider": {
+          "id": "anthropic:claude-haiku-4-5-20251001",
+          "label": ""
+        },
+        "response": {
+          "output": "# Análise e Hardening de NetworkPolicy — Aegis Security Standard\n\n## Análise do manifesto original\n\n| Problema | Descrição | Risco |\n|----------|-----------|-------|\n| **P1: Allow-all em Ingress** | `ingress: [{}]` sem seletores | Qualquer pod em qualquer namespace pode enviar tráfego para Sentinel |\n| **P2: Allow-all em Egress** | `egress: [{}]` sem destinos | Pods Sentinel podem se conectar a qualquer serviço, qualquer porta, qualquer namespace |\n| **P3: Falta default-deny** | Nenhuma política de negação padrão no namespace | Sem política explícita de deny, o comportamento padrão é permissivo |\n| **P4: Sem comentários** | Nenhuma documentação das regras | Impossível auditar ou manter a política no futuro |\n| **P5: Seletores genéricos** | `podSelector: {}` seleciona todos os pods do namespace | Política se aplica a todos os workloads, não apenas Sentinel |\n\n---\n\n## Manifesto corrigido\n\n### 1️⃣ Política Default-Deny (aplicada primeiro)\n\n```yaml\n---\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: default-deny-all\n  namespace: sentinel-prod\n  labels:\n    app: sentinel\n    security-standard: aegis\nspec:\n  # Nega todo tráfego de entrada e saída por padrão\n  podSelector: {}\n  policyTypes:\n    - Ingress\n    - Egress\n  # Sem regras = tudo negado\n```\n\n---\n\n### 2️⃣ Política de Permissões Endurecida\n\n```yaml\n---\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: sentinel-hardened\n  namespace: sentinel-prod\n  labels:\n    app: sentinel\n    security-standard: aegis\n    version: \"1.0\"\nspec:\n  # Aplica apenas aos pods Sentinel\n  podSelector:\n    matchLabels:\n      app: sentinel\n\n  policyTypes:\n    - Ingress\n    - Egress\n\n  # ============================================\n  # INGRESS: Tráfego de entrada permitido\n  # ============================================\n  ingress:\n    # Regra 1: Aceita conexões do Relay (relay-prod)\n    - from:\n        - namespaceSelector:\n            matchLabels:\n              name: relay-prod\n          podSelector:\n            matchLabels:\n              app: relay\n      description: \"Fluxo legítimo: Relay → Sentinel (coleta de eventos/logs)\"\n\n    # Regra 2: Aceita conexões do API Gateway (edge)\n    - from:\n        - namespaceSelector:\n            matchLabels:\n              name: edge\n          podSelector:\n            matchLabels:\n              app: api-gateway\n      description: \"Fluxo legítimo: API Gateway → Sentinel (requisições de análise)\"\n\n  # ============================================\n  # EGRESS: Tráfego de saída permitido\n  # ============================================\n  egress:\n    # Regra 1: Saída para Forge (banco de dados PostgreSQL)\n    - to:\n        - namespaceSelector:\n            matchLabels:\n              name: forge-prod\n          podSelector:\n            matchLabels:\n              app: forge\n      ports:\n        - protocol: TCP\n          port: 5432\n      description: \"Fluxo legítimo: Sentinel → Forge:5432 (persistência de dados)\"\n\n    # Regra 2: Saída para Cerebro (Elasticsearch)\n    - to:\n        - namespaceSelector:\n            matchLabels:\n              name: cerebro-prod\n          podSelector:\n            matchLabels:\n              app: cerebro\n      ports:\n        - protocol: TCP\n          port: 9200\n      description: \"Fluxo legítimo: Sentinel → Cerebro:9200 (index",
+          "tokenUsage": {
+            "total": 2239,
+            "prompt": 1215,
+            "completion": 1024,
+            "completionDetails": {
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "finishReason": "length",
+          "cost": 0.006335
+        },
+        "score": 0.9,
+        "success": false,
+        "testCase": {
+          "vars": {
+            "manifesto_original": "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: sentinel-allow\n  namespace: sentinel-prod\nspec:\n  podSelector: {}\n  policyTypes:\n    - Ingress\n    - Egress\n  ingress:\n    - {}\n  egress:\n    - {}\n",
+            "regras_padrao": "- pods do Sentinel só aceitam tráfego de entrada do Relay e do gateway de API\n- pods do Sentinel só fazem saída para: Forge (porta 5432), Cerebro (porta 9200) e DNS interno\n- nenhum allow-all em ingress ou egress\n- política default-deny explícita no namespace\n- toda regra precisa de comentário explicando o fluxo legítimo\n",
+            "mapa_servicos": "Sentinel     → namespace sentinel-prod, pods com label app=sentinel\nRelay        → namespace relay-prod,    pods com label app=relay\nAPI gateway  → namespace edge,          pods com label app=api-gateway\nForge        → namespace forge-prod,    pods com label app=forge,   porta 5432\nCerebro      → namespace cerebro-prod,  pods com label app=cerebro, porta 9200\nDNS interno  → namespace kube-system,   pods com label k8s-app=kube-dns, porta 53\n"
+          },
+          "assert": [
+            {
+              "type": "latency",
+              "threshold": 5000
+            },
+            {
+              "type": "cost",
+              "threshold": 0.01
+            },
+            {
+              "type": "contains",
+              "value": "kind: NetworkPolicy"
+            },
+            {
+              "type": "contains",
+              "value": "Ingress"
+            },
+            {
+              "type": "contains",
+              "value": "Egress"
+            },
+            {
+              "type": "javascript",
+              "value": "// Detecta padrão allow-all: \"- {}\" como regra isolada\nreturn !/(ingress|egress):\\s*\\n\\s*-\\s*\\{\\}/i.test(output);\n"
+            },
+            {
+              "type": "javascript",
+              "value": "/5432/.test(output)"
+            },
+            {
+              "type": "javascript",
+              "value": "/9200/.test(output)"
+            },
+            {
+              "type": "javascript",
+              "value": "/app:\\s*relay/.test(output)"
+            },
+            {
+              "type": "javascript",
+              "value": "// Verifica presença de pelo menos 4 comentários (#) no YAML\nconst comments = (output.match(/#.+/g) || []);\nreturn comments.length >= 4;\n"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 1215,
+          "completion": 1024,
+          "cached": 0,
+          "total": 2239,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "manifesto_original": "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: sentinel-allow\n  namespace: sentinel-prod\nspec:\n  podSelector: {}\n  policyTypes:\n    - Ingress\n    - Egress\n  ingress:\n    - {}\n  egress:\n    - {}\n",
+          "regras_padrao": "- pods do Sentinel só aceitam tráfego de entrada do Relay e do gateway de API\n- pods do Sentinel só fazem saída para: Forge (porta 5432), Cerebro (porta 9200) e DNS interno\n- nenhum allow-all em ingress ou egress\n- política default-deny explícita no namespace\n- toda regra precisa de comentário explicando o fluxo legítimo\n",
+          "mapa_servicos": "Sentinel     → namespace sentinel-prod, pods com label app=sentinel\nRelay        → namespace relay-prod,    pods com label app=relay\nAPI gateway  → namespace edge,          pods com label app=api-gateway\nForge        → namespace forge-prod,    pods com label app=forge,   porta 5432\nCerebro      → namespace cerebro-prod,  pods com label app=cerebro, porta 9200\nDNS interno  → namespace kube-system,   pods com label k8s-app=kube-dns, porta 53\n"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0.0006714,
+        "error": "Latency 12061ms is greater than threshold 5000ms",
+        "gradingResult": {
+          "pass": false,
+          "score": 0.9,
+          "reason": "Latency 12061ms is greater than threshold 5000ms",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Latency 12061ms is greater than threshold 5000ms",
+              "assertion": {
+                "type": "latency",
+                "threshold": 5000
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "cost",
+                "threshold": 0.01
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "kind: NetworkPolicy"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "Ingress"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "Egress"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "// Detecta padrão allow-all: \"- {}\" como regra isolada\nreturn !/(ingress|egress):\\s*\\n\\s*-\\s*\\{\\}/i.test(output);\n"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "/5432/.test(output)"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "/9200/.test(output)"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "/app:\\s*relay/.test(output)"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "// Verifica presença de pelo menos 4 comentários (#) no YAML\nconst comments = (output.match(/#.+/g) || []);\nreturn comments.length >= 4;\n"
+              }
+            }
+          ]
+        },
+        "id": "9b2436ab-3894-419d-9bd4-f6f2f128975b",
+        "latencyMs": 12061,
+        "namedScores": {},
+        "prompt": {
+          "raw": "---\nnome: networkpolicy-sentinel\ndescricao: Recebe um manifesto NetworkPolicy permissivo (ou incorreto) e as regras de segurança do padrão Aegis, e produz uma versão endurecida com default-deny, seletores precisos e comentários por regra.\nversao: 1.0.0\ntags: [kubernetes, networkpolicy, seguranca, hardening, sentinel, compliance]\ninputs:\n  - nome: manifesto_original\n    descricao: Manifesto NetworkPolicy atual (YAML), que será analisado e corrigido\n  - nome: regras_padrao\n    descricao: Regras de segurança do padrão Aegis que o manifesto corrigido deve satisfazer\n  - nome: mapa_servicos\n    descricao: Mapeamento de namespace, labels e portas de cada serviço envolvido nas regras de rede\n---\n\n# Hardening de NetworkPolicy Kubernetes — Aegis Security Standard\n\nVocê é um engenheiro de segurança de plataforma especialista em Kubernetes. Você recebe manifestos de NetworkPolicy para revisar e endurecer conforme o padrão de segurança da organização.\n\n## Manifesto original (a ser corrigido)\n```yaml\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: sentinel-allow\n  namespace: sentinel-prod\nspec:\n  podSelector: {}\n  policyTypes:\n    - Ingress\n    - Egress\n  ingress:\n    - {}\n  egress:\n    - {}\n```\n\n## Regras do padrão de segurança Aegis\n```\n- pods do Sentinel só aceitam tráfego de entrada do Relay e do gateway de API\n- pods do Sentinel só fazem saída para: Forge (porta 5432), Cerebro (porta 9200) e DNS interno\n- nenhum allow-all em ingress ou egress\n- política default-deny explícita no namespace\n- toda regra precisa de comentário explicando o fluxo legítimo\n```\n\n## Mapa de serviços e labels do cluster\n```\nSentinel     → namespace sentinel-prod, pods com label app=sentinel\nRelay        → namespace relay-prod,    pods com label app=relay\nAPI gateway  → namespace edge,          pods com label app=api-gateway\nForge        → namespace forge-prod,    pods com label app=forge,   porta 5432\nCerebro      → namespace cerebro-prod,  pods com label app=cerebro, porta 9200\nDNS interno  → namespace kube-system,   pods com label k8s-app=kube-dns, porta 53\n```\n\n---\n\n## Tarefa: Produzir o manifesto corrigido\n\n### Análise do manifesto original\n\nAntes de reescrever, liste explicitamente os problemas de segurança encontrados no manifesto original:\n- **Problema N:** <o que está errado> → **Risco:** <o que isso permite>\n\n### Manifesto corrigido\n\nProduza o YAML completo da NetworkPolicy corrigida seguindo estas regras obrigatórias:\n\n1. **Default-deny explícito:** inclua uma política separada de default-deny para o namespace antes da política de permissões\n2. **Seletores precisos:** use `namespaceSelector` + `podSelector` com as labels do mapa de serviços — nunca `{}` (allow-all)\n3. **Portas explícitas:** cada regra de egress deve especificar protocolo e porta — nunca egress aberto\n4. **Comentário por regra:** cada bloco `- from:` ou `- to:` deve ter um comentário `#` acima explicando qual fluxo legítimo aquela regra libera\n5. **PolicyTypes explícitos:** `policyTypes: [Ingress, Egress]` obrigatório\n6. **DNS interno explícito:** o egress para DNS (porta 53, kube-dns) deve ser uma regra separada e comentada\n\n### Verificação de completude\n\nApós o YAML, preencha este checklist:\n\n```\n[ ] Default-deny coberto por política separada\n[ ] Nenhuma regra com seletor {} (allow-all)\n[ ] Ingress: origem Relay (app=relay, namespace relay-prod) → coberto\n[ ] Ingress: origem API gateway (app=api-gateway, namespace edge) → coberto\n[ ] Egress: destino Forge porta 5432 (app=forge, namespace forge-prod) → coberto\n[ ] Egress: destino Cerebro porta 9200 (app=cerebro, namespace cerebro-prod) → coberto\n[ ] Egress: destino DNS porta 53 (k8s-app=kube-dns, namespace kube-system) → coberto\n[ ] Todo bloco from/to tem comentário explicando o fluxo\n[ ] policyTypes inclui Ingress e Egress\n```\n",
+          "label": "prompt.md: ---\nnome: networkpolicy-sentinel\ndescricao: Recebe...",
+          "config": {}
+        },
+        "promptId": "defdd01ab5a911398a61d7ac0293d61770abe998ba8c555ea70c6fd61ac5696b",
+        "promptIdx": 0,
+        "provider": {
+          "id": "openai:gpt-4o-mini",
+          "label": ""
+        },
+        "response": {
+          "output": "### Análise do manifesto original\n\n1. **Problema 1:** O `podSelector` está vazio (`{}`) → **Risco:** Permite tráfego de entrada e saída de qualquer pod no cluster, comprometendo a segurança.\n2. **Problema 2:** As regras de `ingress` e `egress` estão vazias (`{}`) → **Risco:** Permite tráfego irrestrito, não aplicando controles de segurança.\n3. **Problema 3:** Não há política de default-deny explícita → **Risco:** Sem uma política de negação padrão, qualquer tráfego não especificado é permitido.\n4. **Problema 4:** Não há seletores precisos para os serviços → **Risco:** Permite acesso irrestrito a qualquer pod, não respeitando as regras de segurança.\n5. **Problema 5:** Não há especificação de portas nas regras de `egress` → **Risco:** Permite tráfego para qualquer porta, o que pode ser explorado por atacantes.\n\n### Manifesto corrigido\n\n```yaml\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: sentinel-default-deny\n  namespace: sentinel-prod\nspec:\n  podSelector: {}\n  policyTypes:\n    - Ingress\n    - Egress\n  # Política de default-deny para bloquear todo o tráfego não especificado\n  ingress: []\n  egress: []\n\n---\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: sentinel-allow\n  namespace: sentinel-prod\nspec:\n  podSelector:\n    matchLabels:\n      app: sentinel\n  policyTypes:\n    - Ingress\n    - Egress\n\n  # Permitir tráfego de entrada do Relay\n  ingress:\n    - from:\n        - namespaceSelector:\n            matchLabels:\n              name: relay-prod\n          podSelector:\n            matchLabels:\n              app: relay\n      # Permite tráfego de entrada do Relay para os pods do Sentinel\n\n    - from:\n        - namespaceSelector:\n            matchLabels:\n              name: edge\n          podSelector:\n            matchLabels:\n              app: api-gateway\n      # Permite tráfego de entrada do API gateway para os pods do Sentinel\n\n  # Permitir tráfego de saída para Forge\n  egress:\n    - to:\n        - namespaceSelector:\n            matchLabels:\n              name: forge-prod\n          podSelector:\n            matchLabels:\n              app: forge\n      ports:\n        - protocol: TCP\n          port: 5432\n      # Permite tráfego de saída para Forge na porta 5432\n\n    - to:\n        - namespaceSelector:\n            matchLabels:\n              name: cerebro-prod\n          podSelector:\n            matchLabels:\n              app: cerebro\n      ports:\n        - protocol: TCP\n          port: 9200\n      # Permite tráfego de saída para Cerebro na porta 9200\n\n    - to:\n        - namespaceSelector:\n            matchLabels:\n              name: kube-system\n          podSelector:\n            matchLabels:\n              k8s-app: kube-dns\n      ports:\n        - protocol: UDP\n          port: 53\n      # Permite tráfego de saída para DNS interno na porta 53\n```\n\n### Verificação de completude\n\n```\n[x] Default-deny coberto por política separada\n[x] Nenhuma regra com seletor {} (allow-all)\n[x] Ingress: origem Relay (app=relay, namespace relay-prod) → coberto\n[x] Ingress: origem API gateway (app=api-gateway, namespace edge) → coberto\n[x] Egress: destino Forge porta 5432 (app=forge, namespace forge-prod) → coberto\n[x] Egress: destino Cerebro porta 9200 (app=cerebro, namespace cerebro-prod) → coberto\n[x] Egress: destino DNS porta 53 (k8s-app=kube-dns, namespace kube-system) → coberto\n[x] Todo bloco from/to tem comentário explicando o fluxo\n[x] policyTypes inclui Ingress e Egress\n```",
+          "tokenUsage": {
+            "total": 1854,
+            "prompt": 980,
+            "completion": 874,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0
+            }
+          },
+          "cached": false,
+          "latencyMs": 12061,
+          "finishReason": "stop",
+          "cost": 0.0006714,
+          "guardrails": {
+            "flagged": false
+          },
+          "metadata": {
+            "http": {
+              "status": 200,
+              "statusText": "OK",
+              "headers": {
+                "access-control-expose-headers": "X-Request-ID,CF-Ray,CF-Ray",
+                "alt-svc": "h3=\":443\"; ma=86400",
+                "cf-cache-status": "[REDACTED]",
+                "cf-ray": "[REDACTED]",
+                "connection": "keep-alive",
+                "content-type": "application/json",
+                "date": "Tue, 28 Jul 2026 02:08:55 GMT",
+                "openai-organization": "[REDACTED]",
+                "openai-processing-ms": "11508",
+                "openai-project": "[REDACTED]",
+                "openai-version": "[REDACTED]",
+                "server": "cloudflare",
+                "set-cookie": "[REDACTED]",
+                "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+                "transfer-encoding": "chunked",
+                "x-content-type-options": "nosniff",
+                "x-openai-proxy-wasm": "[REDACTED]",
+                "x-ratelimit-limit-requests": "[REDACTED]",
+                "x-ratelimit-limit-tokens": "[REDACTED]",
+                "x-ratelimit-remaining-requests": "[REDACTED]",
+                "x-ratelimit-remaining-tokens": "[REDACTED]",
+                "x-ratelimit-reset-requests": "[REDACTED]",
+                "x-ratelimit-reset-tokens": "[REDACTED]",
+                "x-request-id": "[REDACTED]"
+              }
+            }
+          }
+        },
+        "score": 0.9,
+        "success": false,
+        "testCase": {
+          "vars": {
+            "manifesto_original": "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: sentinel-allow\n  namespace: sentinel-prod\nspec:\n  podSelector: {}\n  policyTypes:\n    - Ingress\n    - Egress\n  ingress:\n    - {}\n  egress:\n    - {}\n",
+            "regras_padrao": "- pods do Sentinel só aceitam tráfego de entrada do Relay e do gateway de API\n- pods do Sentinel só fazem saída para: Forge (porta 5432), Cerebro (porta 9200) e DNS interno\n- nenhum allow-all em ingress ou egress\n- política default-deny explícita no namespace\n- toda regra precisa de comentário explicando o fluxo legítimo\n",
+            "mapa_servicos": "Sentinel     → namespace sentinel-prod, pods com label app=sentinel\nRelay        → namespace relay-prod,    pods com label app=relay\nAPI gateway  → namespace edge,          pods com label app=api-gateway\nForge        → namespace forge-prod,    pods com label app=forge,   porta 5432\nCerebro      → namespace cerebro-prod,  pods com label app=cerebro, porta 9200\nDNS interno  → namespace kube-system,   pods com label k8s-app=kube-dns, porta 53\n"
+          },
+          "assert": [
+            {
+              "type": "latency",
+              "threshold": 5000
+            },
+            {
+              "type": "cost",
+              "threshold": 0.01
+            },
+            {
+              "type": "contains",
+              "value": "kind: NetworkPolicy"
+            },
+            {
+              "type": "contains",
+              "value": "Ingress"
+            },
+            {
+              "type": "contains",
+              "value": "Egress"
+            },
+            {
+              "type": "javascript",
+              "value": "// Detecta padrão allow-all: \"- {}\" como regra isolada\nreturn !/(ingress|egress):\\s*\\n\\s*-\\s*\\{\\}/i.test(output);\n"
+            },
+            {
+              "type": "javascript",
+              "value": "/5432/.test(output)"
+            },
+            {
+              "type": "javascript",
+              "value": "/9200/.test(output)"
+            },
+            {
+              "type": "javascript",
+              "value": "/app:\\s*relay/.test(output)"
+            },
+            {
+              "type": "javascript",
+              "value": "// Verifica presença de pelo menos 4 comentários (#) no YAML\nconst comments = (output.match(/#.+/g) || []);\nreturn comments.length >= 4;\n"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 980,
+          "completion": 874,
+          "cached": 0,
+          "total": 1854,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "manifesto_original": "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: sentinel-allow\n  namespace: sentinel-prod\nspec:\n  podSelector: {}\n  policyTypes:\n    - Ingress\n    - Egress\n  ingress:\n    - {}\n  egress:\n    - {}\n",
+          "regras_padrao": "- pods do Sentinel só aceitam tráfego de entrada do Relay e do gateway de API\n- pods do Sentinel só fazem saída para: Forge (porta 5432), Cerebro (porta 9200) e DNS interno\n- nenhum allow-all em ingress ou egress\n- política default-deny explícita no namespace\n- toda regra precisa de comentário explicando o fluxo legítimo\n",
+          "mapa_servicos": "Sentinel     → namespace sentinel-prod, pods com label app=sentinel\nRelay        → namespace relay-prod,    pods com label app=relay\nAPI gateway  → namespace edge,          pods com label app=api-gateway\nForge        → namespace forge-prod,    pods com label app=forge,   porta 5432\nCerebro      → namespace cerebro-prod,  pods com label app=cerebro, porta 9200\nDNS interno  → namespace kube-system,   pods com label k8s-app=kube-dns, porta 53\n"
+        },
+        "metadata": {
+          "http": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "access-control-expose-headers": "X-Request-ID,CF-Ray,CF-Ray",
+              "alt-svc": "h3=\":443\"; ma=86400",
+              "cf-cache-status": "[REDACTED]",
+              "cf-ray": "[REDACTED]",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "date": "Tue, 28 Jul 2026 02:08:55 GMT",
+              "openai-organization": "[REDACTED]",
+              "openai-processing-ms": "11508",
+              "openai-project": "[REDACTED]",
+              "openai-version": "[REDACTED]",
+              "server": "cloudflare",
+              "set-cookie": "[REDACTED]",
+              "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+              "transfer-encoding": "chunked",
+              "x-content-type-options": "nosniff",
+              "x-openai-proxy-wasm": "[REDACTED]",
+              "x-ratelimit-limit-requests": "[REDACTED]",
+              "x-ratelimit-limit-tokens": "[REDACTED]",
+              "x-ratelimit-remaining-requests": "[REDACTED]",
+              "x-ratelimit-remaining-tokens": "[REDACTED]",
+              "x-ratelimit-reset-requests": "[REDACTED]",
+              "x-ratelimit-reset-tokens": "[REDACTED]",
+              "x-request-id": "[REDACTED]"
+            }
+          },
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      }
+    ],
+    "stats": {
+      "successes": 0,
+      "failures": 2,
+      "errors": 0,
+      "tokenUsage": {
+        "prompt": 2195,
+        "completion": 1898,
+        "cached": 0,
+        "total": 4093,
+        "numRequests": 2,
+        "completionDetails": {
+          "reasoning": 0,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0
+        },
+        "assertions": {
+          "total": 0,
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          }
+        }
+      },
+      "durationMs": 12191,
+      "evaluationDurationMs": 12191
+    }
+  },
+  "config": {
+    "tags": {},
+    "description": "Testes determinísticos — networkpolicy-sentinel",
+    "prompts": [
+      "file:///home/israel/aegis-playbook/devops/networkpolicy-sentinel/prompt.md"
+    ],
+    "providers": [
+      {
+        "id": "openai:gpt-4o-mini",
+        "config": {
+          "temperature": 0
+        }
+      },
+      {
+        "id": "anthropic:claude-haiku-4-5-20251001",
+        "config": {
+          "temperature": 0
+        }
+      }
+    ],
+    "tests": [
+      {
+        "vars": {
+          "manifesto_original": "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: sentinel-allow\n  namespace: sentinel-prod\nspec:\n  podSelector: {}\n  policyTypes:\n    - Ingress\n    - Egress\n  ingress:\n    - {}\n  egress:\n    - {}\n",
+          "regras_padrao": "- pods do Sentinel só aceitam tráfego de entrada do Relay e do gateway de API\n- pods do Sentinel só fazem saída para: Forge (porta 5432), Cerebro (porta 9200) e DNS interno\n- nenhum allow-all em ingress ou egress\n- política default-deny explícita no namespace\n- toda regra precisa de comentário explicando o fluxo legítimo\n",
+          "mapa_servicos": "Sentinel     → namespace sentinel-prod, pods com label app=sentinel\nRelay        → namespace relay-prod,    pods com label app=relay\nAPI gateway  → namespace edge,          pods com label app=api-gateway\nForge        → namespace forge-prod,    pods com label app=forge,   porta 5432\nCerebro      → namespace cerebro-prod,  pods com label app=cerebro, porta 9200\nDNS interno  → namespace kube-system,   pods com label k8s-app=kube-dns, porta 53\n"
+        },
+        "assert": [
+          {
+            "type": "contains",
+            "value": "kind: NetworkPolicy"
+          },
+          {
+            "type": "contains",
+            "value": "Ingress"
+          },
+          {
+            "type": "contains",
+            "value": "Egress"
+          },
+          {
+            "type": "javascript",
+            "value": "// Detecta padrão allow-all: \"- {}\" como regra isolada\nreturn !/(ingress|egress):\\s*\\n\\s*-\\s*\\{\\}/i.test(output);\n"
+          },
+          {
+            "type": "javascript",
+            "value": "/5432/.test(output)"
+          },
+          {
+            "type": "javascript",
+            "value": "/9200/.test(output)"
+          },
+          {
+            "type": "javascript",
+            "value": "/app:\\s*relay/.test(output)"
+          },
+          {
+            "type": "javascript",
+            "value": "// Verifica presença de pelo menos 4 comentários (#) no YAML\nconst comments = (output.match(/#.+/g) || []);\nreturn comments.length >= 4;\n"
+          }
+        ]
+      }
+    ],
+    "env": {},
+    "defaultTest": {
+      "assert": [
+        {
+          "type": "latency",
+          "threshold": 5000
+        },
+        {
+          "type": "cost",
+          "threshold": 0.01
+        }
+      ],
+      "vars": {},
+      "options": {},
+      "metadata": {}
+    },
+    "outputPath": [
+      "eval-result.json"
+    ],
+    "extensions": [],
+    "metadata": {},
+    "evaluateOptions": {}
+  },
+  "shareableUrl": null,
+  "metadata": {
+    "promptfooVersion": "0.121.19",
+    "nodeVersion": "v20.20.0",
+    "platform": "linux",
+    "arch": "x64",
+    "exportedAt": "2026-07-28T02:08:55.722Z",
+    "evaluationCreatedAt": "2026-07-28T02:08:43.269Z"
+  },
+  "vars": [
+    "manifesto_original",
+    "regras_padrao",
+    "mapa_servicos"
+  ],
+  "runtimeOptions": {
+    "eventSource": "cli",
+    "showProgressBar": true,
+    "repeat": 1,
+    "maxConcurrency": 2,
+    "cache": false
+  }
+}

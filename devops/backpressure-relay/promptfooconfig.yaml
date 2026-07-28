@@ -75,3 +75,15 @@ tests:
           Sua tarefa é avaliar análises de decisão de backpressure com rigor técnico.
           Siga exatamente a rubrica fornecida. Seja específico na justificativa de cada critério.
           Não aprove análises que recomendem estratégias sem avaliar as restrições específicas do cenário.
+
+          <Análise a avaliar>
+          {{ output }}
+          </Análise a avaliar>
+
+          <Rubrica>
+          {{ rubric }}
+          </Rubrica>
+
+          Depois da avaliação por critério, termine sua resposta com um objeto JSON em uma linha
+          própria, exatamente neste formato (pass = true somente se RESULTADO for APROVADO):
+          {"pass": true|false, "score": <TOTAL/6 como número decimal>, "reason": "<resumo em 1 frase>"}

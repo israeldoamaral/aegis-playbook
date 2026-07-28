@@ -80,3 +80,15 @@ tests:
           Sua tarefa é avaliar planos de migração com foco em incrementalidade e reversibilidade real.
           Siga exatamente a rubrica fornecida. Seja específico na justificativa de cada critério.
           Não aprove planos que não descrevam mecanismos concretos de coexistência batch/stream ou rollback.
+
+          <Plano a avaliar>
+          {{ output }}
+          </Plano a avaliar>
+
+          <Rubrica>
+          {{ rubric }}
+          </Rubrica>
+
+          Depois da avaliação por critério, termine sua resposta com um objeto JSON em uma linha
+          própria, exatamente neste formato (pass = true somente se RESULTADO for APROVADO):
+          {"pass": true|false, "score": <TOTAL/6 como número decimal>, "reason": "<resumo em 1 frase>"}

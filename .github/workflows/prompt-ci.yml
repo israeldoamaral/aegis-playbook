@@ -108,13 +108,13 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          # --ci faz o processo sair com código não-zero se qualquer assert falhar
+          # promptfoo eval já sai com código não-zero se qualquer assert falhar
+          # (a flag --ci foi removida em versões recentes do promptfoo)
           # --output grava o JSON para upload — tudo em uma única chamada (sem custo duplo)
           promptfoo eval \
             --config promptfooconfig.yaml \
             --output eval-result.json \
-            --max-concurrency 2 \
-            --ci
+            --max-concurrency 2
 
       - name: Upload resultado
         if: always() && steps.check.outputs.should_run == 'true'
@@ -163,12 +163,12 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           # max-concurrency 1: o juiz deve processar sequencialmente para evitar flutuação por rate-limit
-          # --ci: falha o build se o llm-rubric retornar REPROVADO
+          # promptfoo eval já falha o build se o llm-rubric retornar REPROVADO
+          # (a flag --ci foi removida em versões recentes do promptfoo)
           promptfoo eval \
             --config promptfooconfig.yaml \
             --output eval-result-judge.json \
-            --max-concurrency 1 \
-            --ci
+            --max-concurrency 1
 
       - name: Upload resultado do juiz
         if: always()

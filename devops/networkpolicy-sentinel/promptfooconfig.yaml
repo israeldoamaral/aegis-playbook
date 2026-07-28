@@ -64,16 +64,13 @@ tests:
           return !/(ingress|egress):\s*\n\s*-\s*\{\}/i.test(output);
       # Deve liberar egress para Forge porta 5432
       - type: javascript
-        value: |
-          return /5432/.test(output);
+        value: "/5432/.test(output)"
       # Deve liberar egress para Cerebro porta 9200
       - type: javascript
-        value: |
-          return /9200/.test(output);
+        value: "/9200/.test(output)"
       # Deve liberar ingress do Relay (app: relay)
       - type: javascript
-        value: |
-          return /app:\s*relay/.test(output);
+        value: "/app:\\s*relay/.test(output)"
       # Toda regra deve ter comentário
       - type: javascript
         value: |

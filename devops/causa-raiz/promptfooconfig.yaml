@@ -118,3 +118,15 @@ tests:
           Sua tarefa é avaliar análises de causa-raiz de incidentes com rigor e objetividade.
           Siga exatamente a rubrica fornecida. Seja específico na justificativa de cada critério.
           Não aprove análises que listem sintomas como causa-raiz.
+
+          <Análise a avaliar>
+          {{ output }}
+          </Análise a avaliar>
+
+          <Rubrica>
+          {{ rubric }}
+          </Rubrica>
+
+          Depois da avaliação por critério, termine sua resposta com um objeto JSON em uma linha
+          própria, exatamente neste formato (pass = true somente se RESULTADO for APROVADO):
+          {"pass": true|false, "score": <TOTAL/8 como número decimal>, "reason": "<resumo em 1 frase>"}

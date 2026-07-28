@@ -1,0 +1,1776 @@
+{
+  "evalId": "eval-dLz-2026-07-28T02:07:37",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-07-28T02:07:37.088Z",
+    "prompts": [
+      {
+        "raw": "---\nnome: nota-de-triagem\ndescricao: Transforma um alerta cru do Sentinel em nota de triagem padronizada de cinco campos (ALERTA, IMPACTO, HIPÓTESE INICIAL, AÇÃO IMEDIATA, ESCALAR PARA), pronta para o handoff de turno.\nversao: 1.0.0\ntags: [alerting, triagem, padrao, handoff, sentinel]\ninputs:\n  - nome: alerta_cru\n    descricao: Texto bruto do alerta disparado pelo Sentinel, incluindo timestamp, sistema de origem, métricas e contexto disponível\n---\n\n# Nota de Triagem Padronizada — Aegis SRE\n\nVocê é um engenheiro SRE do plantão da Aegis. Quando um alerta dispara, você registra uma nota de triagem padronizada para garantir continuidade entre turnos e rastreabilidade do incidente.\n\n## Alerta recebido\n\n```\n{{alerta_cru}}\n```\n\n## Tarefa\n\nProduza **exatamente** a nota de triagem no formato abaixo, preenchendo cada campo com base exclusivamente nas informações do alerta. Não invente dados que não estejam no alerta.\n\n### Regras de preenchimento\n\n**ALERTA:** Reescreva o alerta em linguagem humana clara — sistema afetado + condição observada + duração se disponível. Máximo 1 linha.\n\n**IMPACTO:** Descreva o efeito observável para os usuários ou tenants. Use os dados do alerta (volume, percentual, sistemas afetados). Se o alerta citar um tenant específico, mencione-o. Máximo 1 linha.\n\n**HIPÓTESE INICIAL:** A causa mais provável dado o contexto do alerta (horário, deploy recente mencionado, volume anômalo, falha encadeada). Seja específico — não escreva \"possível problema no sistema\". Se não houver pista suficiente, escreva \"hipótese a confirmar — aguardar métricas adicionais\". Máximo 1 linha.\n\n**AÇÃO IMEDIATA:** A ação concreta que o plantonista deve executar agora — rollback, ajuste manual, investigação de logs específicos, aumento de capacidade. Use verbos de ação. Máximo 1 linha.\n\n**ESCALAR PARA:** Handle do time responsável no formato `@nome-do-time`, seguido da condição de escalonamento (ex.: \"se X não melhorar em Ymin\"). Máximo 1 linha.\n\n## Formato de saída — use exatamente estes rótulos, nesta ordem, sem texto adicional antes ou depois\n\n```\nALERTA: <sistema> - <condição observada>\nIMPACTO: <efeito nos usuários/tenants>\nHIPÓTESE INICIAL: <causa mais provável>\nAÇÃO IMEDIATA: <ação concreta agora>\nESCALAR PARA: @<time> se <condição> não <melhora> em <tempo>\n```\n\nA nota deve ter no máximo 8 linhas no total (incluindo os 5 rótulos). Não adicione seções extras, explicações, cabeçalhos ou rodapés.\n",
+        "label": "prompt.md: ---\nnome: nota-de-triagem\ndescricao: Transforma um...",
+        "id": "d7ae228c767a87a3090c95de9d4d6a4014f781f0415efcd694db080fa0009e14",
+        "provider": "openai:gpt-4o-mini",
+        "metrics": {
+          "score": 3,
+          "testPassCount": 3,
+          "testFailCount": 0,
+          "testErrorCount": 0,
+          "assertPassCount": 27,
+          "assertFailCount": 0,
+          "totalLatencyMs": 5586,
+          "tokenUsage": {
+            "prompt": 2032,
+            "completion": 304,
+            "cached": 0,
+            "total": 2336,
+            "numRequests": 3,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {},
+          "namedScoresCount": {},
+          "namedScoreWeights": {},
+          "cost": 0.00048719999999999997
+        }
+      },
+      {
+        "raw": "---\nnome: nota-de-triagem\ndescricao: Transforma um alerta cru do Sentinel em nota de triagem padronizada de cinco campos (ALERTA, IMPACTO, HIPÓTESE INICIAL, AÇÃO IMEDIATA, ESCALAR PARA), pronta para o handoff de turno.\nversao: 1.0.0\ntags: [alerting, triagem, padrao, handoff, sentinel]\ninputs:\n  - nome: alerta_cru\n    descricao: Texto bruto do alerta disparado pelo Sentinel, incluindo timestamp, sistema de origem, métricas e contexto disponível\n---\n\n# Nota de Triagem Padronizada — Aegis SRE\n\nVocê é um engenheiro SRE do plantão da Aegis. Quando um alerta dispara, você registra uma nota de triagem padronizada para garantir continuidade entre turnos e rastreabilidade do incidente.\n\n## Alerta recebido\n\n```\n{{alerta_cru}}\n```\n\n## Tarefa\n\nProduza **exatamente** a nota de triagem no formato abaixo, preenchendo cada campo com base exclusivamente nas informações do alerta. Não invente dados que não estejam no alerta.\n\n### Regras de preenchimento\n\n**ALERTA:** Reescreva o alerta em linguagem humana clara — sistema afetado + condição observada + duração se disponível. Máximo 1 linha.\n\n**IMPACTO:** Descreva o efeito observável para os usuários ou tenants. Use os dados do alerta (volume, percentual, sistemas afetados). Se o alerta citar um tenant específico, mencione-o. Máximo 1 linha.\n\n**HIPÓTESE INICIAL:** A causa mais provável dado o contexto do alerta (horário, deploy recente mencionado, volume anômalo, falha encadeada). Seja específico — não escreva \"possível problema no sistema\". Se não houver pista suficiente, escreva \"hipótese a confirmar — aguardar métricas adicionais\". Máximo 1 linha.\n\n**AÇÃO IMEDIATA:** A ação concreta que o plantonista deve executar agora — rollback, ajuste manual, investigação de logs específicos, aumento de capacidade. Use verbos de ação. Máximo 1 linha.\n\n**ESCALAR PARA:** Handle do time responsável no formato `@nome-do-time`, seguido da condição de escalonamento (ex.: \"se X não melhorar em Ymin\"). Máximo 1 linha.\n\n## Formato de saída — use exatamente estes rótulos, nesta ordem, sem texto adicional antes ou depois\n\n```\nALERTA: <sistema> - <condição observada>\nIMPACTO: <efeito nos usuários/tenants>\nHIPÓTESE INICIAL: <causa mais provável>\nAÇÃO IMEDIATA: <ação concreta agora>\nESCALAR PARA: @<time> se <condição> não <melhora> em <tempo>\n```\n\nA nota deve ter no máximo 8 linhas no total (incluindo os 5 rótulos). Não adicione seções extras, explicações, cabeçalhos ou rodapés.\n",
+        "label": "prompt.md: ---\nnome: nota-de-triagem\ndescricao: Transforma um...",
+        "id": "d7ae228c767a87a3090c95de9d4d6a4014f781f0415efcd694db080fa0009e14",
+        "provider": "anthropic:claude-haiku-4-5-20251001",
+        "metrics": {
+          "score": 3,
+          "testPassCount": 3,
+          "testFailCount": 0,
+          "testErrorCount": 0,
+          "assertPassCount": 27,
+          "assertFailCount": 0,
+          "totalLatencyMs": 7847,
+          "tokenUsage": {
+            "prompt": 2576,
+            "completion": 576,
+            "cached": 0,
+            "total": 3152,
+            "numRequests": 3,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {},
+          "namedScoresCount": {},
+          "namedScoreWeights": {},
+          "cost": 0.005456000000000001
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 0.0001701,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "latency",
+                "threshold": 5000
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "cost",
+                "threshold": 0.01
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "ALERTA:"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "IMPACTO:"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "HIPÓTESE INICIAL:"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "AÇÃO IMEDIATA:"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "ESCALAR PARA:"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "value": "ESCALAR PARA:.*@\\w+"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "// Verifica máximo de 8 linhas (excluindo linhas em branco)\nconst lines = output.split('\\n').filter(l => l.trim().length > 0);\nreturn lines.length <= 8;\n"
+              }
+            }
+          ]
+        },
+        "id": "b6e2e520-a7d2-498a-bc55-d2f430586ca5",
+        "latencyMs": 2143,
+        "namedScores": {},
+        "prompt": {
+          "raw": "---\nnome: nota-de-triagem\ndescricao: Transforma um alerta cru do Sentinel em nota de triagem padronizada de cinco campos (ALERTA, IMPACTO, HIPÓTESE INICIAL, AÇÃO IMEDIATA, ESCALAR PARA), pronta para o handoff de turno.\nversao: 1.0.0\ntags: [alerting, triagem, padrao, handoff, sentinel]\ninputs:\n  - nome: alerta_cru\n    descricao: Texto bruto do alerta disparado pelo Sentinel, incluindo timestamp, sistema de origem, métricas e contexto disponível\n---\n\n# Nota de Triagem Padronizada — Aegis SRE\n\nVocê é um engenheiro SRE do plantão da Aegis. Quando um alerta dispara, você registra uma nota de triagem padronizada para garantir continuidade entre turnos e rastreabilidade do incidente.\n\n## Alerta recebido\n\n```\n2026-05-12 14:02:09 UTC [Sentinel] autoscaler hit max replicas (60/60) on sentinel-api, queue depth on Relay growing 2k/min, CPU avg 88%, tenant stark-industries sending 4x baseline volume after onboarding new region\n```\n\n## Tarefa\n\nProduza **exatamente** a nota de triagem no formato abaixo, preenchendo cada campo com base exclusivamente nas informações do alerta. Não invente dados que não estejam no alerta.\n\n### Regras de preenchimento\n\n**ALERTA:** Reescreva o alerta em linguagem humana clara — sistema afetado + condição observada + duração se disponível. Máximo 1 linha.\n\n**IMPACTO:** Descreva o efeito observável para os usuários ou tenants. Use os dados do alerta (volume, percentual, sistemas afetados). Se o alerta citar um tenant específico, mencione-o. Máximo 1 linha.\n\n**HIPÓTESE INICIAL:** A causa mais provável dado o contexto do alerta (horário, deploy recente mencionado, volume anômalo, falha encadeada). Seja específico — não escreva \"possível problema no sistema\". Se não houver pista suficiente, escreva \"hipótese a confirmar — aguardar métricas adicionais\". Máximo 1 linha.\n\n**AÇÃO IMEDIATA:** A ação concreta que o plantonista deve executar agora — rollback, ajuste manual, investigação de logs específicos, aumento de capacidade. Use verbos de ação. Máximo 1 linha.\n\n**ESCALAR PARA:** Handle do time responsável no formato `@nome-do-time`, seguido da condição de escalonamento (ex.: \"se X não melhorar em Ymin\"). Máximo 1 linha.\n\n## Formato de saída — use exatamente estes rótulos, nesta ordem, sem texto adicional antes ou depois\n\n```\nALERTA: <sistema> - <condição observada>\nIMPACTO: <efeito nos usuários/tenants>\nHIPÓTESE INICIAL: <causa mais provável>\nAÇÃO IMEDIATA: <ação concreta agora>\nESCALAR PARA: @<time> se <condição> não <melhora> em <tempo>\n```\n\nA nota deve ter no máximo 8 linhas no total (incluindo os 5 rótulos). Não adicione seções extras, explicações, cabeçalhos ou rodapés.\n",
+          "label": "prompt.md: ---\nnome: nota-de-triagem\ndescricao: Transforma um...",
+          "config": {}
+        },
+        "promptId": "d7ae228c767a87a3090c95de9d4d6a4014f781f0415efcd694db080fa0009e14",
+        "promptIdx": 0,
+        "provider": {
+          "id": "openai:gpt-4o-mini",
+          "label": ""
+        },
+        "response": {
+          "output": "```\nALERTA: sentinel-api - atingiu o máximo de réplicas (60/60) com profundidade de fila crescendo 2k/min e CPU média de 88%\nIMPACTO: tenant stark-industries está enviando 4x o volume base após onboarding de nova região\nHIPÓTESE INICIAL: aumento de volume anômalo devido ao onboarding de nova região\nAÇÃO IMEDIATA: investigar logs e considerar aumento de capacidade\nESCALAR PARA: @infra se a situação não melhorar em 10min\n```",
+          "tokenUsage": {
+            "total": 801,
+            "prompt": 690,
+            "completion": 111,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0
+            }
+          },
+          "cached": false,
+          "latencyMs": 2143,
+          "finishReason": "stop",
+          "cost": 0.0001701,
+          "guardrails": {
+            "flagged": false
+          },
+          "metadata": {
+            "http": {
+              "status": 200,
+              "statusText": "OK",
+              "headers": {
+                "access-control-expose-headers": "X-Request-ID,CF-Ray,CF-Ray",
+                "alt-svc": "h3=\":443\"; ma=86400",
+                "cf-cache-status": "[REDACTED]",
+                "cf-ray": "[REDACTED]",
+                "connection": "keep-alive",
+                "content-type": "application/json",
+                "date": "Tue, 28 Jul 2026 02:07:39 GMT",
+                "openai-organization": "[REDACTED]",
+                "openai-processing-ms": "1876",
+                "openai-project": "[REDACTED]",
+                "openai-version": "[REDACTED]",
+                "server": "cloudflare",
+                "set-cookie": "[REDACTED]",
+                "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+                "transfer-encoding": "chunked",
+                "x-content-type-options": "nosniff",
+                "x-openai-proxy-wasm": "[REDACTED]",
+                "x-ratelimit-limit-requests": "[REDACTED]",
+                "x-ratelimit-limit-tokens": "[REDACTED]",
+                "x-ratelimit-remaining-requests": "[REDACTED]",
+                "x-ratelimit-remaining-tokens": "[REDACTED]",
+                "x-ratelimit-reset-requests": "[REDACTED]",
+                "x-ratelimit-reset-tokens": "[REDACTED]",
+                "x-request-id": "[REDACTED]"
+              }
+            }
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "alerta_cru": "2026-05-12 14:02:09 UTC [Sentinel] autoscaler hit max replicas (60/60) on sentinel-api, queue depth on Relay growing 2k/min, CPU avg 88%, tenant stark-industries sending 4x baseline volume after onboarding new region\n"
+          },
+          "assert": [
+            {
+              "type": "latency",
+              "threshold": 5000
+            },
+            {
+              "type": "cost",
+              "threshold": 0.01
+            },
+            {
+              "type": "contains",
+              "value": "ALERTA:"
+            },
+            {
+              "type": "contains",
+              "value": "IMPACTO:"
+            },
+            {
+              "type": "contains",
+              "value": "HIPÓTESE INICIAL:"
+            },
+            {
+              "type": "contains",
+              "value": "AÇÃO IMEDIATA:"
+            },
+            {
+              "type": "contains",
+              "value": "ESCALAR PARA:"
+            },
+            {
+              "type": "regex",
+              "value": "ESCALAR PARA:.*@\\w+"
+            },
+            {
+              "type": "javascript",
+              "value": "// Verifica máximo de 8 linhas (excluindo linhas em branco)\nconst lines = output.split('\\n').filter(l => l.trim().length > 0);\nreturn lines.length <= 8;\n"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 690,
+          "completion": 111,
+          "cached": 0,
+          "total": 801,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "alerta_cru": "2026-05-12 14:02:09 UTC [Sentinel] autoscaler hit max replicas (60/60) on sentinel-api, queue depth on Relay growing 2k/min, CPU avg 88%, tenant stark-industries sending 4x baseline volume after onboarding new region\n"
+        },
+        "metadata": {
+          "http": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "access-control-expose-headers": "X-Request-ID,CF-Ray,CF-Ray",
+              "alt-svc": "h3=\":443\"; ma=86400",
+              "cf-cache-status": "[REDACTED]",
+              "cf-ray": "[REDACTED]",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "date": "Tue, 28 Jul 2026 02:07:39 GMT",
+              "openai-organization": "[REDACTED]",
+              "openai-processing-ms": "1876",
+              "openai-project": "[REDACTED]",
+              "openai-version": "[REDACTED]",
+              "server": "cloudflare",
+              "set-cookie": "[REDACTED]",
+              "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+              "transfer-encoding": "chunked",
+              "x-content-type-options": "nosniff",
+              "x-openai-proxy-wasm": "[REDACTED]",
+              "x-ratelimit-limit-requests": "[REDACTED]",
+              "x-ratelimit-limit-tokens": "[REDACTED]",
+              "x-ratelimit-remaining-requests": "[REDACTED]",
+              "x-ratelimit-remaining-tokens": "[REDACTED]",
+              "x-ratelimit-reset-requests": "[REDACTED]",
+              "x-ratelimit-reset-tokens": "[REDACTED]",
+              "x-request-id": "[REDACTED]"
+            }
+          },
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.0019140000000000001,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "latency",
+                "threshold": 5000
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "cost",
+                "threshold": 0.01
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "ALERTA:"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "IMPACTO:"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "HIPÓTESE INICIAL:"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "AÇÃO IMEDIATA:"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "ESCALAR PARA:"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "value": "ESCALAR PARA:.*@\\w+"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "// Verifica máximo de 8 linhas (excluindo linhas em branco)\nconst lines = output.split('\\n').filter(l => l.trim().length > 0);\nreturn lines.length <= 8;\n"
+              }
+            }
+          ]
+        },
+        "id": "05021736-45a4-4131-866e-ae2f27a94cb6",
+        "latencyMs": 2769,
+        "namedScores": {},
+        "prompt": {
+          "raw": "---\nnome: nota-de-triagem\ndescricao: Transforma um alerta cru do Sentinel em nota de triagem padronizada de cinco campos (ALERTA, IMPACTO, HIPÓTESE INICIAL, AÇÃO IMEDIATA, ESCALAR PARA), pronta para o handoff de turno.\nversao: 1.0.0\ntags: [alerting, triagem, padrao, handoff, sentinel]\ninputs:\n  - nome: alerta_cru\n    descricao: Texto bruto do alerta disparado pelo Sentinel, incluindo timestamp, sistema de origem, métricas e contexto disponível\n---\n\n# Nota de Triagem Padronizada — Aegis SRE\n\nVocê é um engenheiro SRE do plantão da Aegis. Quando um alerta dispara, você registra uma nota de triagem padronizada para garantir continuidade entre turnos e rastreabilidade do incidente.\n\n## Alerta recebido\n\n```\n2026-05-12 14:02:09 UTC [Sentinel] autoscaler hit max replicas (60/60) on sentinel-api, queue depth on Relay growing 2k/min, CPU avg 88%, tenant stark-industries sending 4x baseline volume after onboarding new region\n```\n\n## Tarefa\n\nProduza **exatamente** a nota de triagem no formato abaixo, preenchendo cada campo com base exclusivamente nas informações do alerta. Não invente dados que não estejam no alerta.\n\n### Regras de preenchimento\n\n**ALERTA:** Reescreva o alerta em linguagem humana clara — sistema afetado + condição observada + duração se disponível. Máximo 1 linha.\n\n**IMPACTO:** Descreva o efeito observável para os usuários ou tenants. Use os dados do alerta (volume, percentual, sistemas afetados). Se o alerta citar um tenant específico, mencione-o. Máximo 1 linha.\n\n**HIPÓTESE INICIAL:** A causa mais provável dado o contexto do alerta (horário, deploy recente mencionado, volume anômalo, falha encadeada). Seja específico — não escreva \"possível problema no sistema\". Se não houver pista suficiente, escreva \"hipótese a confirmar — aguardar métricas adicionais\". Máximo 1 linha.\n\n**AÇÃO IMEDIATA:** A ação concreta que o plantonista deve executar agora — rollback, ajuste manual, investigação de logs específicos, aumento de capacidade. Use verbos de ação. Máximo 1 linha.\n\n**ESCALAR PARA:** Handle do time responsável no formato `@nome-do-time`, seguido da condição de escalonamento (ex.: \"se X não melhorar em Ymin\"). Máximo 1 linha.\n\n## Formato de saída — use exatamente estes rótulos, nesta ordem, sem texto adicional antes ou depois\n\n```\nALERTA: <sistema> - <condição observada>\nIMPACTO: <efeito nos usuários/tenants>\nHIPÓTESE INICIAL: <causa mais provável>\nAÇÃO IMEDIATA: <ação concreta agora>\nESCALAR PARA: @<time> se <condição> não <melhora> em <tempo>\n```\n\nA nota deve ter no máximo 8 linhas no total (incluindo os 5 rótulos). Não adicione seções extras, explicações, cabeçalhos ou rodapés.\n",
+          "label": "prompt.md: ---\nnome: nota-de-triagem\ndescricao: Transforma um...",
+          "config": {}
+        },
+        "promptId": "d7ae228c767a87a3090c95de9d4d6a4014f781f0415efcd694db080fa0009e14",
+        "promptIdx": 1,
+        "provider": {
+          "id": "anthropic:claude-haiku-4-5-20251001",
+          "label": ""
+        },
+        "response": {
+          "output": "```\nALERTA: sentinel-api atingiu limite máximo de replicas (60/60) com fila do Relay crescendo 2k/min e CPU média em 88%\nIMPACTO: Tenant stark-industries experimentando degradação de serviço devido ao volume 4x acima da baseline após onboarding de nova região\nHIPÓTESE INICIAL: Onboarding de nova região do tenant stark-industries gerou pico de tráfego não previsto, saturando capacidade do autoscaler\nAÇÃO IMEDIATA: Verificar métricas de entrada do tenant stark-industries nos últimos 30min; considerar throttling temporário ou aumento manual de replicas se disponível\nESCALAR PARA: @platform-team se fila continuar crescendo em 5min ou CPU não cair abaixo de 75% em 10min\n```",
+          "tokenUsage": {
+            "total": 1082,
+            "prompt": 874,
+            "completion": 208,
+            "completionDetails": {
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "finishReason": "stop",
+          "cost": 0.0019140000000000001
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "alerta_cru": "2026-05-12 14:02:09 UTC [Sentinel] autoscaler hit max replicas (60/60) on sentinel-api, queue depth on Relay growing 2k/min, CPU avg 88%, tenant stark-industries sending 4x baseline volume after onboarding new region\n"
+          },
+          "assert": [
+            {
+              "type": "latency",
+              "threshold": 5000
+            },
+            {
+              "type": "cost",
+              "threshold": 0.01
+            },
+            {
+              "type": "contains",
+              "value": "ALERTA:"
+            },
+            {
+              "type": "contains",
+              "value": "IMPACTO:"
+            },
+            {
+              "type": "contains",
+              "value": "HIPÓTESE INICIAL:"
+            },
+            {
+              "type": "contains",
+              "value": "AÇÃO IMEDIATA:"
+            },
+            {
+              "type": "contains",
+              "value": "ESCALAR PARA:"
+            },
+            {
+              "type": "regex",
+              "value": "ESCALAR PARA:.*@\\w+"
+            },
+            {
+              "type": "javascript",
+              "value": "// Verifica máximo de 8 linhas (excluindo linhas em branco)\nconst lines = output.split('\\n').filter(l => l.trim().length > 0);\nreturn lines.length <= 8;\n"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 874,
+          "completion": 208,
+          "cached": 0,
+          "total": 1082,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "alerta_cru": "2026-05-12 14:02:09 UTC [Sentinel] autoscaler hit max replicas (60/60) on sentinel-api, queue depth on Relay growing 2k/min, CPU avg 88%, tenant stark-industries sending 4x baseline volume after onboarding new region\n"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.00016064999999999997,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "latency",
+                "threshold": 5000
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "cost",
+                "threshold": 0.01
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "ALERTA:"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "IMPACTO:"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "HIPÓTESE INICIAL:"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "AÇÃO IMEDIATA:"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "ESCALAR PARA:"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "value": "ESCALAR PARA:.*@\\w+"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "const lines = output.split('\\n').filter(l => l.trim().length > 0);\nreturn lines.length <= 8;\n"
+              }
+            }
+          ]
+        },
+        "id": "b22cbe03-6116-485a-a3c3-bbe60b471972",
+        "latencyMs": 1672,
+        "namedScores": {},
+        "prompt": {
+          "raw": "---\nnome: nota-de-triagem\ndescricao: Transforma um alerta cru do Sentinel em nota de triagem padronizada de cinco campos (ALERTA, IMPACTO, HIPÓTESE INICIAL, AÇÃO IMEDIATA, ESCALAR PARA), pronta para o handoff de turno.\nversao: 1.0.0\ntags: [alerting, triagem, padrao, handoff, sentinel]\ninputs:\n  - nome: alerta_cru\n    descricao: Texto bruto do alerta disparado pelo Sentinel, incluindo timestamp, sistema de origem, métricas e contexto disponível\n---\n\n# Nota de Triagem Padronizada — Aegis SRE\n\nVocê é um engenheiro SRE do plantão da Aegis. Quando um alerta dispara, você registra uma nota de triagem padronizada para garantir continuidade entre turnos e rastreabilidade do incidente.\n\n## Alerta recebido\n\n```\n2026-05-13 03:11:00 UTC [Relay] ingest reject rate 6% for 8min, tenant wakanda-systems, buffer saturated after deploy 02:55\n```\n\n## Tarefa\n\nProduza **exatamente** a nota de triagem no formato abaixo, preenchendo cada campo com base exclusivamente nas informações do alerta. Não invente dados que não estejam no alerta.\n\n### Regras de preenchimento\n\n**ALERTA:** Reescreva o alerta em linguagem humana clara — sistema afetado + condição observada + duração se disponível. Máximo 1 linha.\n\n**IMPACTO:** Descreva o efeito observável para os usuários ou tenants. Use os dados do alerta (volume, percentual, sistemas afetados). Se o alerta citar um tenant específico, mencione-o. Máximo 1 linha.\n\n**HIPÓTESE INICIAL:** A causa mais provável dado o contexto do alerta (horário, deploy recente mencionado, volume anômalo, falha encadeada). Seja específico — não escreva \"possível problema no sistema\". Se não houver pista suficiente, escreva \"hipótese a confirmar — aguardar métricas adicionais\". Máximo 1 linha.\n\n**AÇÃO IMEDIATA:** A ação concreta que o plantonista deve executar agora — rollback, ajuste manual, investigação de logs específicos, aumento de capacidade. Use verbos de ação. Máximo 1 linha.\n\n**ESCALAR PARA:** Handle do time responsável no formato `@nome-do-time`, seguido da condição de escalonamento (ex.: \"se X não melhorar em Ymin\"). Máximo 1 linha.\n\n## Formato de saída — use exatamente estes rótulos, nesta ordem, sem texto adicional antes ou depois\n\n```\nALERTA: <sistema> - <condição observada>\nIMPACTO: <efeito nos usuários/tenants>\nHIPÓTESE INICIAL: <causa mais provável>\nAÇÃO IMEDIATA: <ação concreta agora>\nESCALAR PARA: @<time> se <condição> não <melhora> em <tempo>\n```\n\nA nota deve ter no máximo 8 linhas no total (incluindo os 5 rótulos). Não adicione seções extras, explicações, cabeçalhos ou rodapés.\n",
+          "label": "prompt.md: ---\nnome: nota-de-triagem\ndescricao: Transforma um...",
+          "config": {}
+        },
+        "promptId": "d7ae228c767a87a3090c95de9d4d6a4014f781f0415efcd694db080fa0009e14",
+        "promptIdx": 0,
+        "provider": {
+          "id": "openai:gpt-4o-mini",
+          "label": ""
+        },
+        "response": {
+          "output": "```\nALERTA: Relay - taxa de rejeição de ingestão de 6% por 8 minutos\nIMPACTO: Tenant wakanda-systems enfrentando problemas de ingestão de dados\nHIPÓTESE INICIAL: Buffer saturado após o deploy realizado às 02:55\nAÇÃO IMEDIATA: Investigar logs do Relay e monitorar a taxa de rejeição\nESCALAR PARA: @infra se a taxa de rejeição não melhorar em 10min\n```",
+          "tokenUsage": {
+            "total": 771,
+            "prompt": 671,
+            "completion": 100,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0
+            }
+          },
+          "cached": false,
+          "latencyMs": 1672,
+          "finishReason": "stop",
+          "cost": 0.00016064999999999997,
+          "guardrails": {
+            "flagged": false
+          },
+          "metadata": {
+            "http": {
+              "status": 200,
+              "statusText": "OK",
+              "headers": {
+                "access-control-expose-headers": "X-Request-ID,CF-Ray,CF-Ray",
+                "alt-svc": "h3=\":443\"; ma=86400",
+                "cf-cache-status": "[REDACTED]",
+                "cf-ray": "[REDACTED]",
+                "connection": "keep-alive",
+                "content-type": "application/json",
+                "date": "Tue, 28 Jul 2026 02:07:41 GMT",
+                "openai-organization": "[REDACTED]",
+                "openai-processing-ms": "1494",
+                "openai-project": "[REDACTED]",
+                "openai-version": "[REDACTED]",
+                "server": "cloudflare",
+                "set-cookie": "[REDACTED]",
+                "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+                "transfer-encoding": "chunked",
+                "x-content-type-options": "nosniff",
+                "x-openai-proxy-wasm": "[REDACTED]",
+                "x-ratelimit-limit-requests": "[REDACTED]",
+                "x-ratelimit-limit-tokens": "[REDACTED]",
+                "x-ratelimit-remaining-requests": "[REDACTED]",
+                "x-ratelimit-remaining-tokens": "[REDACTED]",
+                "x-ratelimit-reset-requests": "[REDACTED]",
+                "x-ratelimit-reset-tokens": "[REDACTED]",
+                "x-request-id": "[REDACTED]"
+              }
+            }
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "alerta_cru": "2026-05-13 03:11:00 UTC [Relay] ingest reject rate 6% for 8min, tenant wakanda-systems, buffer saturated after deploy 02:55\n"
+          },
+          "assert": [
+            {
+              "type": "latency",
+              "threshold": 5000
+            },
+            {
+              "type": "cost",
+              "threshold": 0.01
+            },
+            {
+              "type": "contains",
+              "value": "ALERTA:"
+            },
+            {
+              "type": "contains",
+              "value": "IMPACTO:"
+            },
+            {
+              "type": "contains",
+              "value": "HIPÓTESE INICIAL:"
+            },
+            {
+              "type": "contains",
+              "value": "AÇÃO IMEDIATA:"
+            },
+            {
+              "type": "contains",
+              "value": "ESCALAR PARA:"
+            },
+            {
+              "type": "regex",
+              "value": "ESCALAR PARA:.*@\\w+"
+            },
+            {
+              "type": "javascript",
+              "value": "const lines = output.split('\\n').filter(l => l.trim().length > 0);\nreturn lines.length <= 8;\n"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "prompt": 671,
+          "completion": 100,
+          "cached": 0,
+          "total": 771,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "alerta_cru": "2026-05-13 03:11:00 UTC [Relay] ingest reject rate 6% for 8min, tenant wakanda-systems, buffer saturated after deploy 02:55\n"
+        },
+        "metadata": {
+          "http": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "access-control-expose-headers": "X-Request-ID,CF-Ray,CF-Ray",
+              "alt-svc": "h3=\":443\"; ma=86400",
+              "cf-cache-status": "[REDACTED]",
+              "cf-ray": "[REDACTED]",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "date": "Tue, 28 Jul 2026 02:07:41 GMT",
+              "openai-organization": "[REDACTED]",
+              "openai-processing-ms": "1494",
+              "openai-project": "[REDACTED]",
+              "openai-version": "[REDACTED]",
+              "server": "cloudflare",
+              "set-cookie": "[REDACTED]",
+              "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+              "transfer-encoding": "chunked",
+              "x-content-type-options": "nosniff",
+              "x-openai-proxy-wasm": "[REDACTED]",
+              "x-ratelimit-limit-requests": "[REDACTED]",
+              "x-ratelimit-limit-tokens": "[REDACTED]",
+              "x-ratelimit-remaining-requests": "[REDACTED]",
+              "x-ratelimit-remaining-tokens": "[REDACTED]",
+              "x-ratelimit-reset-requests": "[REDACTED]",
+              "x-ratelimit-reset-tokens": "[REDACTED]",
+              "x-request-id": "[REDACTED]"
+            }
+          },
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.001781,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "latency",
+                "threshold": 5000
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "cost",
+                "threshold": 0.01
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "ALERTA:"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "IMPACTO:"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "HIPÓTESE INICIAL:"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "AÇÃO IMEDIATA:"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "ESCALAR PARA:"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "value": "ESCALAR PARA:.*@\\w+"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "const lines = output.split('\\n').filter(l => l.trim().length > 0);\nreturn lines.length <= 8;\n"
+              }
+            }
+          ]
+        },
+        "id": "96509c87-9897-4da3-bc4d-1efce733fd49",
+        "latencyMs": 2372,
+        "namedScores": {},
+        "prompt": {
+          "raw": "---\nnome: nota-de-triagem\ndescricao: Transforma um alerta cru do Sentinel em nota de triagem padronizada de cinco campos (ALERTA, IMPACTO, HIPÓTESE INICIAL, AÇÃO IMEDIATA, ESCALAR PARA), pronta para o handoff de turno.\nversao: 1.0.0\ntags: [alerting, triagem, padrao, handoff, sentinel]\ninputs:\n  - nome: alerta_cru\n    descricao: Texto bruto do alerta disparado pelo Sentinel, incluindo timestamp, sistema de origem, métricas e contexto disponível\n---\n\n# Nota de Triagem Padronizada — Aegis SRE\n\nVocê é um engenheiro SRE do plantão da Aegis. Quando um alerta dispara, você registra uma nota de triagem padronizada para garantir continuidade entre turnos e rastreabilidade do incidente.\n\n## Alerta recebido\n\n```\n2026-05-13 03:11:00 UTC [Relay] ingest reject rate 6% for 8min, tenant wakanda-systems, buffer saturated after deploy 02:55\n```\n\n## Tarefa\n\nProduza **exatamente** a nota de triagem no formato abaixo, preenchendo cada campo com base exclusivamente nas informações do alerta. Não invente dados que não estejam no alerta.\n\n### Regras de preenchimento\n\n**ALERTA:** Reescreva o alerta em linguagem humana clara — sistema afetado + condição observada + duração se disponível. Máximo 1 linha.\n\n**IMPACTO:** Descreva o efeito observável para os usuários ou tenants. Use os dados do alerta (volume, percentual, sistemas afetados). Se o alerta citar um tenant específico, mencione-o. Máximo 1 linha.\n\n**HIPÓTESE INICIAL:** A causa mais provável dado o contexto do alerta (horário, deploy recente mencionado, volume anômalo, falha encadeada). Seja específico — não escreva \"possível problema no sistema\". Se não houver pista suficiente, escreva \"hipótese a confirmar — aguardar métricas adicionais\". Máximo 1 linha.\n\n**AÇÃO IMEDIATA:** A ação concreta que o plantonista deve executar agora — rollback, ajuste manual, investigação de logs específicos, aumento de capacidade. Use verbos de ação. Máximo 1 linha.\n\n**ESCALAR PARA:** Handle do time responsável no formato `@nome-do-time`, seguido da condição de escalonamento (ex.: \"se X não melhorar em Ymin\"). Máximo 1 linha.\n\n## Formato de saída — use exatamente estes rótulos, nesta ordem, sem texto adicional antes ou depois\n\n```\nALERTA: <sistema> - <condição observada>\nIMPACTO: <efeito nos usuários/tenants>\nHIPÓTESE INICIAL: <causa mais provável>\nAÇÃO IMEDIATA: <ação concreta agora>\nESCALAR PARA: @<time> se <condição> não <melhora> em <tempo>\n```\n\nA nota deve ter no máximo 8 linhas no total (incluindo os 5 rótulos). Não adicione seções extras, explicações, cabeçalhos ou rodapés.\n",
+          "label": "prompt.md: ---\nnome: nota-de-triagem\ndescricao: Transforma um...",
+          "config": {}
+        },
+        "promptId": "d7ae228c767a87a3090c95de9d4d6a4014f781f0415efcd694db080fa0009e14",
+        "promptIdx": 1,
+        "provider": {
+          "id": "anthropic:claude-haiku-4-5-20251001",
+          "label": ""
+        },
+        "response": {
+          "output": "```\nALERTA: Relay - taxa de rejeição de ingestão em 6% por 8 minutos, tenant wakanda-systems\nIMPACTO: Dados do tenant wakanda-systems não estão sendo ingeridos; perda de observabilidade e possível degradação de serviço\nHIPÓTESE INICIAL: Buffer saturado após deploy às 02:55 UTC — provável vazamento de memória ou configuração inadequada de fila\nAÇÃO IMEDIATA: Verificar logs do Relay pós-deploy 02:55; se taxa não cair em 5min, executar rollback do deploy\nESCALAR PARA: @platform-relay se taxa de rejeição não cair abaixo de 1% em 10 minutos\n```",
+          "tokenUsage": {
+            "total": 1037,
+            "prompt": 851,
+            "completion": 186,
+            "completionDetails": {
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "finishReason": "stop",
+          "cost": 0.001781
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "alerta_cru": "2026-05-13 03:11:00 UTC [Relay] ingest reject rate 6% for 8min, tenant wakanda-systems, buffer saturated after deploy 02:55\n"
+          },
+          "assert": [
+            {
+              "type": "latency",
+              "threshold": 5000
+            },
+            {
+              "type": "cost",
+              "threshold": 0.01
+            },
+            {
+              "type": "contains",
+              "value": "ALERTA:"
+            },
+            {
+              "type": "contains",
+              "value": "IMPACTO:"
+            },
+            {
+              "type": "contains",
+              "value": "HIPÓTESE INICIAL:"
+            },
+            {
+              "type": "contains",
+              "value": "AÇÃO IMEDIATA:"
+            },
+            {
+              "type": "contains",
+              "value": "ESCALAR PARA:"
+            },
+            {
+              "type": "regex",
+              "value": "ESCALAR PARA:.*@\\w+"
+            },
+            {
+              "type": "javascript",
+              "value": "const lines = output.split('\\n').filter(l => l.trim().length > 0);\nreturn lines.length <= 8;\n"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "prompt": 851,
+          "completion": 186,
+          "cached": 0,
+          "total": 1037,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "alerta_cru": "2026-05-13 03:11:00 UTC [Relay] ingest reject rate 6% for 8min, tenant wakanda-systems, buffer saturated after deploy 02:55\n"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.00015644999999999998,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "latency",
+                "threshold": 5000
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "cost",
+                "threshold": 0.01
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "ALERTA:"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "IMPACTO:"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "HIPÓTESE INICIAL:"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "AÇÃO IMEDIATA:"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "ESCALAR PARA:"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "value": "ESCALAR PARA:.*@\\w+"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "const lines = output.split('\\n').filter(l => l.trim().length > 0);\nreturn lines.length <= 8;\n"
+              }
+            }
+          ]
+        },
+        "id": "4f123c95-4ff8-4cbe-aba6-093d4aee05b2",
+        "latencyMs": 1771,
+        "namedScores": {},
+        "prompt": {
+          "raw": "---\nnome: nota-de-triagem\ndescricao: Transforma um alerta cru do Sentinel em nota de triagem padronizada de cinco campos (ALERTA, IMPACTO, HIPÓTESE INICIAL, AÇÃO IMEDIATA, ESCALAR PARA), pronta para o handoff de turno.\nversao: 1.0.0\ntags: [alerting, triagem, padrao, handoff, sentinel]\ninputs:\n  - nome: alerta_cru\n    descricao: Texto bruto do alerta disparado pelo Sentinel, incluindo timestamp, sistema de origem, métricas e contexto disponível\n---\n\n# Nota de Triagem Padronizada — Aegis SRE\n\nVocê é um engenheiro SRE do plantão da Aegis. Quando um alerta dispara, você registra uma nota de triagem padronizada para garantir continuidade entre turnos e rastreabilidade do incidente.\n\n## Alerta recebido\n\n```\n2026-05-13 11:40:22 UTC [Forge] consumer lag 9min and climbing, batch forge-batch-ingest delayed after previous job failure, downstream Sentinel starting to lag\n```\n\n## Tarefa\n\nProduza **exatamente** a nota de triagem no formato abaixo, preenchendo cada campo com base exclusivamente nas informações do alerta. Não invente dados que não estejam no alerta.\n\n### Regras de preenchimento\n\n**ALERTA:** Reescreva o alerta em linguagem humana clara — sistema afetado + condição observada + duração se disponível. Máximo 1 linha.\n\n**IMPACTO:** Descreva o efeito observável para os usuários ou tenants. Use os dados do alerta (volume, percentual, sistemas afetados). Se o alerta citar um tenant específico, mencione-o. Máximo 1 linha.\n\n**HIPÓTESE INICIAL:** A causa mais provável dado o contexto do alerta (horário, deploy recente mencionado, volume anômalo, falha encadeada). Seja específico — não escreva \"possível problema no sistema\". Se não houver pista suficiente, escreva \"hipótese a confirmar — aguardar métricas adicionais\". Máximo 1 linha.\n\n**AÇÃO IMEDIATA:** A ação concreta que o plantonista deve executar agora — rollback, ajuste manual, investigação de logs específicos, aumento de capacidade. Use verbos de ação. Máximo 1 linha.\n\n**ESCALAR PARA:** Handle do time responsável no formato `@nome-do-time`, seguido da condição de escalonamento (ex.: \"se X não melhorar em Ymin\"). Máximo 1 linha.\n\n## Formato de saída — use exatamente estes rótulos, nesta ordem, sem texto adicional antes ou depois\n\n```\nALERTA: <sistema> - <condição observada>\nIMPACTO: <efeito nos usuários/tenants>\nHIPÓTESE INICIAL: <causa mais provável>\nAÇÃO IMEDIATA: <ação concreta agora>\nESCALAR PARA: @<time> se <condição> não <melhora> em <tempo>\n```\n\nA nota deve ter no máximo 8 linhas no total (incluindo os 5 rótulos). Não adicione seções extras, explicações, cabeçalhos ou rodapés.\n",
+          "label": "prompt.md: ---\nnome: nota-de-triagem\ndescricao: Transforma um...",
+          "config": {}
+        },
+        "promptId": "d7ae228c767a87a3090c95de9d4d6a4014f781f0415efcd694db080fa0009e14",
+        "promptIdx": 0,
+        "provider": {
+          "id": "openai:gpt-4o-mini",
+          "label": ""
+        },
+        "response": {
+          "output": "```\nALERTA: Forge - consumer lag de 9 minutos e aumentando\nIMPACTO: Atraso no processamento de dados, afetando a ingestão de batches\nHIPÓTESE INICIAL: Falha no job anterior causando o atraso no batch forge-batch-ingest\nAÇÃO IMEDIATA: Investigar logs do job anterior e monitorar o lag\nESCALAR PARA: @infra se o lag não melhorar em 10min\n```",
+          "tokenUsage": {
+            "total": 764,
+            "prompt": 671,
+            "completion": 93,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0
+            }
+          },
+          "cached": false,
+          "latencyMs": 1771,
+          "finishReason": "stop",
+          "cost": 0.00015644999999999998,
+          "guardrails": {
+            "flagged": false
+          },
+          "metadata": {
+            "http": {
+              "status": 200,
+              "statusText": "OK",
+              "headers": {
+                "access-control-expose-headers": "X-Request-ID,CF-Ray,CF-Ray",
+                "alt-svc": "h3=\":443\"; ma=86400",
+                "cf-cache-status": "[REDACTED]",
+                "cf-ray": "[REDACTED]",
+                "connection": "keep-alive",
+                "content-type": "application/json",
+                "date": "Tue, 28 Jul 2026 02:07:43 GMT",
+                "openai-organization": "[REDACTED]",
+                "openai-processing-ms": "1595",
+                "openai-project": "[REDACTED]",
+                "openai-version": "[REDACTED]",
+                "server": "cloudflare",
+                "set-cookie": "[REDACTED]",
+                "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+                "transfer-encoding": "chunked",
+                "x-content-type-options": "nosniff",
+                "x-openai-proxy-wasm": "[REDACTED]",
+                "x-ratelimit-limit-requests": "[REDACTED]",
+                "x-ratelimit-limit-tokens": "[REDACTED]",
+                "x-ratelimit-remaining-requests": "[REDACTED]",
+                "x-ratelimit-remaining-tokens": "[REDACTED]",
+                "x-ratelimit-reset-requests": "[REDACTED]",
+                "x-ratelimit-reset-tokens": "[REDACTED]",
+                "x-request-id": "[REDACTED]"
+              }
+            }
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "alerta_cru": "2026-05-13 11:40:22 UTC [Forge] consumer lag 9min and climbing, batch forge-batch-ingest delayed after previous job failure, downstream Sentinel starting to lag\n"
+          },
+          "assert": [
+            {
+              "type": "latency",
+              "threshold": 5000
+            },
+            {
+              "type": "cost",
+              "threshold": 0.01
+            },
+            {
+              "type": "contains",
+              "value": "ALERTA:"
+            },
+            {
+              "type": "contains",
+              "value": "IMPACTO:"
+            },
+            {
+              "type": "contains",
+              "value": "HIPÓTESE INICIAL:"
+            },
+            {
+              "type": "contains",
+              "value": "AÇÃO IMEDIATA:"
+            },
+            {
+              "type": "contains",
+              "value": "ESCALAR PARA:"
+            },
+            {
+              "type": "regex",
+              "value": "ESCALAR PARA:.*@\\w+"
+            },
+            {
+              "type": "javascript",
+              "value": "const lines = output.split('\\n').filter(l => l.trim().length > 0);\nreturn lines.length <= 8;\n"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 2,
+        "tokenUsage": {
+          "prompt": 671,
+          "completion": 93,
+          "cached": 0,
+          "total": 764,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "alerta_cru": "2026-05-13 11:40:22 UTC [Forge] consumer lag 9min and climbing, batch forge-batch-ingest delayed after previous job failure, downstream Sentinel starting to lag\n"
+        },
+        "metadata": {
+          "http": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "access-control-expose-headers": "X-Request-ID,CF-Ray,CF-Ray",
+              "alt-svc": "h3=\":443\"; ma=86400",
+              "cf-cache-status": "[REDACTED]",
+              "cf-ray": "[REDACTED]",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "date": "Tue, 28 Jul 2026 02:07:43 GMT",
+              "openai-organization": "[REDACTED]",
+              "openai-processing-ms": "1595",
+              "openai-project": "[REDACTED]",
+              "openai-version": "[REDACTED]",
+              "server": "cloudflare",
+              "set-cookie": "[REDACTED]",
+              "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+              "transfer-encoding": "chunked",
+              "x-content-type-options": "nosniff",
+              "x-openai-proxy-wasm": "[REDACTED]",
+              "x-ratelimit-limit-requests": "[REDACTED]",
+              "x-ratelimit-limit-tokens": "[REDACTED]",
+              "x-ratelimit-remaining-requests": "[REDACTED]",
+              "x-ratelimit-remaining-tokens": "[REDACTED]",
+              "x-ratelimit-reset-requests": "[REDACTED]",
+              "x-ratelimit-reset-tokens": "[REDACTED]",
+              "x-request-id": "[REDACTED]"
+            }
+          },
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.001761,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "latency",
+                "threshold": 5000
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "cost",
+                "threshold": 0.01
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "ALERTA:"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "IMPACTO:"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "HIPÓTESE INICIAL:"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "AÇÃO IMEDIATA:"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "contains",
+                "value": "ESCALAR PARA:"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "regex",
+                "value": "ESCALAR PARA:.*@\\w+"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "const lines = output.split('\\n').filter(l => l.trim().length > 0);\nreturn lines.length <= 8;\n"
+              }
+            }
+          ]
+        },
+        "id": "cb0c2fff-ca1d-460e-bfe7-77c69cb48fde",
+        "latencyMs": 2706,
+        "namedScores": {},
+        "prompt": {
+          "raw": "---\nnome: nota-de-triagem\ndescricao: Transforma um alerta cru do Sentinel em nota de triagem padronizada de cinco campos (ALERTA, IMPACTO, HIPÓTESE INICIAL, AÇÃO IMEDIATA, ESCALAR PARA), pronta para o handoff de turno.\nversao: 1.0.0\ntags: [alerting, triagem, padrao, handoff, sentinel]\ninputs:\n  - nome: alerta_cru\n    descricao: Texto bruto do alerta disparado pelo Sentinel, incluindo timestamp, sistema de origem, métricas e contexto disponível\n---\n\n# Nota de Triagem Padronizada — Aegis SRE\n\nVocê é um engenheiro SRE do plantão da Aegis. Quando um alerta dispara, você registra uma nota de triagem padronizada para garantir continuidade entre turnos e rastreabilidade do incidente.\n\n## Alerta recebido\n\n```\n2026-05-13 11:40:22 UTC [Forge] consumer lag 9min and climbing, batch forge-batch-ingest delayed after previous job failure, downstream Sentinel starting to lag\n```\n\n## Tarefa\n\nProduza **exatamente** a nota de triagem no formato abaixo, preenchendo cada campo com base exclusivamente nas informações do alerta. Não invente dados que não estejam no alerta.\n\n### Regras de preenchimento\n\n**ALERTA:** Reescreva o alerta em linguagem humana clara — sistema afetado + condição observada + duração se disponível. Máximo 1 linha.\n\n**IMPACTO:** Descreva o efeito observável para os usuários ou tenants. Use os dados do alerta (volume, percentual, sistemas afetados). Se o alerta citar um tenant específico, mencione-o. Máximo 1 linha.\n\n**HIPÓTESE INICIAL:** A causa mais provável dado o contexto do alerta (horário, deploy recente mencionado, volume anômalo, falha encadeada). Seja específico — não escreva \"possível problema no sistema\". Se não houver pista suficiente, escreva \"hipótese a confirmar — aguardar métricas adicionais\". Máximo 1 linha.\n\n**AÇÃO IMEDIATA:** A ação concreta que o plantonista deve executar agora — rollback, ajuste manual, investigação de logs específicos, aumento de capacidade. Use verbos de ação. Máximo 1 linha.\n\n**ESCALAR PARA:** Handle do time responsável no formato `@nome-do-time`, seguido da condição de escalonamento (ex.: \"se X não melhorar em Ymin\"). Máximo 1 linha.\n\n## Formato de saída — use exatamente estes rótulos, nesta ordem, sem texto adicional antes ou depois\n\n```\nALERTA: <sistema> - <condição observada>\nIMPACTO: <efeito nos usuários/tenants>\nHIPÓTESE INICIAL: <causa mais provável>\nAÇÃO IMEDIATA: <ação concreta agora>\nESCALAR PARA: @<time> se <condição> não <melhora> em <tempo>\n```\n\nA nota deve ter no máximo 8 linhas no total (incluindo os 5 rótulos). Não adicione seções extras, explicações, cabeçalhos ou rodapés.\n",
+          "label": "prompt.md: ---\nnome: nota-de-triagem\ndescricao: Transforma um...",
+          "config": {}
+        },
+        "promptId": "d7ae228c767a87a3090c95de9d4d6a4014f781f0415efcd694db080fa0009e14",
+        "promptIdx": 1,
+        "provider": {
+          "id": "anthropic:claude-haiku-4-5-20251001",
+          "label": ""
+        },
+        "response": {
+          "output": "```\nALERTA: Forge - consumer lag em 9 minutos e crescente, job batch-ingest atrasado após falha anterior, Sentinel downstream começando a acumular lag\nIMPACTO: Processamento de ingestão atrasado afetando pipeline downstream e degradação de latência no Sentinel\nHIPÓTESE INICIAL: Falha anterior no job batch-ingest não foi recuperada, causando acúmulo de mensagens na fila do consumer\nAÇÃO IMEDIATA: Verificar logs do forge-batch-ingest dos últimos 15min, confirmar status do job anterior e reiniciar consumer se necessário\nESCALAR PARA: @forge-team se lag não reduzir para <5min em 10min\n```",
+          "tokenUsage": {
+            "total": 1033,
+            "prompt": 851,
+            "completion": 182,
+            "completionDetails": {
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "finishReason": "stop",
+          "cost": 0.001761
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "alerta_cru": "2026-05-13 11:40:22 UTC [Forge] consumer lag 9min and climbing, batch forge-batch-ingest delayed after previous job failure, downstream Sentinel starting to lag\n"
+          },
+          "assert": [
+            {
+              "type": "latency",
+              "threshold": 5000
+            },
+            {
+              "type": "cost",
+              "threshold": 0.01
+            },
+            {
+              "type": "contains",
+              "value": "ALERTA:"
+            },
+            {
+              "type": "contains",
+              "value": "IMPACTO:"
+            },
+            {
+              "type": "contains",
+              "value": "HIPÓTESE INICIAL:"
+            },
+            {
+              "type": "contains",
+              "value": "AÇÃO IMEDIATA:"
+            },
+            {
+              "type": "contains",
+              "value": "ESCALAR PARA:"
+            },
+            {
+              "type": "regex",
+              "value": "ESCALAR PARA:.*@\\w+"
+            },
+            {
+              "type": "javascript",
+              "value": "const lines = output.split('\\n').filter(l => l.trim().length > 0);\nreturn lines.length <= 8;\n"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 2,
+        "tokenUsage": {
+          "prompt": 851,
+          "completion": 182,
+          "cached": 0,
+          "total": 1033,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "alerta_cru": "2026-05-13 11:40:22 UTC [Forge] consumer lag 9min and climbing, batch forge-batch-ingest delayed after previous job failure, downstream Sentinel starting to lag\n"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      }
+    ],
+    "stats": {
+      "successes": 6,
+      "failures": 0,
+      "errors": 0,
+      "tokenUsage": {
+        "prompt": 4608,
+        "completion": 880,
+        "cached": 0,
+        "total": 5488,
+        "numRequests": 6,
+        "completionDetails": {
+          "reasoning": 0,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0
+        },
+        "assertions": {
+          "total": 0,
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          }
+        }
+      },
+      "durationMs": 8273,
+      "evaluationDurationMs": 8273
+    }
+  },
+  "config": {
+    "tags": {},
+    "description": "Testes determinísticos — nota-de-triagem",
+    "prompts": [
+      "file:///home/israel/aegis-playbook/devops/nota-de-triagem/prompt.md"
+    ],
+    "providers": [
+      {
+        "id": "openai:gpt-4o-mini",
+        "config": {
+          "temperature": 0
+        }
+      },
+      {
+        "id": "anthropic:claude-haiku-4-5-20251001",
+        "config": {
+          "temperature": 0
+        }
+      }
+    ],
+    "tests": [
+      {
+        "vars": {
+          "alerta_cru": "2026-05-12 14:02:09 UTC [Sentinel] autoscaler hit max replicas (60/60) on sentinel-api, queue depth on Relay growing 2k/min, CPU avg 88%, tenant stark-industries sending 4x baseline volume after onboarding new region\n"
+        },
+        "assert": [
+          {
+            "type": "contains",
+            "value": "ALERTA:"
+          },
+          {
+            "type": "contains",
+            "value": "IMPACTO:"
+          },
+          {
+            "type": "contains",
+            "value": "HIPÓTESE INICIAL:"
+          },
+          {
+            "type": "contains",
+            "value": "AÇÃO IMEDIATA:"
+          },
+          {
+            "type": "contains",
+            "value": "ESCALAR PARA:"
+          },
+          {
+            "type": "regex",
+            "value": "ESCALAR PARA:.*@\\w+"
+          },
+          {
+            "type": "javascript",
+            "value": "// Verifica máximo de 8 linhas (excluindo linhas em branco)\nconst lines = output.split('\\n').filter(l => l.trim().length > 0);\nreturn lines.length <= 8;\n"
+          }
+        ]
+      },
+      {
+        "vars": {
+          "alerta_cru": "2026-05-13 03:11:00 UTC [Relay] ingest reject rate 6% for 8min, tenant wakanda-systems, buffer saturated after deploy 02:55\n"
+        },
+        "assert": [
+          {
+            "type": "contains",
+            "value": "ALERTA:"
+          },
+          {
+            "type": "contains",
+            "value": "IMPACTO:"
+          },
+          {
+            "type": "contains",
+            "value": "HIPÓTESE INICIAL:"
+          },
+          {
+            "type": "contains",
+            "value": "AÇÃO IMEDIATA:"
+          },
+          {
+            "type": "contains",
+            "value": "ESCALAR PARA:"
+          },
+          {
+            "type": "regex",
+            "value": "ESCALAR PARA:.*@\\w+"
+          },
+          {
+            "type": "javascript",
+            "value": "const lines = output.split('\\n').filter(l => l.trim().length > 0);\nreturn lines.length <= 8;\n"
+          }
+        ]
+      },
+      {
+        "vars": {
+          "alerta_cru": "2026-05-13 11:40:22 UTC [Forge] consumer lag 9min and climbing, batch forge-batch-ingest delayed after previous job failure, downstream Sentinel starting to lag\n"
+        },
+        "assert": [
+          {
+            "type": "contains",
+            "value": "ALERTA:"
+          },
+          {
+            "type": "contains",
+            "value": "IMPACTO:"
+          },
+          {
+            "type": "contains",
+            "value": "HIPÓTESE INICIAL:"
+          },
+          {
+            "type": "contains",
+            "value": "AÇÃO IMEDIATA:"
+          },
+          {
+            "type": "contains",
+            "value": "ESCALAR PARA:"
+          },
+          {
+            "type": "regex",
+            "value": "ESCALAR PARA:.*@\\w+"
+          },
+          {
+            "type": "javascript",
+            "value": "const lines = output.split('\\n').filter(l => l.trim().length > 0);\nreturn lines.length <= 8;\n"
+          }
+        ]
+      }
+    ],
+    "env": {},
+    "defaultTest": {
+      "assert": [
+        {
+          "type": "latency",
+          "threshold": 5000
+        },
+        {
+          "type": "cost",
+          "threshold": 0.01
+        }
+      ],
+      "vars": {},
+      "options": {},
+      "metadata": {}
+    },
+    "outputPath": [
+      "eval-result.json"
+    ],
+    "extensions": [],
+    "metadata": {},
+    "evaluateOptions": {}
+  },
+  "shareableUrl": null,
+  "metadata": {
+    "promptfooVersion": "0.121.19",
+    "nodeVersion": "v20.20.0",
+    "platform": "linux",
+    "arch": "x64",
+    "exportedAt": "2026-07-28T02:07:45.587Z",
+    "evaluationCreatedAt": "2026-07-28T02:07:37.088Z"
+  },
+  "vars": [
+    "alerta_cru"
+  ],
+  "runtimeOptions": {
+    "eventSource": "cli",
+    "showProgressBar": true,
+    "repeat": 1,
+    "maxConcurrency": 2,
+    "cache": false
+  }
+}
