@@ -43,7 +43,15 @@ aegis-playbook/
     │   ├── cp03-causa-raiz.md
     │   ├── cp04-backpressure.md
     │   ├── cp05-migracao-forge.md
-    │   └── cp06-networkpolicy.md
+    │   ├── cp06-networkpolicy.md
+    │   └── evidencia/              # Evidência real de `promptfoo eval` (CLI local + run do CI)
+    │       ├── README.md           # Achados, causas-raiz dos bugs e resultado por suíte
+    │       ├── nota-de-triagem.json
+    │       ├── triagem-de-pods.json
+    │       ├── networkpolicy-sentinel.json
+    │       ├── causa-raiz.json
+    │       ├── backpressure-relay.json
+    │       └── migracao-forge.json
     └── curadoria.md               # Decisões técnicas e refinamentos de cada checkpoint
 ```
 
